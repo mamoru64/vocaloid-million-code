@@ -250,7 +250,7 @@ function openingBias(plan,step,id){
  h=Math.imul(h^(h>>>16),0x45d9f3b);
  return .72+.56*((h^(h>>>16))>>>0)/4294967296;
 }
-function nextQuestion(questions,ranking,history,opening=null) {
+function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
  const used=new Set(history.map(h=>h.q.id)); const step=history.length; const locks=latestLocks(history);
  // Information gain + diversity; start with broad signals and creator trends.
  let best=null,bestScore=-1;
@@ -364,7 +364,12 @@ function nextQuestion(questions,ranking,history,opening=null) {
       step<3&&q.id.startsWith('nico:')?.15:music(q)&&invite?3:1)
    :step===2&&q.kind==='音楽性'?24:step===6&&q.kind==='ライブの熱気'?45:music(q)&&invite?7:1;
   const pacing=(q.id==='tag:ジャズ'?3.2:1)*(q.id.startsWith('voices:')&&vocals.length===1?1.25:1)*(date&&dates.length?.55:1)*(vocal&&vocals.length?.8:1);
-  const score=pacing*entropy*known*priority*variety*(.65+.35*q.weight)*fallback*familiarity*listening;
+  // Detective style: ichika = qualitative/core, miku = numeric/mechanical, kaito = balanced.
+  const qualitative=/^(feel:|moods:|genres:|tag:|fact:|fan:|live:|p:)/.test(q.id);
+  const numeric=/^(era:|since:|title:|nico:|voices:|cast:|multi$|alias:)/.test(q.id);
+  const styleBias=style==='ichika'?(qualitative?1.8:numeric?.6:1)
+    :style==='note'?(numeric?1.8:qualitative?.6:1):1;
+  const score=pacing*entropy*known*priority*variety*(.65+.35*q.weight)*fallback*familiarity*listening*styleBias;
   if(score>bestScore){best=q;bestScore=score;}
  }
  // Explicitly signal a rare reconsideration rather than silently asking

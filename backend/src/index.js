@@ -129,9 +129,12 @@ export default {
         // Akinator-style: unknown correct song can be registered on a loss.
         if (!correctId && b.new_song?.producer && b.new_song?.title) {
           const r = await db.prepare(
-            `INSERT INTO songs(producer,title,year,clue) VALUES(?,?,?,?)
-             ON CONFLICT(producer,title) DO UPDATE SET updated_at=datetime('now') RETURNING id`
-          ).bind(b.new_song.producer, b.new_song.title, b.new_song.year ?? null, b.new_song.clue ?? '').first();
+            `INSERT INTO songs(producer,title,year,clue,video_provider,video_id,source) VALUES(?,?,?,?,?,?,?)
+             ON CONFLICT(producer,title) DO UPDATE SET clue=excluded.clue,
+             video_provider=excluded.video_provider, video_id=excluded.video_id,
+             source=excluded.source, updated_at=datetime('now') RETURNING id`
+          ).bind(b.new_song.producer, b.new_song.title, b.new_song.year ?? null, b.new_song.clue ?? '',
+                 b.new_song.video_provider ?? null, b.new_song.video_id ?? null, b.new_song.source ?? null).first();
           correctId = r.id;
           await setSongAttributes(db, correctId,
             (b.answers || []).filter(a => a.kind && a.name && Number(a.answer) > 0)

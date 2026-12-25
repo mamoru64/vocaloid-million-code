@@ -96,7 +96,7 @@ function showWin(){setMode('win');try{const r=JSON.parse(localStorage.getItem('m
  document.getElementById('result-controls').innerHTML=`<div class="result-actions"><button class="primary" data-act="start">もう1曲！</button><button class="secondary" data-act="share">結果を共有</button></div><div class="toast" id="toast"></div><button class="plain" data-act="home">ホーム</button>`;
  window.scrollTo(0,0);
 }
-function showMiss(){setMode('miss');app.innerHTML=`<section class="result"><div class="result-card">${mini('puzzled')}<h2>今回は当てられなかった…</h2><p class="subtitle">思い浮かべていた曲を教えて。次回のデータ追加用に端末へ記録できます。</p><div class="empty-field"><label>曲名<input id="missing-title" placeholder="曲名"></label><label>クリエイター名<input id="missing-p" placeholder="ボカロP名（任意）"></label><button class="primary" data-act="record">記録する</button><div class="toast" id="toast"></div></div></div><div class="result-actions"><button class="primary" data-act="start">もう1回</button><button class="secondary" data-act="home">ホーム</button></div></section>`;}
+function showMiss(){setMode('miss');app.innerHTML=`<section class="result"><div class="result-card">${mini('puzzled')}<h2>今回は当てられなかった…</h2><p class="subtitle">思い浮かべていた曲を教えて。次回から当てられるよう学習します。</p><div class="empty-field"><label>曲名<input id="missing-title" placeholder="曲名"></label><label>クリエイター名<input id="missing-p" placeholder="ボカロP名"></label><label>MVのURL<input id="missing-mv" placeholder="YouTube / ニコニコ動画のURL（任意）" inputmode="url"></label><label>曲の簡単な説明<textarea id="missing-desc" placeholder="どんな曲？ 例: 夏の終わりの切ないバラード（任意）" rows="2"></textarea></label><button class="primary" data-act="record">記録する</button><div class="toast" id="toast"></div></div></div><div class="result-actions"><button class="primary" data-act="start">もう1回</button><button class="secondary" data-act="home">ホーム</button></div></section>`;}
 function respond(a){if(mode!=='game'||!current)return;history.push({q:current,answer:a});advance()}
 function action(a){switch(a){
  case 'ichika':case 'kaito':case 'note':selectPlayer(a);break;
@@ -109,7 +109,7 @@ function action(a){switch(a){
  case 'reject':excluded.push(result.id);if(excluded.length>=6){showMiss();break}advance(true,'puzzled');break;
  case 'miss':showMiss();break;
  case 'home':clear();showHome();break;
- case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim();if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));document.getElementById('toast').textContent='この端末に記録しました。'}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
+ case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim(),mv=document.getElementById('missing-mv')?.value.trim()||'',desc=document.getElementById('missing-desc')?.value.trim()||'';if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));reportPlay({result:'lose',guessed_song_id:result?.dbId??null,new_song:producer?{producer,title,clue:desc,...parseVideoUrl(mv)}:undefined});document.getElementById('toast').textContent=API&&producer?'記録しました。次回から当てられるよう学習します！':'この端末に記録しました。'}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
  case 'share':{const text=`ボカロ探偵 MILLION CODE が「${result.title} / ${result.producer}」を${history.length}問で当てた！\n${location.href}`;if(navigator.share){navigator.share({text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>document.getElementById('toast').textContent='コピーしました。').catch(()=>{})}else document.getElementById('toast').textContent=text;break;}
 }}
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});
@@ -149,6 +149,14 @@ function apiSongs(data){
  }).filter(s=>s.producer&&s.title&&s.year&&s.voices.length);
 }
 const ANSWER_VALUE={yes:1,likely:.5,unknown:0,unlikely:-.5,no:-1};
+function parseVideoUrl(url){
+ if(!url)return {};
+ const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+ if(yt)return {video_provider:'youtube',video_id:yt[1],source:url};
+ const nico=url.match(/nicovideo\.jp\/watch\/(sm\d+)/);
+ if(nico)return {video_provider:'nico',video_id:nico[1],source:url};
+ return {source:url};
+}
 function reportPlay(payload){
  if(!API)return;
  const kinds={voices:'voice',genres:'genre',moods:'mood',tags:'tag',tag:'tag',feel:'feel'};

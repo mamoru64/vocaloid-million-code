@@ -1,0 +1,8 @@
+name = "vocaloid-million-code-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vocaloid-million-code"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

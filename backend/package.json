@@ -1,0 +1,1 @@
+{"devDependencies":{"wrangler":"^4.0.0"},"name":"vocaloid-million-code-backend","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev --local","import:sql":"node scripts/import-tsv.mjs > import.sql","test":"node tests/api.test.mjs"},"type":"module"}

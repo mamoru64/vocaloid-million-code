@@ -1,0 +1,137 @@
+'use strict';
+let videos={},songs=[],questions=[],history=[],excluded=[],current=null,mode='home',result=null,showEvidence=false;
+const app=document.getElementById('app');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOODS={
+ welcome:'笑顔で出迎える',think:'思案中',idea:'ひらめいた',puzzled:'首をかしげる',confident:'自信満々',celebrate:'大喜び'
+};
+// One sprite sheet keeps all six expressions ready without changing network requests.
+const bot=(mood='welcome')=>`<span class="kaito mascot" data-mood="${MOODS[mood]?mood:'welcome'}" role="img" aria-label="${esc(detective())}：${MOODS[mood]||MOODS.welcome}"><span class="mascot-pose"></span></span>`;
+const stage=(mood='think')=>`<div class="kaito-stage" data-mood="${mood}"><span class="stage-orbit" aria-hidden="true"></span><span class="stage-note note-left" aria-hidden="true">♪</span><span class="stage-note note-right" aria-hidden="true">✦</span><span class="mood-mark" aria-hidden="true"></span>${bot(mood)}</div>`;
+function setMode(next){mode=next;document.body.dataset.screen=next;}
+function selectMood(percent,forced){
+ if(forced)return forced;
+ const latest=history.at(-1)?.answer;
+ if(!history.length)return 'welcome';
+ if(latest==='unknown'||latest==='unlikely')return 'puzzled';
+ if(percent>=70)return 'confident';
+ if(current?.kind==='ディープな手がかり'||(latest==='yes'&&history.length%2===1))return 'idea';
+ return 'think';
+}
+const wave=()=>'<div class="wave">'+Array.from({length:27},(_,i)=>`<i style="--h:${15+Math.abs(Math.sin(i*1.67)*Math.cos(i*.22))*76}%"></i>`).join('')+'</div>';
+const mini=(mood='welcome')=>`<div class="mini">${bot(mood)}</div>`;
+const totals=()=>({songs:songs.length,producers:new Set(songs.map(s=>s.producer)).size,questions:questions.length});
+let opening=null,recentStarts=[];
+function beginRound(){
+ clear();
+ try{const prior=JSON.parse(localStorage.getItem('million-code-starts'));if(Array.isArray(prior))recentStarts=prior.slice(0,9)}catch{}
+ opening=makeOpening(recentStarts);
+ advance();
+ if(current){
+  recentStarts=[current.id,...recentStarts].slice(0,9);
+  try{localStorage.setItem('million-code-starts',JSON.stringify(recentStarts))}catch{}
+ }
+}
+function save(){try{localStorage.setItem('million-code-round',JSON.stringify({version:1,opening,history:history.map(h=>({q:h.q.id,answer:h.answer})),excluded,mode}));}catch{}}
+function restore(){try{const r=JSON.parse(localStorage.getItem('million-code-round'));if(r?.history?.length&&r.version===1){opening=Array.isArray(r.opening?.ids)?r.opening:null;history=r.history.map(h=>({q:questions.find(q=>q.id===h.q),answer:h.answer})).filter(h=>h.q);excluded=r.excluded||[];return true;}}catch{}return false}
+function clear(){history=[];excluded=[];current=null;result=null;showEvidence=false;try{localStorage.removeItem('million-code-round')}catch{}}
+function showHome(){setMode('home');const t=totals();app.innerHTML=`<section class="hero"><div><div class="eyebrow">プレイヤータイプ</div><h1>あなたは<br>どのタイプ<em>？</em></h1><p class="intro">好きな曲を1曲思い浮かべてね。${esc(detective())}が君の思い浮かべた曲を当ててみせるよ！</p>${chooser()}<div class="start-buttons"><button class="primary" data-act="start">推理スタート</button>${history.length?'<button class="secondary" data-act="resume">続きから</button>':''}</div></div><div class="visual">${wave()}<span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">♪</span><span class="spark spark-d">✦</span>${bot()}<div class="lab">${esc(detective())}</div></div></section><div class="stats"><div class="stat"><b>${t.songs}</b><small>収録楽曲</small></div><div class="stat"><b>${t.producers}</b><small>クリエイター</small></div><div class="stat"><b>${t.questions}</b><small>推理の手がかり</small></div></div><p class="tip">VOCALOIDをはじめ、UTAU・CeVIO・Synthesizer Vなどの合成音声楽曲も対象。</p>`;}
+function progress(ranking){return Math.min(100,Math.round((1-Math.log2(Math.max(1,1/ranking[0].p))/Math.log2(songs.length))*100))}
+function advance(force=false,reaction){const ranked=rank(songs,history,excluded);setMode('game');const top=ranked[0];if(!top||!top.p){showMiss();return}
+ const answered=history.filter(h=>h.answer!=='unknown').length;
+ if(!force&&((answered>=7&&top.p>=.84&&top.p>=(ranked[1]?.p||0)*4)||(answered>=12&&top.p>=.68&&top.p>=(ranked[1]?.p||0)*2.5)||history.length>=28)){showGuess(top);return}
+ current=nextQuestion(questions,ranked,history,opening);
+ if(!current){showGuess(top);return}
+ renderQuestion(ranked,reaction);save();
+}
+function renderQuestion(ranking,reaction){setMode('game');const percent=progress(ranking),mood=selectMood(percent,reaction);
+ const answerList=[ANSWERS[0],ANSWERS[4],ANSWERS[1],ANSWERS[3],ANSWERS[2]];
+ const symbols={yes:'○',no:'×',likely:'◉',unlikely:'△',unknown:'?'};const keys={yes:'1',no:'2',likely:'3',unlikely:'4',unknown:'5'};
+ app.innerHTML=`<section class="game"><div class="game-top"><span>QUESTION <b>${String(history.length+1).padStart(2,'0')}</b></span><span class="game-status">${percent>70?'かなり絞れてきた！':percent>35?'分析中':'推理開始'}</span></div><div class="meter" role="progressbar" aria-label="推理の進捗" aria-valuenow="${percent}"><i style="width:${Math.max(3,percent)}%"></i></div>
+ <div class="play-layout">${stage(mood)}<div class="play-controls"><div class="prompt"><div class="question"><span class="kind">${esc(current.kind)}</span><h2>${esc(current.text)}</h2></div></div><div class="answers">${answerList.map(a=>`<button class="answer ${a.id}" data-answer="${a.id}"><span class="symbol" aria-hidden="true">${symbols[a.id]}</span><span>${a.label}</span><span class="key" aria-hidden="true">${keys[a.id]}</span></button>`).join('')}</div><div class="tools"><button class="plain" data-act="back" ${!history.length?'disabled':''}>↶ 前の質問</button><button class="plain" data-act="evidence" aria-expanded="${showEvidence}">回答履歴 (${history.length})</button><button class="plain" data-act="quit">中断</button></div></div></div>${history.length>=12?shortlist():''}<div class="evidence ${showEvidence?'open':''}">${history.length?'<ol>'+history.map(h=>`<li>${esc(h.q.text)} <span>${ANSWERS.find(a=>a.id===h.answer).label}</span></li>`).join('')+'</ol>':'まだ回答がありません。'}</div></section>`;
+ // Start each new question at the top even after viewing a long answer history.
+ if(window.scrollY>0)window.scrollTo(0,0);
+
+}
+const validId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id);
+function videoMarkup(s){
+ const entry=videos[s.producer+'|'+s.title],id=entry?.id;
+ const search='https://www.youtube.com/results?search_query='+encodeURIComponent(s.producer+' '+s.title+' '+s.voices.join(' ')+' 公式');
+ const nico=entry?.provider==='nico'&&typeof id==='string'&&/^sm\d+$/.test(id);
+ if(!nico&&!validId(id))return `<div class="player-fallback"><p>この曲の動画はまだ登録されていないよ。</p><a class="video-link" href="${search}" target="_blank" rel="noopener">YouTubeで曲を探す ↗</a></div>`;
+ const src=nico?'https://embed.nicovideo.jp/watch/'+id+'?jsapi=1':'https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+ const link=nico?'https://www.nicovideo.jp/watch/'+id:'https://www.youtube.com/watch?v='+id;
+ return `<div class="player"><div class="video-frame"><iframe src="${src}" title="${esc(s.title)} / ${esc(s.producer)} の動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${entry.note?'<p class="tip">'+esc(entry.note)+'</p>':''}<a class="video-link" href="${link}" target="_blank" rel="noopener">${nico?'ニコニコ動画':'YouTube'}で開く ↗</a><p class="player-help">再生できない場合は上のリンクから聴いてね。</p></div>`;
+}
+function shortlist(){
+ return '<details class="shortlist"><summary class="plain">候補を見て聴く（上位30曲）</summary><div></div></details>';
+}
+app.addEventListener('toggle',e=>{
+ const panel=e.target;
+ if(!panel.matches('.shortlist'))return;
+ const list=panel.firstElementChild.nextElementSibling;
+ if(!panel.open){list.replaceChildren();return}
+ list.innerHTML=rank(songs,history,excluded).filter(r=>r.p>0).slice(0,30).map(({song:s,index})=>
+  `<details data-track="${index}"><summary style="padding:10px;cursor:pointer;overflow-wrap:anywhere">${esc(s.title)} ／ ${esc(s.producer)}</summary><div></div></details>`).join('');
+},true);
+app.addEventListener('toggle',e=>{
+ const item=e.target;
+ if(!item.matches('.shortlist [data-track]'))return;
+ if(item.open)for(const other of item.parentElement.querySelectorAll('details[open]'))if(other!==item)other.open=false;
+ item.lastElementChild.innerHTML=item.open?videoMarkup(songs[item.dataset.track]):'';
+},true);
+function showGuess(top){setMode('guess');result=top.song;save();const s=result;
+ app.innerHTML=`<section class="result"><div class="result-heading">${mini('confident')}<div><div class="eyebrow" id="result-label">${esc(detective())}の推理結果</div><h2 id="result-question">もしかして、この曲？</h2><p class="tip" id="result-count">${history.length}問で推理しました</p></div></div><div class="result-card"><h1>${esc(s.title)}</h1><div class="producer">${esc(s.producer)}</div><div class="meta">${s.year}年 ・ ${esc(s.voices.join(' / '))}</div>${videoMarkup(s)}${s.clue?'<div class="fact">'+esc(s.clue)+'</div>':''}</div><div id="result-controls"><div class="result-actions"><button class="primary" data-act="win">正解！</button><button class="secondary" data-act="reject">違う、続けて</button></div>${shortlist()}<button class="plain" data-act="miss">収録されていないかも</button></div></section>`;
+ window.scrollTo(0,0);
+}
+function showWin(){setMode('win');try{const r=JSON.parse(localStorage.getItem('million-code-wins')||'[]');r.push({song:result.title,producer:result.producer,questions:history.length,date:new Date().toISOString()});localStorage.setItem('million-code-wins',JSON.stringify(r));localStorage.removeItem('million-code-round')}catch{}
+ // Keep the iframe mounted: a playing video should not restart on confirmation.
+ document.getElementById('result-label').textContent='大正解！';
+ document.getElementById('result-question').textContent='やった！ 見つけたよ！';
+ document.getElementById('result-count').textContent=history.length+'問で正解';
+ app.querySelector('.result').classList.add('won');
+ // Swap the pose in place so the video player stays mounted.
+ const mascot=app.querySelector('.result-heading .mascot');
+ if(mascot){mascot.dataset.mood='celebrate';mascot.setAttribute('aria-label',detective()+'：'+MOODS.celebrate);}
+ document.getElementById('result-controls').innerHTML=`<div class="result-actions"><button class="primary" data-act="start">もう1曲！</button><button class="secondary" data-act="share">結果を共有</button></div><div class="toast" id="toast"></div><button class="plain" data-act="home">ホーム</button>`;
+ window.scrollTo(0,0);
+}
+function showMiss(){setMode('miss');app.innerHTML=`<section class="result"><div class="result-card">${mini('puzzled')}<h2>今回は当てられなかった…</h2><p class="subtitle">思い浮かべていた曲を教えて。次回のデータ追加用に端末へ記録できます。</p><div class="empty-field"><label>曲名<input id="missing-title" placeholder="曲名"></label><label>クリエイター名<input id="missing-p" placeholder="ボカロP名（任意）"></label><button class="primary" data-act="record">記録する</button><div class="toast" id="toast"></div></div></div><div class="result-actions"><button class="primary" data-act="start">もう1回</button><button class="secondary" data-act="home">ホーム</button></div></section>`;}
+function respond(a){if(mode!=='game'||!current)return;history.push({q:current,answer:a});advance()}
+function action(a){switch(a){
+ case 'ichika':case 'kaito':case 'note':selectPlayer(a);break;
+ case 'start':beginRound();break;
+ case 'resume':advance(true);break;
+ case 'back':if(history.length){const h=history.pop();current=h.q;renderQuestion(rank(songs,history,excluded));save()}break;
+ case 'evidence':showEvidence=!showEvidence;app.querySelector('.evidence').classList.toggle('open',showEvidence);app.querySelector('[data-act=evidence]').setAttribute('aria-expanded',String(showEvidence));break;
+ case 'quit':save();showHome();break;
+ case 'win':showWin();break;
+ case 'reject':excluded.push(result.id);if(excluded.length>=6){showMiss();break}advance(true,'puzzled');break;
+ case 'miss':showMiss();break;
+ case 'home':clear();showHome();break;
+ case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim();if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));document.getElementById('toast').textContent='この端末に記録しました。'}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
+ case 'share':{const text=`ボカロ探偵 MILLION CODE が「${result.title} / ${result.producer}」を${history.length}問で当てた！\n${location.href}`;if(navigator.share){navigator.share({text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>document.getElementById('toast').textContent='コピーしました。').catch(()=>{})}else document.getElementById('toast').textContent=text;break;}
+}}
+app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});
+document.addEventListener('keydown',e=>{if(mode!=='game'||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,textarea')||document.getElementById('help').open)return;const a={1:'yes',2:'no',3:'likely',4:'unlikely',5:'unknown'}[e.key];if(a){e.preventDefault();respond(a)}});
+const help=document.getElementById('help');document.getElementById('about').onclick=()=>help.showModal();help.querySelector('.close').onclick=document.getElementById('helpClose').onclick=()=>help.close();
+const players=[
+ {id:'ichika',label:'重度のミク廃',name:'星乃一歌'},
+ {id:'kaito',label:'ベテラン',name:'KAITO'},
+ {id:'note',label:'自認ボカロ',name:'初音ミク'}
+];
+let player=players[0];
+try{player=players.find(p=>p.id===localStorage.getItem('million-player'))||player}catch{}
+document.body.dataset.player=player.id;
+const detective=()=>player.name;
+function chooser(){
+ return `<div class="choose" role="group" aria-label="プレイヤータイプ">${players.map(p=>`<button type="button" data-act="${p.id}" aria-pressed="${player===p}"><strong>${p.label}</strong><small>${p.name}</small></button>`).join('')}</div>`;
+}
+function selectPlayer(id){
+ player=players.find(p=>p.id===id);
+ document.body.dataset.player=id;
+ try{localStorage.setItem('million-player',id)}catch{}
+ showHome();
+ app.querySelector('.choose [aria-pressed=true]').focus({preventScroll:true});
+}
+Promise.all([fetch('song-data.tsv').then(r=>{if(!r.ok)throw Error('読み込み失敗');return r.text()}),fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([raw,videoMap])=>{videos=videoMap||{};songs=parseSongs(raw);questions=makeQuestions(songs);restore();document.getElementById('footstats').textContent=`${songs.length}曲 / ${new Set(songs.map(x=>x.producer)).size}組`;showHome()}).catch(e=>app.innerHTML='<p class="loading">データを読み込めませんでした。ページを再読み込みしてください。</p>');

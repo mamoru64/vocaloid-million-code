@@ -40,7 +40,7 @@ function progress(ranking){return Math.min(100,Math.round((1-Math.log2(Math.max(
 function advance(force=false,reaction){const ranked=rank(songs,history,excluded);setMode('game');const top=ranked[0];if(!top||!top.p){showMiss();return}
  const answered=history.filter(h=>h.answer!=='unknown').length;
  if(!force&&((answered>=7&&top.p>=.84&&top.p>=(ranked[1]?.p||0)*4)||(answered>=12&&top.p>=.68&&top.p>=(ranked[1]?.p||0)*2.5)||history.length>=28)){showGuess(top);return}
- current=nextQuestion(questions,ranked,history,opening);
+ current=nextQuestion(questions,ranked,history,opening,player.id);
  if(!current){showGuess(top);return}
  renderQuestion(ranked,reaction);save();
 }

@@ -58,3 +58,12 @@ npx wrangler dev --local  # 実 Workers 環境で確認する場合
 - フロントの推理エンジンが weight/confidence を対数尤度に直接使う
 - 負け時の「あなたの曲を教えて」UI から POST /api/plays の new_song 連携
 - 荒らし対策: plays のレート制限、重み更新の承認制、管理画面
+
+## CI/CD（GitHub → Cloudflare）
+
+- フロント（dist/）: Cloudflare Pages の Git 連携で main への push ごとに自動デプロイ
+  （プロジェクト名 vocaloid-million-code、ビルドコマンドなし、出力ディレクトリ dist）
+- バックエンド（backend/）: GitHub Actions（.github/workflows/deploy.yml）が
+  main への push（backend/ 変更時）に wrangler deploy を実行。
+  リポジトリ Secrets に CLOUDFLARE_API_TOKEN（Workers/D1 編集権限）と
+  CLOUDFLARE_ACCOUNT_ID の登録が必要。

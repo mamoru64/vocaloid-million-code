@@ -151,7 +151,7 @@ function apiSongs(data){
 const ANSWER_VALUE={yes:1,likely:.5,unknown:0,unlikely:-.5,no:-1};
 function reportPlay(payload){
  if(!API)return;
- const kinds={voices:'voice',genres:'genre',moods:'mood',tags:'tag',tag:'tag'};
+ const kinds={voices:'voice',genres:'genre',moods:'mood',tags:'tag',tag:'tag',feel:'feel'};
  const answers=history.map(h=>{
   const [field,...rest]=h.q.id.split(':');
   const base={qid:h.q.id,answer:ANSWER_VALUE[h.answer]??0};

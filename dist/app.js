@@ -105,7 +105,7 @@ function action(a){switch(a){
  case 'back':if(history.length){const h=history.pop();current=h.q;renderQuestion(rank(songs,history,excluded));save()}break;
  case 'evidence':showEvidence=!showEvidence;app.querySelector('.evidence').classList.toggle('open',showEvidence);app.querySelector('[data-act=evidence]').setAttribute('aria-expanded',String(showEvidence));break;
  case 'quit':save();showHome();break;
- case 'win':showWin();break;
+ case 'win':reportPlay({result:'win',guessed_song_id:result?.dbId??null,correct_song_id:result?.dbId??null});showWin();break;
  case 'reject':excluded.push(result.id);if(excluded.length>=6){showMiss();break}advance(true,'puzzled');break;
  case 'miss':showMiss();break;
  case 'home':clear();showHome();break;
@@ -134,4 +134,42 @@ function selectPlayer(id){
  showHome();
  app.querySelector('.choose [aria-pressed=true]').focus({preventScroll:true});
 }
-Promise.all([fetch('song-data.tsv').then(r=>{if(!r.ok)throw Error('読み込み失敗');return r.text()}),fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([raw,videoMap])=>{videos=videoMap||{};songs=parseSongs(raw);questions=makeQuestions(songs);restore();document.getElementById('footstats').textContent=`${songs.length}曲 / ${new Set(songs.map(x=>x.producer)).size}組`;showHome()}).catch(e=>app.innerHTML='<p class="loading">データを読み込めませんでした。ページを再読み込みしてください。</p>');
+// --- Backend API integration (falls back to bundled TSV) ---
+const API=(typeof window!=='undefined'&&window.MILLION_CODE_API)||'';
+function apiSongs(data){
+ const kinds={voice:'voices',genre:'genres',mood:'moods',tag:'tags'};
+ return data.songs.map((s,i)=>{
+  const song={id:String(i+1),dbId:s.id,producer:s.producer,title:s.title,year:s.year,voices:[],genres:[],moods:[],tags:[],clue:s.clue||'',weights:{}};
+  for(const a of s.attributes||[]){
+   song.weights[a.kind+':'+a.name]=a.weight;
+   if(kinds[a.kind]&&a.weight>0)song[kinds[a.kind]].push(a.name);
+  }
+  if(s.video_id&&!videos[s.producer+'|'+s.title])videos[s.producer+'|'+s.title]={provider:s.video_provider,id:s.video_id,source:s.source};
+  return song;
+ }).filter(s=>s.producer&&s.title&&s.year&&s.voices.length);
+}
+const ANSWER_VALUE={yes:1,likely:.5,unknown:0,unlikely:-.5,no:-1};
+function reportPlay(payload){
+ if(!API)return;
+ const kinds={voices:'voice',genres:'genre',moods:'mood',tags:'tag',tag:'tag'};
+ const answers=history.map(h=>{
+  const [field,...rest]=h.q.id.split(':');
+  const base={qid:h.q.id,answer:ANSWER_VALUE[h.answer]??0};
+  return kinds[field]?{...base,kind:kinds[field],name:rest.join(':')}:base;
+ });
+ fetch(API+'/api/plays',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({...payload,answers})}).catch(()=>{});
+}
+async function loadData(){
+ const videoMap=await fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+ videos=videoMap||{};
+ if(API){
+  try{
+   const r=await fetch(API+'/api/songs');
+   if(r.ok){const data=await r.json();const list=apiSongs(data);if(list.length>=100)return list;}
+  }catch{}
+ }
+ const raw=await fetch('song-data.tsv').then(r=>{if(!r.ok)throw Error('読み込み失敗');return r.text()});
+ return parseSongs(raw);
+}
+loadData().then(list=>{songs=list;questions=makeQuestions(songs);restore();document.getElementById('footstats').textContent=`${songs.length}曲 / ${new Set(songs.map(x=>x.producer)).size}組`;showHome()}).catch(e=>app.innerHTML='<p class="loading">データを読み込めませんでした。ページを再読み込みしてください。</p>');

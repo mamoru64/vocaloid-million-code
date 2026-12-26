@@ -1506,6 +1506,12 @@
           "name": "電子感",
           "weight": 0.6,
           "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {
@@ -2310,6 +2316,12 @@
           "name": "ライブ熱",
           "weight": 0.6,
           "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {
@@ -4248,6 +4260,12 @@
           "name": "ライブ熱",
           "weight": 0.6,
           "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {

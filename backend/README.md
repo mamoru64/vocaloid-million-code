@@ -58,3 +58,21 @@ npx wrangler dev --local  # 実 Workers 環境で確認する場合
 - フロントの推理エンジンが weight/confidence を対数尤度に直接使う
 - 負け時の「あなたの曲を教えて」UI から POST /api/plays の new_song 連携
 - 荒らし対策: plays のレート制限、重み更新の承認制、管理画面
+
+## CI/CD（GitHub → Cloudflare）
+
+- フロント（dist/）: Cloudflare Pages の Git 連携で main への push ごとに自動デプロイ
+  （プロジェクト名 vocaloid-million-code、ビルドコマンドなし、出力ディレクトリ dist）
+- バックエンド（backend/）: GitHub Actions（.github/workflows/deploy.yml）が
+  main への push（backend/ 変更時）に wrangler deploy を実行。
+  リポジトリ Secrets に CLOUDFLARE_API_TOKEN（Workers/D1 編集権限）と
+  CLOUDFLARE_ACCOUNT_ID の登録が必要。
+
+## ねぎの定期分析
+
+ねぎ（AI）が定期的に収録曲を分析し、属性を増やす。
+- `node backend/scripts/analysis-queue.mjs 30` で分析対象（属性が薄い曲・説明あり優先）を出す
+- 分析結果を `[{song_id, attributes:[{kind,name,weight,confidence}]}]` のJSONにして
+  `node backend/scripts/apply-analysis.mjs analysis.json` で反映
+- 新しいtag属性は3曲以上に付くと自動で質問になる（engine.jsの動的タグ質問）
+- 属性は内部数値（weight -1..1）、質問は定性的、が方針。評価指標は正答まで20問以内

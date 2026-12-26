@@ -26,12 +26,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.event.pull_request.head.ref || 'main' }}
-          fetch-depth: 0
-          persist-credentials: false
+      - name: Check out repository
+        env:
+          CHECKOUT_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          CHECKOUT_REF: ${{ github.event.pull_request.head.ref || 'main' }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$CHECKOUT_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          git check-ref-format "refs/heads/$CHECKOUT_REF"
+          format=sha1
+          if [[ "${#GITHUB_SHA}" == 64 ]]; then format=sha256; fi
+          git init -q --object-format="$format"
+          git fetch --no-tags "https://github.com/$CHECKOUT_REPO.git" "refs/heads/$CHECKOUT_REF"
+          git checkout --detach FETCH_HEAD
+          if [[ -n "$PR_HEAD" ]]; then test "$(git rev-parse HEAD)" = "$PR_HEAD"; fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -71,10 +80,14 @@ jobs:
       group: catalog-production
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: main
-          persist-credentials: false
+      - name: Check out current main
+        run: |
+          set -euo pipefail
+          format=sha1
+          if [[ "${#GITHUB_SHA}" == 64 ]]; then format=sha256; fi
+          git init -q --object-format="$format"
+          git fetch --no-tags https://github.com/mamoru64/vocaloid-million-code.git refs/heads/main
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

@@ -74,7 +74,15 @@ const nicoStats={"ryo|メルト":[17264455,1067672,311613,12,7],"ryo|ワール�
 function makeQuestions(songs) {
  let questions=[];
  // Casual, friendly phrasing that fits all three detectives (かな？/だよね！ style).
- const casual=t=>t.replace(/でしょうか？/g,'かな？').replace(/していますか？/g,'してるかな？').replace(/されていますか？/g,'されてるかな？').replace(/なっていますか？/g,'なってるかな？').replace(/知られていますか？/g,'知られてるかな？').replace(/ですか？/g,'かな？').replace(/ますか？/g,'るかな？');
+ const casual=t=>t.replace(/でしょうか？/g,'かな？')
+  .replace(/知られていますか？/g,'知られてる？').replace(/されていますか？/g,'されてる？')
+  .replace(/なっていますか？/g,'なってる？').replace(/していますか？/g,'してる？')
+  .replace(/れますか？/g,'れる？').replace(/りますか？/g,'る？').replace(/いますか？/g,'いる？')
+  .replace(/きますか？/g,'く？').replace(/ぎますか？/g,'ぐ？').replace(/しますか？/g,'する？')
+  .replace(/ちますか？/g,'つ？').replace(/にますか？/g,'ぬ？').replace(/びますか？/g,'ぶ？')
+  .replace(/みますか？/g,'む？').replace(/せますか？/g,'せる？').replace(/てますか？/g,'てる？')
+  .replace(/ですか？/g,'かな？').replace(/ますか？/g,'る？')
+  .replace(/ているかな？/g,'てる？').replace(/してるかな？/g,'してる？').replace(/知られてるかな？/g,'知られてる？').replace(/っている？/g,'ってる？');
  const add=(id,kind,text,fn,weight=1)=>{const values=songs.map(fn);if(values.some(x=>x===true)&&values.some(x=>x===false))questions.push({id,kind,text:casual(text),values,weight});};
  const stats=songs.map(s=>nicoStats[s.producer+'|'+s.title]);
  const culture=(id,text,fn)=>add('nico:'+id,'ニコニコ文化',text,(_,i)=>stats[i]?fn(...stats[i]):null,.75);

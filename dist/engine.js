@@ -75,7 +75,7 @@ function makeQuestions(songs) {
  let questions=[];
  // Casual, friendly phrasing that fits all three detectives (かな？/だよね！ style).
  const casual=t=>t.replace(/でしょうか？/g,'かな？')
-  .replace(/知られていますか？/g,'知られてる？').replace(/されていますか？/g,'されてる？')
+  .replace(/てきますか？/g,'てくる？').replace(/ていましたか？/g,'てた？').replace(/表しますか？/g,'表す？').replace(/知られていますか？/g,'知られてる？').replace(/されていますか？/g,'されてる？')
   .replace(/なっていますか？/g,'なってる？').replace(/していますか？/g,'してる？')
   .replace(/れますか？/g,'れる？').replace(/りますか？/g,'る？').replace(/いますか？/g,'いる？')
   .replace(/きますか？/g,'く？').replace(/ぎますか？/g,'ぐ？').replace(/しますか？/g,'する？')
@@ -105,10 +105,10 @@ function makeQuestions(songs) {
  }
 
  const cats=(field,kind,template,weight)=>[...new Set(songs.flatMap(x=>x[field]))].forEach(x=>x!=='ジャズ'&&add(field+':'+x,kind,template(x),s=>s[field].length?s[field].includes(x):null,weight));
- add('era:pre2010','年代','2009年以前、ニコ動黎明期に発表された曲ですか？',s=>s.year<=2009,1.1);
- add('era:2010-14','年代','2010〜2014年頃の曲ですか？',s=>s.year>=2010&&s.year<=2014,1.0);
- add('era:2015-19','年代','2015〜2019年頃の曲ですか？',s=>s.year>=2015&&s.year<=2019,1.0);
- add('era:post2020','年代','2020年以降に発表された曲ですか？',s=>s.year>=2020,1.1);
+ add('era:pre2010','年代','2009年以前、ニコ動黎明期に発表された曲？',s=>s.year<=2009,1.1);
+ add('era:2010-14','年代','2010〜2014年頃の曲？',s=>s.year>=2010&&s.year<=2014,1.0);
+ add('era:2015-19','年代','2015〜2019年頃の曲？',s=>s.year>=2015&&s.year<=2019,1.0);
+ add('era:post2020','年代','2020年以降に発表された曲？',s=>s.year>=2020,1.1);
  // Qualitative feel axes: internal weights are numeric (-1..1),
  // questions ask in human, qualitative terms.
  const FEEL_Q={'明るさ':'聴くと元気が出る、明るい曲？','重さ':'音が重くて、ずっしり響く曲？','速さ感':'テンポの速さや疾走感を強く感じる曲？','物語性':'歌詞や世界観に、物語の広がりを感じる曲？','ライブ熱':'ライブで拳を上げたり、みんなで盛り上がれる曲？','電子感':'シンセや電子音が前面に出ている曲？','泣き':'聴いていると、泣きそうになる曲？','不思議さ':'どこか不思議で、独特の世界観がある曲？'};
@@ -124,7 +124,7 @@ function makeQuestions(songs) {
  const tagCounts={}; songs.forEach(s=>s.tags.forEach(t=>tagCounts[t]=(tagCounts[t]||0)+1));
  Object.entries(tagCounts).forEach(([tag,count])=>{
   if(DEF[tag]||count<3)return;
-  add('tag:'+tag,'楽曲の特徴','「'+tag+'」に関連する曲ですか？',s=>s.tags.length?s.tags.includes(tag):null,0.7);
+  add('tag:'+tag,'楽曲の特徴','「'+tag+'」に関連する曲？',s=>s.tags.length?s.tags.includes(tag):null,0.7);
  });
  Object.entries(PROFQ).forEach(([tag,q])=>add('p:'+tag,'クリエイター',q,s=>PROFILE[s.producer]?(PROFILE[s.producer].includes(tag)):null,0.72));
  Object.entries(ALIAS).forEach(([p,q])=>add('alias:'+p,'クリエイター',q,s=>s.producer===p,0.92));
@@ -138,13 +138,13 @@ function makeQuestions(songs) {
  add('title:short','タイトル','曲名が4文字以下ですか？',s=>[...s.title].length<=4,1.0);
  add('title:symbol','タイトル','曲名に句読点・記号が含まれますか？',s=>/[・！!？?。、「」★*×㋰&]/.test(s.title),1.0);
  add('title:digit','タイトル','曲名に数字（39、1000など）が含まれますか？',s=>/\d/.test(s.title),1.0);
- Object.entries(LIVE).forEach(([year,tracks])=>add('live:'+year,'公演・文化','マジカルミライ'+year+'公演で披露された曲ですか？',s=>tracks.has(s.title)?true:s.year> (year==='10周年'?2022:Number(year))?false:null,0.95));
+ Object.entries(LIVE).forEach(([year,tracks])=>add('live:'+year,'公演・文化','マジカルミライ'+year+'公演で披露された曲？',s=>tracks.has(s.title)?true:s.year> (year==='10周年'?2022:Number(year))?false:null,0.95));
  add('multi','歌唱音源','歌う声は2種類以上ですか？',s=>s.voices.length>1||s.voices.includes('複数'),1.05);
  // Fine-grained splits are used only after the broad clues.
  const years=[...new Set(songs.map(s=>s.year))].sort((a,b)=>a-b);
  for(const year of years.slice(1)){
   if([2010,2015,2020].includes(year))continue;
-  add('since:'+year,'発表年',year+'年以降に発表された曲ですか？',s=>s.year>=year,1);
+  add('since:'+year,'発表年',year+'年以降に発表された曲？',s=>s.year>=year,1);
  }
  const postings=new Map();
  function record(id,kind,text,index,weight){

@@ -145,8 +145,11 @@ function apiSongs(data){
    if(kinds[a.kind]&&a.weight>0)song[kinds[a.kind]].push(a.name);
   }
   if(s.video_id&&!videos[s.producer+'|'+s.title])videos[s.producer+'|'+s.title]={provider:s.video_provider,id:s.video_id,source:s.source};
+  // Newly learned songs may lack year/voices yet; keep them visible and guessable.
+  if(!song.year)song.year=new Date().getFullYear();
+  if(!song.voices.length)song.voices=['不明'];
   return song;
- }).filter(s=>s.producer&&s.title&&s.year&&s.voices.length);
+ }).filter(s=>s.producer&&s.title);
 }
 const ANSWER_VALUE={yes:1,likely:.5,unknown:0,unlikely:-.5,no:-1};
 function parseVideoUrl(url){

@@ -1,6 +1,14 @@
 'use strict';
 const split = s => s ? s.split(',').map(x=>x.trim()).filter(Boolean) : [];
 const DEF = {
+ 'マジミラ書下ろし':'マジカルミライのテーマソングとして書き下ろされた曲？',
+ 'マジミラグランプリ':'マジカルミライ楽曲コンテストのグランプリ曲？',
+ 'マジミラ過去公演曲':'マジカルミライの過去公演で披露されたことがある曲？',
+ 'ミクエキスポ':'MIKU EXPOのテーマソングや関連曲？',
+ 'ジャパンツアー':'初音ミクのジャパンツアーに関連する曲？',
+ '雪ミク':'SNOW MIKU（雪ミク）のテーマソング？',
+ 'プロセカ記念楽曲':'プロジェクトセカイの周年記念楽曲？',
+ 'プロセカNEXT':'楽曲コンテスト「プロセカNEXT」の採用作品？',
  '拳':'サビでペンライトを振るより、拳を突き上げたくなる？',
  '合唱':'マイクを客席に向けられたら、みんなでメロディを歌えそう？',
  '大サビ':'ラスサビで会場のペンライトが一斉に高く上がるところ、想像できる？',
@@ -101,7 +109,13 @@ function makeQuestions(songs) {
  cats('voices','歌唱音源',v=> '歌唱に'+({ミク:'初音ミク',リン:'鏡音リン',レン:'鏡音レン',ルカ:'巡音ルカ',テト:'重音テト',flower:'v flower',人間:'人間の声',複数:'複数の音源'}[v]||v)+'が使われていますか？',1.15);
  cats('genres','音楽性',g=>g+'の要素を強く感じる曲ですか？',0.72);
  cats('moods','音楽性',m=>({恋愛:'恋愛感情が曲の主題ですか？',疾走:'テンポが速く、疾走感が強い曲ですか？',切ない:'聴くとどこか切なさや物悲しさを感じる曲ですか？',不穏:'不穏でダークな雰囲気が強いですか？',かわいい:'かわいらしい印象の曲ですか？',風刺:'皮肉や社会風刺が感じられますか？',爽快:'清々しさや爽快感のある曲ですか？',切実:'心の痛みや切実さが伝わる曲ですか？',奇妙:'奇妙さや中毒性が強い曲ですか？',感動:'胸が熱くなる感動的な曲ですか？',壮大:'スケールの大きな壮大さを感じる曲ですか？'}[m]||m+'な雰囲気ですか？'),0.7);
- Object.entries(DEF).forEach(([tag,q])=>add('tag:'+tag, ['拳','合唱','大サビ','低音','静寂'].includes(tag)?'ライブの熱気':['弾幕','ダンス','ネットミーム'].includes(tag)?'ニコニコ文化':['マジミラテーマ','プロセカ書下ろし','雪ミク','ゲーム','アニメ','CM','企業企画','ボカコレ1位','ボカコレ上位','コール','ダンス','ネットミーム'].includes(tag)?'公演・文化':'楽曲の特徴',q,s=>tag==='ジャズ'&&s.genres.includes(tag)?true:s.tags.length?s.tags.includes(tag):null,['マジミラテーマ','プロセカ書下ろし','ボカコレ1位','ボカコレ上位','カゲプロ','雪ミク'].includes(tag)?1.08:0.7));
+ Object.entries(DEF).forEach(([tag,q])=>add('tag:'+tag, ['拳','合唱','大サビ','低音','静寂'].includes(tag)?'ライブの熱気':['弾幕','ダンス','ネットミーム'].includes(tag)?'ニコニコ文化':['マジミラテーマ','プロセカ書下ろし','雪ミク','ゲーム','アニメ','CM','企業企画','ボカコレ1位','ボカコレ上位','コール','ダンス','ネットミーム','マジミラ書下ろし','マジミラグランプリ','マジミラ過去公演曲','ミクエキスポ','ジャパンツアー','プロセカ記念楽曲','プロセカNEXT'].includes(tag)?'公演・文化':'楽曲の特徴',q,s=>tag==='ジャズ'&&s.genres.includes(tag)?true:s.tags.length?s.tags.includes(tag):null,['マジミラテーマ','プロセカ書下ろし','ボカコレ1位','ボカコレ上位','カゲプロ','雪ミク','マジミラ書下ろし','マジミラグランプリ','ミクエキスポ','プロセカ記念楽曲'].includes(tag)?1.08:0.7));
+ // Dynamic tags added by analysis (not in DEF) also become questions.
+ const tagCounts={}; songs.forEach(s=>s.tags.forEach(t=>tagCounts[t]=(tagCounts[t]||0)+1));
+ Object.entries(tagCounts).forEach(([tag,count])=>{
+  if(DEF[tag]||count<3)return;
+  add('tag:'+tag,'楽曲の特徴','「'+tag+'」に関連する曲ですか？',s=>s.tags.length?s.tags.includes(tag):null,0.7);
+ });
  Object.entries(PROFQ).forEach(([tag,q])=>add('p:'+tag,'クリエイター',q,s=>PROFILE[s.producer]?(PROFILE[s.producer].includes(tag)):null,0.72));
  Object.entries(ALIAS).forEach(([p,q])=>add('alias:'+p,'クリエイター',q,s=>s.producer===p,0.92));
  add('p:latin','クリエイター','P名義は主に英字・数字・記号で表記されますか？',s=>/^[A-Za-z0-9*＠@. _-]+$/.test(s.producer),0.95);

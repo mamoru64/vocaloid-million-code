@@ -124,7 +124,7 @@ function makeQuestions(songs) {
  const tagCounts={}; songs.forEach(s=>s.tags.forEach(t=>tagCounts[t]=(tagCounts[t]||0)+1));
  Object.entries(tagCounts).forEach(([tag,count])=>{
   if(DEF[tag]||count<3)return;
-  add('tag:'+tag,'楽曲の特徴','「'+tag+'」がテーマやモチーフに入る？',s=>s.tags.length?s.tags.includes(tag):null,0.7);
+  add('tag:'+tag,'楽曲の特徴','「'+tag+'」に関連する曲？',s=>s.tags.length?s.tags.includes(tag):null,0.7);
  });
  Object.entries(PROFQ).forEach(([tag,q])=>add('p:'+tag,'クリエイター',q,s=>PROFILE[s.producer]?(PROFILE[s.producer].includes(tag)):null,0.72));
  Object.entries(ALIAS).forEach(([p,q])=>add('alias:'+p,'クリエイター',q,s=>s.producer===p,0.92));

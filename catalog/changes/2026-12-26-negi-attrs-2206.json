@@ -63,72 +63,6 @@
       }
     },
     {
-      "producer": "ポリスピカデリー",
-      "title": "ナーヴ・インパルス",
-      "year": 2017,
-      "attributes": [
-        {
-          "kind": "voice",
-          "name": "レン",
-          "weight": 1,
-          "confidence": 1
-        },
-        {
-          "kind": "genre",
-          "name": "電子",
-          "weight": 0.9,
-          "confidence": 0.8
-        },
-        {
-          "kind": "genre",
-          "name": "ロック",
-          "weight": 0.9,
-          "confidence": 0.8
-        },
-        {
-          "kind": "mood",
-          "name": "疾走",
-          "weight": 0.9,
-          "confidence": 0.75
-        },
-        {
-          "kind": "mood",
-          "name": "奇妙",
-          "weight": 0.9,
-          "confidence": 0.75
-        },
-        {
-          "kind": "tag",
-          "name": "電子",
-          "weight": 0.9,
-          "confidence": 0.8
-        },
-        {
-          "kind": "feel",
-          "name": "電子感",
-          "weight": 0.7,
-          "confidence": 0.7
-        },
-        {
-          "kind": "feel",
-          "name": "速さ感",
-          "weight": 0.7,
-          "confidence": 0.7
-        },
-        {
-          "kind": "feel",
-          "name": "不思議さ",
-          "weight": 0.7,
-          "confidence": 0.7
-        }
-      ],
-      "video": {
-        "provider": "nico",
-        "id": "sm30686469",
-        "source": "https://www.nicovideo.jp/watch/sm30686469"
-      }
-    },
-    {
       "producer": "一二三",
       "title": "結い傷な",
       "year": 2019,
@@ -1422,6 +1356,12 @@
           "name": "明るさ",
           "weight": 0.7,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {
@@ -2940,6 +2880,12 @@
           "name": "泣き",
           "weight": 0.7,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {
@@ -3012,6 +2958,12 @@
           "name": "電子感",
           "weight": 0.7,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {
@@ -4200,6 +4152,12 @@
           "name": "電子感",
           "weight": 0.7,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {
@@ -4452,6 +4410,12 @@
           "name": "ライブ熱",
           "weight": 0.7,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "アニメ",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {

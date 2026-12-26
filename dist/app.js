@@ -168,8 +168,8 @@ function reportPlay(payload){
   const base={qid:h.q.id,answer:ANSWER_VALUE[h.answer]??0};
   return kinds[field]?{...base,kind:kinds[field],name:rest.join(':')}:base;
  });
- fetch(API+'/api/plays',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({...payload,answers})}).catch(()=>{});
+ return fetch(API+'/api/plays',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({...payload,answers})}).then(r=>r.ok?r.json():null).catch(()=>null);
 }
 async function loadData(){
  const videoMap=await fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}));

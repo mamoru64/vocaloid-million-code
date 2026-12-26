@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "vocaloid-million-code"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "e87828e6-4bfc-4000-92fe-62cdf8aaa67d"

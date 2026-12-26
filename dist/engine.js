@@ -352,7 +352,11 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
   if(cut!==null&&(cut<minLen||cut>=maxLen))continue;
   if(letter&&step<8)continue;
   if(q.id.startsWith('length:')&&step<6)continue;
-  if(q.id.startsWith('fact:')&&(step<6||facts>=2||prev===q.kind||ranking[0].p<.012))continue;
+  // Song-identifying questions (deep clues, anniversary/grand-prix tags) only
+  // just before the final guess. Producer-identifying questions are fine anytime.
+  const identifying=q.id.startsWith('fact:')||/^tag:(プロセカ記念楽曲|マジミラグランプリ|マジミラ書下ろし|雪ミク|ミクエキスポ|ジャパンツアー|プロセカNEXT)$/.test(q.id);
+  if(identifying&&ranking[0].p<.2&&step<14)continue;
+  if(q.id.startsWith('fact:')&&(facts>=2||prev===q.kind))continue;
   if(q.id.startsWith('alias:')&&step<3)continue;
   let yes=0,no=0;
   if(q.indices){

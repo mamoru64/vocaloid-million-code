@@ -43,14 +43,25 @@ node --test backend/tests/catalog-sync.test.mjs
 
 PRは認証情報なしで入力検証・SQLiteテスト・公開APIとの反映予定照合を行う。本番書き込みは main の GitHub Actions のみ。各バッチは未取込分だけを反映し、公開APIで曲・年・動画ID・属性の存在を確認した時点で取込済みと記録する。確認に失敗した場合は原因を確認してから再実行する。中断後の再実行は不足分を補い、確認済みの既存属性は上書きしない。
 
-初回のみ GitHub の **Settings → Environments → catalog-production** に以下を設定する。Environmentのデプロイブランチは main のみに制限する。権限は対象Cloudflareアカウントの **D1 Edit** に絞り、トークンの値はGitHubのSecret欄だけに入れる。
+### 初回設定：GitHub Actions から本番D1に接続する
 
-| 種類 | 名前 | 値 |
+1. Cloudflareで本番 Worker `vocaloid-million-code-api` の **Bindings** を開き、`DB` が既存の D1 `vocaloid-million-code` に接続されていることを確認する。
+2. Cloudflareの **API Tokens** で、対象アカウントだけに限定した取込専用のカスタムトークンを作る。権限は **Account → D1 → Edit** のみ。Workersのデプロイ権限やGlobal API Keyは不要。
+3. このリポジトリの [Settings → Environments](https://github.com/mamoru64/vocaloid-million-code/settings/environments) で `catalog-production` を開く（なければ作成）。**Deployment branches and tags** は `main` のみに制限する。次の表に従って登録する。名前は大文字・アンダースコアも含めてそのまま使う。
+
+| GitHubの入力欄 | 名前 | 入れる値 |
 | --- | --- | --- |
-| Secret | `CLOUDFLARE_API_TOKEN` | 対象アカウント用D1 Edit APIトークン |
-| Variable | `CLOUDFLARE_ACCOUNT_ID` | 既存Workerと同じアカウントID |
-| Variable | `CLOUDFLARE_D1_DATABASE_ID` | WorkerがDBとして使う既存本番D1のUUID |
+| Environment secrets → Add environment secret | `CLOUDFLARE_API_TOKEN` | 手順2で発行した D1 Edit トークン。値はこの欄にだけ貼る。 |
+| Environment variables → Add environment variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflareで本番Workerを開いている**アカウント**の Account ID（32桁の16進数）。ドメインの Zone ID ではない。 |
+| Environment variables → Add environment variable | `CLOUDFLARE_D1_DATABASE_ID` | 本番D1 `vocaloid-million-code` の Database ID。現在の設定値は `e87828e6-4bfc-4000-92fe-62cdf8aaa67d`（[backend/wrangler.toml](../backend/wrangler.toml) の `database_id` と照合）。 |
 
-設定後、Actions → **Catalog validation and D1 sync → Run workflow**（main）で初回取込を実行する。通常はマージ時に自動実行する。反映結果は実行ログの公開API照合を確認し、曲数だけでは判定しない。新規D1の作成や既存データの全件再投入は不要。
+トークンはチャット・PR・コミット・スクリーンショットに載せない。Account ID と Database ID は **Variables** に登録する。Secrets にだけ登録しても、この取込ジョブの `vars.*` には渡らない。
+
+### 初回の40曲を取り込む
+
+- GitHub Actionsの [Catalog validation and D1 sync](https://github.com/mamoru64/vocaloid-million-code/actions/workflows/catalog-sync.yml) → **Run workflow** → `main`。または、接続設定不足で止まった既存の実行から **Re-run failed jobs** を選ぶ。
+- `sync` のログで `2026-12-26-pr-17: verified 40 song records via public API` を確認する。既存の本番データもあるため、サイトの合計曲数だけでは判定しない。以後は変更JSONのマージ時に自動実行する。新規D1の作成や既存データの全件再投入は不要。
+- `Configure production D1 account, database and token before applying` は入力欄・名前・値の形式を確認する合図。この時点ではD1への書き込みはまだ行われていない。
+- **Deploy to Cloudflare** はWorker本体の再デプロイ。これが成功しても、別の **Catalog validation and D1 sync** が成功するまでは楽曲が反映されたとはみなさない。
 
 参考：[Cloudflare D1 Query API](https://developers.cloudflare.com/api/d1/methods/query/)

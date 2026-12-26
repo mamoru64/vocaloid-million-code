@@ -59,6 +59,12 @@
           "name": "電子感",
           "weight": 0.6,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ収録曲",
+          "weight": 1,
+          "confidence": 0.95
         }
       ]
     },
@@ -4937,6 +4943,12 @@
           "name": "ライブ熱",
           "weight": 0.8,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ収録曲",
+          "weight": 1,
+          "confidence": 0.95
         }
       ]
     },
@@ -6352,72 +6364,6 @@
           "kind": "feel",
           "name": "ライブ熱",
           "weight": 0.7,
-          "confidence": 0.7
-        }
-      ]
-    },
-    {
-      "producer": "ポリスピカデリー",
-      "title": "曖昧さ回避",
-      "year": 2016,
-      "video": {
-        "provider": "nico",
-        "id": "sm28038974",
-        "source": "https://www.nicovideo.jp/watch/sm28038974"
-      },
-      "attributes": [
-        {
-          "kind": "voice",
-          "name": "レン",
-          "weight": 1,
-          "confidence": 1
-        },
-        {
-          "kind": "genre",
-          "name": "ロック",
-          "weight": 0.9,
-          "confidence": 0.85
-        },
-        {
-          "kind": "genre",
-          "name": "電子",
-          "weight": 0.7,
-          "confidence": 0.75
-        },
-        {
-          "kind": "mood",
-          "name": "疾走",
-          "weight": 0.85,
-          "confidence": 0.8
-        },
-        {
-          "kind": "mood",
-          "name": "切実",
-          "weight": 0.7,
-          "confidence": 0.7
-        },
-        {
-          "kind": "tag",
-          "name": "バンド",
-          "weight": 0.8,
-          "confidence": 0.75
-        },
-        {
-          "kind": "tag",
-          "name": "ギター",
-          "weight": 0.8,
-          "confidence": 0.75
-        },
-        {
-          "kind": "feel",
-          "name": "速さ感",
-          "weight": 0.8,
-          "confidence": 0.7
-        },
-        {
-          "kind": "feel",
-          "name": "重さ",
-          "weight": 0.5,
           "confidence": 0.7
         }
       ]

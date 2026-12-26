@@ -28,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || 'main' }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -40,6 +42,10 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags https://github.com/mamoru64/vocaloid-million-code.git refs/heads/main:refs/remotes/catalog-base/main
+            BASE_SHA="$(git merge-base HEAD refs/remotes/catalog-base/main)"
+          fi
           if git diff --no-renames --name-only --diff-filter=DMRT "$BASE_SHA" HEAD -- catalog/changes/ | grep -q .; then
             echo 'Catalog manifests are append-only.'
             exit 1

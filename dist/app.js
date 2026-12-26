@@ -81,7 +81,7 @@ app.addEventListener('toggle',e=>{
  item.lastElementChild.innerHTML=item.open?videoMarkup(songs[item.dataset.track]):'';
 },true);
 function showGuess(top){setMode('guess');result=top.song;save();const s=result;
- app.innerHTML=`<section class="result"><div class="result-heading">${mini('confident')}<div><div class="eyebrow" id="result-label">${esc(detective())}の推理結果</div><h2 id="result-question">もしかして、この曲？</h2><p class="tip" id="result-count">${history.length}問で推理しました</p></div></div><div class="result-card"><h1>${esc(s.title)}</h1><div class="producer">${esc(s.producer)}</div><div class="meta">${s.year}年 ・ ${esc(s.voices.join(' / '))}</div>${videoMarkup(s)}${s.clue?'<div class="fact">'+esc(s.clue)+'</div>':''}</div><div id="result-controls"><div class="result-actions"><button class="primary" data-act="win">正解！</button><button class="secondary" data-act="reject">違う、続けて</button></div>${shortlist()}<button class="plain" data-act="miss">収録されていないかも</button></div></section>`;
+ app.innerHTML=`<section class="result"><div class="result-heading">${mini('confident')}<div><div class="eyebrow" id="result-label">${esc(detective())}の推理結果</div><h2 id="result-question">もしかして、この曲？</h2><p class="tip" id="result-count">${history.length}問で推理しました</p></div></div><div class="result-card"><h1>${esc(s.title)}</h1><div class="producer">${esc(s.producer)}</div><div class="meta">${s.publishedAt?esc(s.publishedAt.slice(0,7).replace('-','年'))+'月':s.year+'年'} ・ ${esc(s.voices.join(' / '))}${s.viewCount?' ・ '+Number(s.viewCount).toLocaleString()+'回再生':''}</div>${videoMarkup(s)}${s.clue?'<div class="fact">'+esc(s.clue)+'</div>':''}</div><div id="result-controls"><div class="result-actions"><button class="primary" data-act="win">正解！</button><button class="secondary" data-act="reject">違う、続けて</button></div>${shortlist()}<button class="plain" data-act="miss">収録されていないかも</button></div></section>`;
  window.scrollTo(0,0);
 }
 function showWin(){setMode('win');try{const r=JSON.parse(localStorage.getItem('million-code-wins')||'[]');r.push({song:result.title,producer:result.producer,questions:history.length,date:new Date().toISOString()});localStorage.setItem('million-code-wins',JSON.stringify(r));localStorage.removeItem('million-code-round')}catch{}
@@ -139,14 +139,17 @@ const API=(typeof window!=='undefined'&&window.MILLION_CODE_API)||'';
 function apiSongs(data){
  const kinds={voice:'voices',genre:'genres',mood:'moods',tag:'tags'};
  return data.songs.map((s,i)=>{
-  const song={id:String(i+1),dbId:s.id,producer:s.producer,title:s.title,year:s.year,voices:[],genres:[],moods:[],tags:[],clue:s.clue||'',weights:{}};
+  const song={id:String(i+1),dbId:s.id,producer:s.producer,title:s.title,year:s.year,voices:[],genres:[],moods:[],tags:[],clue:s.clue||'',publishedAt:s.published_at||null,viewCount:s.view_count||null,weights:{}};
   for(const a of s.attributes||[]){
    song.weights[a.kind+':'+a.name]=a.weight;
    if(kinds[a.kind]&&a.weight>0)song[kinds[a.kind]].push(a.name);
   }
   if(s.video_id&&!videos[s.producer+'|'+s.title])videos[s.producer+'|'+s.title]={provider:s.video_provider,id:s.video_id,source:s.source};
+  // Newly learned songs may lack year/voices yet; keep them visible and guessable.
+  if(!song.year)song.year=new Date().getFullYear();
+  if(!song.voices.length)song.voices=['不明'];
   return song;
- }).filter(s=>s.producer&&s.title&&s.year&&s.voices.length);
+ }).filter(s=>s.producer&&s.title);
 }
 const ANSWER_VALUE={yes:1,likely:.5,unknown:0,unlikely:-.5,no:-1};
 function parseVideoUrl(url){

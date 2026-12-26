@@ -17,10 +17,12 @@ jobs:
           curl -sL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/tarball/main -o /tmp/repo.tar.gz
           mkdir -p src
           tar xzf /tmp/repo.tar.gz --strip-components=1 -C src
-      - name: Deploy Worker (backend API)
-        uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: src/backend
-          command: deploy
+          node-version: 20
+      - name: Deploy Worker (backend API)
+        working-directory: src/backend
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 deploy

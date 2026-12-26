@@ -109,7 +109,7 @@ function action(a){switch(a){
  case 'reject':excluded.push(result.id);if(excluded.length>=6){showMiss();break}advance(true,'puzzled');break;
  case 'miss':showMiss();break;
  case 'home':clear();showHome();break;
- case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim(),mv=document.getElementById('missing-mv')?.value.trim()||'',desc=document.getElementById('missing-desc')?.value.trim()||'';if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));reportPlay({result:'lose',guessed_song_id:result?.dbId??null,new_song:producer?{producer,title,clue:desc,...parseVideoUrl(mv)}:undefined});document.getElementById('toast').textContent=API&&producer?'記録しました。次回から当てられるよう学習します！':'この端末に記録しました。'}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
+ case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim(),mv=document.getElementById('missing-mv')?.value.trim()||'',desc=document.getElementById('missing-desc')?.value.trim()||'';if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));const toast=document.getElementById('toast');toast.textContent='記録中…';reportPlay({result:'lose',guessed_song_id:result?.dbId??null,new_song:producer?{producer,title,clue:desc,...parseVideoUrl(mv)}:undefined}).then(r=>{toast.textContent=!API||!producer?'この端末に記録しました。':r?.registered_new?'新しい曲として登録しました！次回から当てられるよう学習します♪':r?'この曲は収録済みでした。属性を学習して強化しました！':'記録に失敗しました。通信を確認してね。';})}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
  case 'share':{const text=`ボカロ探偵 MILLION CODE が「${result.title} / ${result.producer}」を${history.length}問で当てた！\n${location.href}`;if(navigator.share){navigator.share({text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>document.getElementById('toast').textContent='コピーしました。').catch(()=>{})}else document.getElementById('toast').textContent=text;break;}
 }}
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});
@@ -161,7 +161,7 @@ function parseVideoUrl(url){
  return {source:url};
 }
 function reportPlay(payload){
- if(!API)return;
+ if(!API)return Promise.resolve(null);
  const kinds={voices:'voice',genres:'genre',moods:'mood',tags:'tag',tag:'tag',feel:'feel'};
  const answers=history.map(h=>{
   const [field,...rest]=h.q.id.split(':');

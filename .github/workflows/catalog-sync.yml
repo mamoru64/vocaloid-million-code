@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'catalog/changes/**'
+      - 'catalog/corrections/**'
       - 'backend/scripts/catalog-*.mjs'
       - 'backend/tests/catalog-sync.test.mjs'
       - 'backend/schema.sql'
@@ -12,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'catalog/changes/**'
+      - 'catalog/corrections/**'
       - 'backend/scripts/catalog-*.mjs'
       - 'backend/tests/catalog-sync.test.mjs'
       - 'backend/schema.sql'
@@ -55,11 +57,11 @@ jobs:
             git fetch --no-tags https://github.com/mamoru64/vocaloid-million-code.git refs/heads/main:refs/remotes/catalog-base/main
             BASE_SHA="$(git merge-base HEAD refs/remotes/catalog-base/main)"
           fi
-          if git diff --no-renames --name-only --diff-filter=DMRT "$BASE_SHA" HEAD -- catalog/changes/ | grep -q .; then
+          if git diff --no-renames --name-only --diff-filter=DMRT "$BASE_SHA" HEAD -- catalog/changes/ catalog/corrections/ | grep -q .; then
             echo 'Catalog manifests are append-only.'
             exit 1
           fi
-          if ! git diff --quiet "$BASE_SHA" HEAD -- dist/song-data.tsv &&             git diff --quiet "$BASE_SHA" HEAD -- catalog/changes/; then
+          if ! git diff --quiet "$BASE_SHA" HEAD -- dist/song-data.tsv &&             git diff --quiet "$BASE_SHA" HEAD -- catalog/changes/ catalog/corrections/; then
             echo 'Changes to the bundled song catalogue require a reviewed production JSON manifest.'
             exit 1
           fi
@@ -68,7 +70,7 @@ jobs:
             [[ "$id" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{1,48}\.json$ ]]
             node backend/scripts/catalog-sync.mjs preview "${id%.json}" >> "$GITHUB_STEP_SUMMARY"
             echo >> "$GITHUB_STEP_SUMMARY"
-          done < <(git diff --name-only --diff-filter=A "$BASE_SHA" HEAD -- catalog/changes/)
+          done < <(git diff --name-only --diff-filter=A "$BASE_SHA" HEAD -- catalog/changes/ catalog/corrections/)
 
   sync:
     if: github.repository == 'mamoru64/vocaloid-million-code' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

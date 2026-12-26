@@ -67,6 +67,46 @@ async function learn(db, songId, answers, direction) {
   }
 }
 
+
+// Mechanically fetch metadata from the MV URL (best effort, no API key).
+async function fetchVideoMeta(provider, id) {
+  try {
+    if (provider === 'nico') {
+      const res = await fetch(`https://ext.nicovideo.jp/api/getthumbinfo/${id}`);
+      const xml = await res.text();
+      const pick = tag => xml.match(new RegExp(`<${tag}>([^<]*)</${tag}>`))?.[1] ?? null;
+      return {
+        published_at: pick('first_retrieve'),
+        view_count: Number(pick('view_counter')) || null,
+        comment_count: Number(pick('comment_num')) || null,
+        mylist_count: Number(pick('mylist_counter')) || null,
+      };
+    }
+    if (provider === 'youtube') {
+      const res = await fetch(`https://www.youtube.com/watch?v=${id}`, {
+        headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ja' },
+      });
+      const html = await res.text();
+      const publish = html.match(/"publishDate":"([^"]+)"/)?.[1]
+        ?? html.match(/"uploadDate":"([^"]+)"/)?.[1] ?? null;
+      const views = html.match(/"viewCount":"(\d+)"/)?.[1] ?? null;
+      return { published_at: publish, view_count: views ? Number(views) : null };
+    }
+  } catch { /* best effort */ }
+  return {};
+}
+
+async function enrichSong(db, songId, provider, videoId) {
+  if (!provider || !videoId) return;
+  const meta = await fetchVideoMeta(provider, videoId);
+  if (!meta.published_at && !meta.view_count) return;
+  const year = meta.published_at ? Number(meta.published_at.slice(0, 4)) : null;
+  await db.prepare(
+    `UPDATE songs SET published_at=COALESCE(?,published_at), view_count=COALESCE(?,view_count),
+     year=COALESCE(year,?), updated_at=datetime('now') WHERE id=?`
+  ).bind(meta.published_at ?? null, meta.view_count ?? null, year, songId).run();
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -113,6 +153,7 @@ export default {
         ).bind(b.producer, b.title, b.year ?? null, b.clue ?? '',
                b.video_provider ?? null, b.video_id ?? null, b.source ?? null).first();
         await setSongAttributes(db, r.id, b.attributes);
+        await enrichSong(db, r.id, b.video_provider, b.video_id);
         return json({ id: r.id }, 201);
       }
       const m = path.match(/^\/api\/songs\/(\d+)\/attributes$/);
@@ -136,6 +177,7 @@ export default {
           ).bind(b.new_song.producer, b.new_song.title, b.new_song.year ?? null, b.new_song.clue ?? '',
                  b.new_song.video_provider ?? null, b.new_song.video_id ?? null, b.new_song.source ?? null).first();
           correctId = r.id;
+          await enrichSong(db, correctId, b.new_song.video_provider, b.new_song.video_id);
           await setSongAttributes(db, correctId,
             (b.answers || []).filter(a => a.kind && a.name && Number(a.answer) > 0)
               .map(a => ({ kind: a.kind, name: a.name, weight: clamp(Number(a.answer), -1, 1), confidence: 0.5 })));

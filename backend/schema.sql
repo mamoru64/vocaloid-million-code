@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS songs (
   video_provider TEXT,
   video_id TEXT,
   source TEXT,
+  published_at TEXT,
+  view_count INTEGER,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE(producer, title)

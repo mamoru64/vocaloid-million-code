@@ -5196,12 +5196,6 @@
           "name": "速さ感",
           "weight": 0.7,
           "confidence": 0.75
-        },
-        {
-          "kind": "tag",
-          "name": "雪ミク",
-          "weight": 1,
-          "confidence": 0.95
         }
       ],
       "video": {

@@ -9,7 +9,7 @@
       "video": {
         "provider": "nico",
         "id": "sm20704019",
-        "source": "https://nicodb.jp/v/bgm/detail/432349"
+        "source": "https://www.nicovideo.jp/watch/sm20704019"
       },
       "attributes": [
         {
@@ -49,12 +49,6 @@
           "confidence": 0.7
         },
         {
-          "kind": "tag",
-          "name": "企業企画",
-          "weight": 1,
-          "confidence": 0.95
-        },
-        {
           "kind": "feel",
           "name": "不思議さ",
           "weight": 0.9,
@@ -87,7 +81,7 @@
       "video": {
         "provider": "nico",
         "id": "sm22782358",
-        "source": "https://nicodb.jp/v/bgm/detail/14203891"
+        "source": "https://www.nicovideo.jp/watch/sm22782358"
       },
       "attributes": [
         {
@@ -165,7 +159,7 @@
       "video": {
         "provider": "nico",
         "id": "sm39164569",
-        "source": "https://nicodb.jp/v/bgm/detail/5272155"
+        "source": "https://www.nicovideo.jp/watch/sm39164569"
       },
       "attributes": [
         {
@@ -243,7 +237,7 @@
       "video": {
         "provider": "nico",
         "id": "sm37896439",
-        "source": "https://nicodb.jp/v/bgm/detail/87549428"
+        "source": "https://www.nicovideo.jp/watch/sm37896439"
       },
       "attributes": [
         {
@@ -315,7 +309,7 @@
       "video": {
         "provider": "nico",
         "id": "sm23336299",
-        "source": "https://nicodb.jp/v/bgm/detail/2686789"
+        "source": "https://www.nicovideo.jp/watch/sm23336299"
       },
       "attributes": [
         {
@@ -399,7 +393,7 @@
       "video": {
         "provider": "nico",
         "id": "sm24699073",
-        "source": "https://nicodb.jp/v/bgm/detail/3489219"
+        "source": "https://www.nicovideo.jp/watch/sm24699073"
       },
       "attributes": [
         {
@@ -477,7 +471,7 @@
       "video": {
         "provider": "nico",
         "id": "sm41357830",
-        "source": "https://nicodb.jp/v/bgm/detail/56431939"
+        "source": "https://www.nicovideo.jp/watch/sm41357830"
       },
       "attributes": [
         {
@@ -549,7 +543,7 @@
       "video": {
         "provider": "nico",
         "id": "sm43931346",
-        "source": "https://nicodb.jp/v/bgm/detail/865591"
+        "source": "https://www.nicovideo.jp/watch/sm43931346"
       },
       "attributes": [
         {
@@ -621,7 +615,7 @@
       "video": {
         "provider": "nico",
         "id": "sm43092457",
-        "source": "https://nicodb.jp/v/bgm/detail/42004123"
+        "source": "https://www.nicovideo.jp/watch/sm43092457"
       },
       "attributes": [
         {
@@ -699,7 +693,7 @@
       "video": {
         "provider": "nico",
         "id": "sm34310948",
-        "source": "https://nicodb.jp/v/bgm/detail/1646151"
+        "source": "https://www.nicovideo.jp/watch/sm34310948"
       },
       "attributes": [
         {
@@ -777,7 +771,7 @@
       "video": {
         "provider": "nico",
         "id": "sm22287708",
-        "source": "https://nicodb.jp/v/bgm/detail/33110496"
+        "source": "https://www.nicovideo.jp/watch/sm22287708"
       },
       "attributes": [
         {
@@ -849,7 +843,7 @@
       "video": {
         "provider": "nico",
         "id": "sm9354208",
-        "source": "https://nicodb.jp/v/bgm/detail/76265"
+        "source": "https://www.nicovideo.jp/watch/sm9354208"
       },
       "attributes": [
         {
@@ -927,7 +921,7 @@
       "video": {
         "provider": "nico",
         "id": "sm15479882",
-        "source": "https://nicodb.jp/v/bgm/detail/15104449"
+        "source": "https://www.nicovideo.jp/watch/sm15479882"
       },
       "attributes": [
         {
@@ -1005,7 +999,7 @@
       "video": {
         "provider": "nico",
         "id": "sm46904359",
-        "source": "https://nicodb.jp/v/bgm/detail/78166728"
+        "source": "https://www.nicovideo.jp/watch/sm46904359"
       },
       "attributes": [
         {
@@ -1083,7 +1077,7 @@
       "video": {
         "provider": "nico",
         "id": "sm45320426",
-        "source": "https://nicodb.jp/v/bgm/detail/10917285"
+        "source": "https://www.nicovideo.jp/watch/sm45320426"
       },
       "attributes": [
         {
@@ -1155,7 +1149,7 @@
       "video": {
         "provider": "nico",
         "id": "sm33500749",
-        "source": "https://nicodb.jp/v/bgm/detail/32646403"
+        "source": "https://www.nicovideo.jp/watch/sm33500749"
       },
       "attributes": [
         {
@@ -1227,7 +1221,7 @@
       "video": {
         "provider": "nico",
         "id": "sm46278358",
-        "source": "https://nicodb.jp/v/bgm/detail/88956260"
+        "source": "https://www.nicovideo.jp/watch/sm46278358"
       },
       "attributes": [
         {
@@ -1299,7 +1293,7 @@
       "video": {
         "provider": "nico",
         "id": "sm8947460",
-        "source": "https://nicodb.jp/v/bgm/detail/308936"
+        "source": "https://www.nicovideo.jp/watch/sm8947460"
       },
       "attributes": [
         {
@@ -1377,7 +1371,7 @@
       "video": {
         "provider": "nico",
         "id": "sm29885342",
-        "source": "https://nicodb.jp/v/bgm/detail/2798037"
+        "source": "https://www.nicovideo.jp/watch/sm29885342"
       },
       "attributes": [
         {
@@ -1446,11 +1440,10 @@
       "producer": "ナユタン星人",
       "title": "水色侵略",
       "year": 2022,
-      "clue": "GALAXY LIVE 2020のテーマ曲として発表された、水色の侵略を描く電子ポップ",
       "video": {
         "provider": "nico",
         "id": "sm40324775",
-        "source": "https://nicodb.jp/v/bgm/detail/49716308"
+        "source": "https://www.nicovideo.jp/watch/sm40324775"
       },
       "attributes": [
         {
@@ -1534,7 +1527,7 @@
       "video": {
         "provider": "nico",
         "id": "sm34154493",
-        "source": "https://nicodb.jp/v/bgm/detail/276638"
+        "source": "https://www.nicovideo.jp/watch/sm34154493"
       },
       "attributes": [
         {
@@ -1612,7 +1605,7 @@
       "video": {
         "provider": "nico",
         "id": "sm15156181",
-        "source": "https://nicodb.jp/v/bgm/detail/12440440"
+        "source": "https://www.nicovideo.jp/watch/sm15156181"
       },
       "attributes": [
         {
@@ -1690,7 +1683,7 @@
       "video": {
         "provider": "nico",
         "id": "sm21920280",
-        "source": "https://nicodb.jp/v/bgm/detail/5619789"
+        "source": "https://www.nicovideo.jp/watch/sm21920280"
       },
       "attributes": [
         {
@@ -1762,7 +1755,7 @@
       "video": {
         "provider": "nico",
         "id": "sm41605485",
-        "source": "https://nicodb.jp/v/bgm/detail/79470667"
+        "source": "https://www.nicovideo.jp/watch/sm41605485"
       },
       "attributes": [
         {
@@ -1834,7 +1827,7 @@
       "video": {
         "provider": "nico",
         "id": "sm23692113",
-        "source": "https://nicodb.jp/v/bgm/detail/787823"
+        "source": "https://www.nicovideo.jp/watch/sm23692113"
       },
       "attributes": [
         {
@@ -1912,7 +1905,7 @@
       "video": {
         "provider": "nico",
         "id": "sm33504824",
-        "source": "https://nicodb.jp/v/bgm/detail/52158359"
+        "source": "https://www.nicovideo.jp/watch/sm33504824"
       },
       "attributes": [
         {
@@ -1990,7 +1983,7 @@
       "video": {
         "provider": "nico",
         "id": "sm22925995",
-        "source": "https://nicodb.jp/v/bgm/detail/120867"
+        "source": "https://www.nicovideo.jp/watch/sm22925995"
       },
       "attributes": [
         {
@@ -2062,7 +2055,7 @@
       "video": {
         "provider": "nico",
         "id": "sm37486337",
-        "source": "https://nicodb.jp/v/bgm/detail/86944362"
+        "source": "https://www.nicovideo.jp/watch/sm37486337"
       },
       "attributes": [
         {
@@ -2128,7 +2121,7 @@
       "video": {
         "provider": "nico",
         "id": "sm44038106",
-        "source": "https://nicodb.jp/v/bgm/detail/117400184"
+        "source": "https://www.nicovideo.jp/watch/sm44038106"
       },
       "attributes": [
         {
@@ -2194,7 +2187,7 @@
       "video": {
         "provider": "nico",
         "id": "sm38809270",
-        "source": "https://nicodb.jp/v/bgm/detail/83706458"
+        "source": "https://www.nicovideo.jp/watch/sm38809270"
       },
       "attributes": [
         {
@@ -2272,7 +2265,7 @@
       "video": {
         "provider": "nico",
         "id": "sm14775389",
-        "source": "https://nicodb.jp/v/bgm/detail/15918028"
+        "source": "https://www.nicovideo.jp/watch/sm14775389"
       },
       "attributes": [
         {
@@ -2350,7 +2343,7 @@
       "video": {
         "provider": "nico",
         "id": "sm44878787",
-        "source": "https://nicodb.jp/v/bgm/detail/51801260"
+        "source": "https://www.nicovideo.jp/watch/sm44878787"
       },
       "attributes": [
         {
@@ -2416,7 +2409,7 @@
       "video": {
         "provider": "nico",
         "id": "sm24455219",
-        "source": "https://nicodb.jp/v/bgm/detail/3343223"
+        "source": "https://www.nicovideo.jp/watch/sm24455219"
       },
       "attributes": [
         {
@@ -2494,7 +2487,7 @@
       "video": {
         "provider": "nico",
         "id": "sm13282962",
-        "source": "https://nicodb.jp/v/bgm/detail/3967970"
+        "source": "https://www.nicovideo.jp/watch/sm13282962"
       },
       "attributes": [
         {
@@ -2566,7 +2559,7 @@
       "video": {
         "provider": "nico",
         "id": "sm10748248",
-        "source": "https://nicodb.jp/v/bgm/detail/2591026"
+        "source": "https://www.nicovideo.jp/watch/sm10748248"
       },
       "attributes": [
         {
@@ -2644,7 +2637,7 @@
       "video": {
         "provider": "nico",
         "id": "sm41709620",
-        "source": "https://nicodb.jp/v/bgm/detail/75776895"
+        "source": "https://www.nicovideo.jp/watch/sm41709620"
       },
       "attributes": [
         {
@@ -2716,7 +2709,7 @@
       "video": {
         "provider": "nico",
         "id": "sm25749421",
-        "source": "https://nicodb.jp/v/bgm/detail/466979"
+        "source": "https://www.nicovideo.jp/watch/sm25749421"
       },
       "attributes": [
         {
@@ -2788,7 +2781,7 @@
       "video": {
         "provider": "nico",
         "id": "sm34365328",
-        "source": "https://nicodb.jp/v/bgm/detail/86488427"
+        "source": "https://www.nicovideo.jp/watch/sm34365328"
       },
       "attributes": [
         {
@@ -2860,7 +2853,7 @@
       "video": {
         "provider": "nico",
         "id": "sm20024424",
-        "source": "https://nicodb.jp/v/bgm/detail/2423537"
+        "source": "https://www.nicovideo.jp/watch/sm20024424"
       },
       "attributes": [
         {
@@ -2938,7 +2931,7 @@
       "video": {
         "provider": "nico",
         "id": "sm45400209",
-        "source": "https://nicodb.jp/v/bgm/detail/21990565"
+        "source": "https://www.nicovideo.jp/watch/sm45400209"
       },
       "attributes": [
         {
@@ -3016,7 +3009,7 @@
       "video": {
         "provider": "nico",
         "id": "sm43651887",
-        "source": "https://nicodb.jp/v/bgm/detail/120201228"
+        "source": "https://www.nicovideo.jp/watch/sm43651887"
       },
       "attributes": [
         {
@@ -3088,7 +3081,7 @@
       "video": {
         "provider": "nico",
         "id": "sm40897880",
-        "source": "https://nicodb.jp/v/bgm/detail/25646141"
+        "source": "https://www.nicovideo.jp/watch/sm40897880"
       },
       "attributes": [
         {
@@ -3160,7 +3153,7 @@
       "video": {
         "provider": "nico",
         "id": "sm46547830",
-        "source": "https://nicodb.jp/v/bgm/detail/811012"
+        "source": "https://www.nicovideo.jp/watch/sm46547830"
       },
       "attributes": [
         {
@@ -3238,7 +3231,7 @@
       "video": {
         "provider": "nico",
         "id": "sm22411281",
-        "source": "https://nicodb.jp/v/bgm/detail/14203891"
+        "source": "https://www.nicovideo.jp/watch/sm22411281"
       },
       "attributes": [
         {
@@ -3316,7 +3309,7 @@
       "video": {
         "provider": "nico",
         "id": "sm20024094",
-        "source": "https://nicodb.jp/v/bgm/detail/5272155"
+        "source": "https://www.nicovideo.jp/watch/sm20024094"
       },
       "attributes": [
         {
@@ -3394,7 +3387,7 @@
       "video": {
         "provider": "nico",
         "id": "sm38299103",
-        "source": "https://nicodb.jp/v/bgm/detail/87549428"
+        "source": "https://www.nicovideo.jp/watch/sm38299103"
       },
       "attributes": [
         {
@@ -3472,7 +3465,7 @@
       "video": {
         "provider": "nico",
         "id": "sm23056901",
-        "source": "https://nicodb.jp/v/bgm/detail/2686789"
+        "source": "https://www.nicovideo.jp/watch/sm23056901"
       },
       "attributes": [
         {
@@ -3550,7 +3543,7 @@
       "video": {
         "provider": "nico",
         "id": "sm32429859",
-        "source": "https://nicodb.jp/v/bgm/detail/3489219"
+        "source": "https://www.nicovideo.jp/watch/sm32429859"
       },
       "attributes": [
         {
@@ -3634,7 +3627,7 @@
       "video": {
         "provider": "nico",
         "id": "sm35855709",
-        "source": "https://nicodb.jp/v/bgm/detail/56431939"
+        "source": "https://www.nicovideo.jp/watch/sm35855709"
       },
       "attributes": [
         {
@@ -3706,7 +3699,7 @@
       "video": {
         "provider": "nico",
         "id": "sm6898297",
-        "source": "https://nicodb.jp/v/bgm/detail/865591"
+        "source": "https://www.nicovideo.jp/watch/sm6898297"
       },
       "attributes": [
         {
@@ -3784,7 +3777,7 @@
       "video": {
         "provider": "nico",
         "id": "sm46335383",
-        "source": "https://nicodb.jp/v/bgm/detail/42004123"
+        "source": "https://www.nicovideo.jp/watch/sm46335383"
       },
       "attributes": [
         {
@@ -3862,7 +3855,7 @@
       "video": {
         "provider": "nico",
         "id": "sm34547054",
-        "source": "https://nicodb.jp/v/bgm/detail/1646151"
+        "source": "https://www.nicovideo.jp/watch/sm34547054"
       },
       "attributes": [
         {
@@ -3940,7 +3933,7 @@
       "video": {
         "provider": "nico",
         "id": "sm36143661",
-        "source": "https://nicodb.jp/v/bgm/detail/33110496"
+        "source": "https://www.nicovideo.jp/watch/sm36143661"
       },
       "attributes": [
         {
@@ -4012,7 +4005,7 @@
       "video": {
         "provider": "nico",
         "id": "sm9880874",
-        "source": "https://nicodb.jp/v/bgm/detail/76265"
+        "source": "https://www.nicovideo.jp/watch/sm9880874"
       },
       "attributes": [
         {
@@ -4090,7 +4083,7 @@
       "video": {
         "provider": "nico",
         "id": "sm13030659",
-        "source": "https://nicodb.jp/v/bgm/detail/15104449"
+        "source": "https://www.nicovideo.jp/watch/sm13030659"
       },
       "attributes": [
         {
@@ -4174,7 +4167,7 @@
       "video": {
         "provider": "nico",
         "id": "sm46741921",
-        "source": "https://nicodb.jp/v/bgm/detail/78166728"
+        "source": "https://www.nicovideo.jp/watch/sm46741921"
       },
       "attributes": [
         {
@@ -4246,7 +4239,7 @@
       "video": {
         "provider": "nico",
         "id": "sm28216771",
-        "source": "https://nicodb.jp/v/bgm/detail/10917285"
+        "source": "https://www.nicovideo.jp/watch/sm28216771"
       },
       "attributes": [
         {
@@ -4318,7 +4311,7 @@
       "video": {
         "provider": "nico",
         "id": "sm32707671",
-        "source": "https://nicodb.jp/v/bgm/detail/32646403"
+        "source": "https://www.nicovideo.jp/watch/sm32707671"
       },
       "attributes": [
         {
@@ -4390,7 +4383,7 @@
       "video": {
         "provider": "nico",
         "id": "sm45493410",
-        "source": "https://nicodb.jp/v/bgm/detail/88956260"
+        "source": "https://www.nicovideo.jp/watch/sm45493410"
       },
       "attributes": [
         {
@@ -4462,7 +4455,7 @@
       "video": {
         "provider": "nico",
         "id": "sm5411776",
-        "source": "https://nicodb.jp/v/bgm/detail/308936"
+        "source": "https://www.nicovideo.jp/watch/sm5411776"
       },
       "attributes": [
         {
@@ -4540,7 +4533,7 @@
       "video": {
         "provider": "nico",
         "id": "sm39696577",
-        "source": "https://nicodb.jp/v/bgm/detail/2798037"
+        "source": "https://www.nicovideo.jp/watch/sm39696577"
       },
       "attributes": [
         {
@@ -4612,7 +4605,7 @@
       "video": {
         "provider": "nico",
         "id": "sm40324644",
-        "source": "https://nicodb.jp/v/bgm/detail/49716308"
+        "source": "https://www.nicovideo.jp/watch/sm40324644"
       },
       "attributes": [
         {
@@ -4696,7 +4689,7 @@
       "video": {
         "provider": "nico",
         "id": "sm23611330",
-        "source": "https://nicodb.jp/v/bgm/detail/276638"
+        "source": "https://www.nicovideo.jp/watch/sm23611330"
       },
       "attributes": [
         {
@@ -4774,7 +4767,7 @@
       "video": {
         "provider": "nico",
         "id": "sm28711468",
-        "source": "https://nicodb.jp/v/bgm/detail/12440440"
+        "source": "https://www.nicovideo.jp/watch/sm28711468"
       },
       "attributes": [
         {
@@ -4852,7 +4845,7 @@
       "video": {
         "provider": "nico",
         "id": "sm25557863",
-        "source": "https://nicodb.jp/v/bgm/detail/5619789"
+        "source": "https://www.nicovideo.jp/watch/sm25557863"
       },
       "attributes": [
         {
@@ -4924,7 +4917,7 @@
       "video": {
         "provider": "nico",
         "id": "sm41220253",
-        "source": "https://nicodb.jp/v/bgm/detail/79470667"
+        "source": "https://www.nicovideo.jp/watch/sm41220253"
       },
       "attributes": [
         {
@@ -4996,7 +4989,7 @@
       "video": {
         "provider": "nico",
         "id": "sm45950299",
-        "source": "https://nicodb.jp/v/bgm/detail/787823"
+        "source": "https://www.nicovideo.jp/watch/sm45950299"
       },
       "attributes": [
         {
@@ -5074,7 +5067,7 @@
       "video": {
         "provider": "nico",
         "id": "sm33708897",
-        "source": "https://nicodb.jp/v/bgm/detail/52158359"
+        "source": "https://www.nicovideo.jp/watch/sm33708897"
       },
       "attributes": [
         {
@@ -5152,7 +5145,7 @@
       "video": {
         "provider": "nico",
         "id": "sm9916643",
-        "source": "https://nicodb.jp/v/bgm/detail/120867"
+        "source": "https://www.nicovideo.jp/watch/sm9916643"
       },
       "attributes": [
         {
@@ -5230,7 +5223,7 @@
       "video": {
         "provider": "nico",
         "id": "sm42515726",
-        "source": "https://nicodb.jp/v/bgm/detail/86944362"
+        "source": "https://www.nicovideo.jp/watch/sm42515726"
       },
       "attributes": [
         {
@@ -5296,7 +5289,7 @@
       "video": {
         "provider": "nico",
         "id": "sm42875191",
-        "source": "https://nicodb.jp/v/bgm/detail/117400184"
+        "source": "https://www.nicovideo.jp/watch/sm42875191"
       },
       "attributes": [
         {
@@ -5362,7 +5355,7 @@
       "video": {
         "provider": "nico",
         "id": "sm38706385",
-        "source": "https://nicodb.jp/v/bgm/detail/83706458"
+        "source": "https://www.nicovideo.jp/watch/sm38706385"
       },
       "attributes": [
         {
@@ -5440,7 +5433,7 @@
       "video": {
         "provider": "nico",
         "id": "sm14124394",
-        "source": "https://nicodb.jp/v/bgm/detail/15918028"
+        "source": "https://www.nicovideo.jp/watch/sm14124394"
       },
       "attributes": [
         {
@@ -5518,7 +5511,7 @@
       "video": {
         "provider": "nico",
         "id": "sm43854078",
-        "source": "https://nicodb.jp/v/bgm/detail/51801260"
+        "source": "https://www.nicovideo.jp/watch/sm43854078"
       },
       "attributes": [
         {
@@ -5584,7 +5577,7 @@
       "video": {
         "provider": "nico",
         "id": "sm24319049",
-        "source": "https://nicodb.jp/v/bgm/detail/3343223"
+        "source": "https://www.nicovideo.jp/watch/sm24319049"
       },
       "attributes": [
         {
@@ -5668,7 +5661,7 @@
       "video": {
         "provider": "nico",
         "id": "sm34565879",
-        "source": "https://nicodb.jp/v/bgm/detail/3967970"
+        "source": "https://www.nicovideo.jp/watch/sm34565879"
       },
       "attributes": [
         {
@@ -5740,7 +5733,7 @@
       "video": {
         "provider": "nico",
         "id": "sm29755205",
-        "source": "https://nicodb.jp/v/bgm/detail/2591026"
+        "source": "https://www.nicovideo.jp/watch/sm29755205"
       },
       "attributes": [
         {
@@ -5812,7 +5805,7 @@
       "video": {
         "provider": "nico",
         "id": "sm43793031",
-        "source": "https://nicodb.jp/v/bgm/detail/75776895"
+        "source": "https://www.nicovideo.jp/watch/sm43793031"
       },
       "attributes": [
         {
@@ -5884,7 +5877,7 @@
       "video": {
         "provider": "nico",
         "id": "sm44572865",
-        "source": "https://nicodb.jp/v/bgm/detail/466979"
+        "source": "https://www.nicovideo.jp/watch/sm44572865"
       },
       "attributes": [
         {
@@ -5956,7 +5949,7 @@
       "video": {
         "provider": "nico",
         "id": "sm34507259",
-        "source": "https://nicodb.jp/v/bgm/detail/86488427"
+        "source": "https://www.nicovideo.jp/watch/sm34507259"
       },
       "attributes": [
         {
@@ -6028,7 +6021,7 @@
       "video": {
         "provider": "nico",
         "id": "sm15729876",
-        "source": "https://nicodb.jp/v/bgm/detail/2423537"
+        "source": "https://www.nicovideo.jp/watch/sm15729876"
       },
       "attributes": [
         {
@@ -6106,7 +6099,7 @@
       "video": {
         "provider": "nico",
         "id": "sm41721366",
-        "source": "https://nicodb.jp/v/bgm/detail/120201228"
+        "source": "https://www.nicovideo.jp/watch/sm41721366"
       },
       "attributes": [
         {
@@ -6172,7 +6165,7 @@
       "video": {
         "provider": "nico",
         "id": "sm38735101",
-        "source": "https://nicodb.jp/v/bgm/detail/25646141"
+        "source": "https://www.nicovideo.jp/watch/sm38735101"
       },
       "attributes": [
         {
@@ -6244,7 +6237,7 @@
       "video": {
         "provider": "nico",
         "id": "sm21997130",
-        "source": "https://nicodb.jp/v/bgm/detail/14203891"
+        "source": "https://www.nicovideo.jp/watch/sm21997130"
       },
       "attributes": [
         {
@@ -6328,7 +6321,7 @@
       "video": {
         "provider": "nico",
         "id": "sm29659096",
-        "source": "https://nicodb.jp/v/bgm/detail/5272155"
+        "source": "https://www.nicovideo.jp/watch/sm29659096"
       },
       "attributes": [
         {
@@ -6406,7 +6399,7 @@
       "video": {
         "provider": "nico",
         "id": "sm44274650",
-        "source": "https://nicodb.jp/v/bgm/detail/87549428"
+        "source": "https://www.nicovideo.jp/watch/sm44274650"
       },
       "attributes": [
         {
@@ -6478,7 +6471,7 @@
       "video": {
         "provider": "nico",
         "id": "sm22235443",
-        "source": "https://nicodb.jp/v/bgm/detail/2686789"
+        "source": "https://www.nicovideo.jp/watch/sm22235443"
       },
       "attributes": [
         {
@@ -6556,7 +6549,7 @@
       "video": {
         "provider": "nico",
         "id": "sm31199326",
-        "source": "https://nicodb.jp/v/bgm/detail/3489219"
+        "source": "https://www.nicovideo.jp/watch/sm31199326"
       },
       "attributes": [
         {
@@ -6634,7 +6627,7 @@
       "video": {
         "provider": "nico",
         "id": "sm39543812",
-        "source": "https://nicodb.jp/v/bgm/detail/56431939"
+        "source": "https://www.nicovideo.jp/watch/sm39543812"
       },
       "attributes": [
         {
@@ -6706,7 +6699,7 @@
       "video": {
         "provider": "nico",
         "id": "sm7120992",
-        "source": "https://nicodb.jp/v/bgm/detail/865591"
+        "source": "https://www.nicovideo.jp/watch/sm7120992"
       },
       "attributes": [
         {
@@ -6784,7 +6777,7 @@
       "video": {
         "provider": "nico",
         "id": "sm40976550",
-        "source": "https://nicodb.jp/v/bgm/detail/42004123"
+        "source": "https://www.nicovideo.jp/watch/sm40976550"
       },
       "attributes": [
         {
@@ -6862,7 +6855,7 @@
       "video": {
         "provider": "nico",
         "id": "sm42412043",
-        "source": "https://nicodb.jp/v/bgm/detail/1646151"
+        "source": "https://www.nicovideo.jp/watch/sm42412043"
       },
       "attributes": [
         {
@@ -6908,12 +6901,6 @@
           "confidence": 0.7
         },
         {
-          "kind": "tag",
-          "name": "プロセカ書下ろし",
-          "weight": 1,
-          "confidence": 0.95
-        },
-        {
           "kind": "feel",
           "name": "明るさ",
           "weight": 0.8,
@@ -6946,7 +6933,7 @@
       "video": {
         "provider": "nico",
         "id": "sm45324010",
-        "source": "https://nicodb.jp/v/bgm/detail/33110496"
+        "source": "https://www.nicovideo.jp/watch/sm45324010"
       },
       "attributes": [
         {
@@ -7018,7 +7005,7 @@
       "video": {
         "provider": "nico",
         "id": "sm19802092",
-        "source": "https://nicodb.jp/v/bgm/detail/76265"
+        "source": "https://www.nicovideo.jp/watch/sm19802092"
       },
       "attributes": [
         {
@@ -7090,7 +7077,7 @@
       "video": {
         "provider": "nico",
         "id": "sm30799333",
-        "source": "https://nicodb.jp/v/bgm/detail/15104449"
+        "source": "https://www.nicovideo.jp/watch/sm30799333"
       },
       "attributes": [
         {
@@ -7168,7 +7155,7 @@
       "video": {
         "provider": "nico",
         "id": "sm37194509",
-        "source": "https://nicodb.jp/v/bgm/detail/10917285"
+        "source": "https://www.nicovideo.jp/watch/sm37194509"
       },
       "attributes": [
         {
@@ -7240,7 +7227,7 @@
       "video": {
         "provider": "nico",
         "id": "sm44466858",
-        "source": "https://nicodb.jp/v/bgm/detail/32646403"
+        "source": "https://www.nicovideo.jp/watch/sm44466858"
       },
       "attributes": [
         {
@@ -7312,7 +7299,7 @@
       "video": {
         "provider": "nico",
         "id": "sm43421794",
-        "source": "https://nicodb.jp/v/bgm/detail/88956260"
+        "source": "https://www.nicovideo.jp/watch/sm43421794"
       },
       "attributes": [
         {
@@ -7384,7 +7371,7 @@
       "video": {
         "provider": "nico",
         "id": "sm22506850",
-        "source": "https://nicodb.jp/v/bgm/detail/308936"
+        "source": "https://www.nicovideo.jp/watch/sm22506850"
       },
       "attributes": [
         {
@@ -7456,7 +7443,7 @@
       "video": {
         "provider": "nico",
         "id": "sm39343572",
-        "source": "https://nicodb.jp/v/bgm/detail/2798037"
+        "source": "https://www.nicovideo.jp/watch/sm39343572"
       },
       "attributes": [
         {

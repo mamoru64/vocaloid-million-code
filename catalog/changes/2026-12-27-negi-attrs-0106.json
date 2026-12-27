@@ -6114,6 +6114,12 @@
           "name": "ライブ熱",
           "weight": 0.7,
           "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカNEXT",
+          "weight": 1,
+          "confidence": 0.95
         }
       ],
       "video": {

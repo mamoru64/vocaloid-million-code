@@ -1921,6 +1921,12 @@
           "confidence": 0.65
         },
         {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 0.95
+        },
+        {
           "kind": "feel",
           "name": "重さ",
           "weight": 0.7,

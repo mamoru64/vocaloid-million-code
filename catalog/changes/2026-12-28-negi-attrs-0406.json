@@ -535,6 +535,12 @@
      "confidence": 0.65
     },
     {
+     "kind": "tag",
+     "name": "プロセカ書下ろし",
+     "weight": 1,
+     "confidence": 0.95
+    },
+    {
      "kind": "feel",
      "name": "明るさ",
      "weight": -0.5,

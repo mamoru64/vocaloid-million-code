@@ -49,6 +49,12 @@
           "confidence": 0.7
         },
         {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 0.95
+        },
+        {
           "kind": "feel",
           "name": "不思議さ",
           "weight": 0.9,
@@ -1440,6 +1446,7 @@
       "producer": "ナユタン星人",
       "title": "水色侵略",
       "year": 2022,
+      "clue": "GALAXY LIVE 2020のテーマ曲として発表された、水色の侵略を描く電子ポップ",
       "video": {
         "provider": "nico",
         "id": "sm40324775",
@@ -6899,6 +6906,12 @@
           "name": "学校",
           "weight": 0.9,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         },
         {
           "kind": "feel",

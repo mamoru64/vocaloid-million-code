@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "id": "2026-12-27-fix-renri-voices",
+  "corrections": [
+    {
+      "target": {
+        "producer": "ポリスピカデリー",
+        "title": "Cynic"
+      },
+      "expect": {
+        "year": 2016,
+        "video": {
+          "provider": "nico",
+          "id": "sm28668522",
+          "source": "https://www.nicovideo.jp/watch/sm28668522"
+        }
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "レン"
+        }
+      ],
+      "addAttributes": [
+        {
+          "kind": "voice",
+          "name": "闇音レンリ",
+          "weight": 1,
+          "confidence": 1
+        }
+      ],
+      "reason": "現行の歌唱属性は鏡音レン（レン）だが、公式動画は『Cynic / 闇音レンリ』で歌唱音源はUTAUの闇音レンリ。レン属性を削除し闇音レンリを追加する。",
+      "sources": [
+        "https://www.nicovideo.jp/watch/sm28668522"
+      ]
+    },
+    {
+      "target": {
+        "producer": "ポリスピカデリー",
+        "title": "ナーヴ・インパルス"
+      },
+      "expect": {
+        "year": 2017,
+        "video": {
+          "provider": "nico",
+          "id": "sm30686469",
+          "source": "https://www.nicovideo.jp/watch/sm30686469"
+        }
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "レン"
+        }
+      ],
+      "addAttributes": [
+        {
+          "kind": "voice",
+          "name": "闇音レンリ",
+          "weight": 1,
+          "confidence": 1
+        }
+      ],
+      "reason": "現行の歌唱属性は鏡音レン（レン）だが、公式動画は『ナーヴ・インパルス / 闇音レンリ』で歌唱音源はUTAUの闇音レンリ。レン属性を削除し闇音レンリを追加する。",
+      "sources": [
+        "https://www.nicovideo.jp/watch/sm30686469"
+      ]
+    },
+    {
+      "target": {
+        "producer": "ポリスピカデリー",
+        "title": "Sugar Guitar"
+      },
+      "expect": {
+        "year": 2016,
+        "video": {
+          "provider": "nico",
+          "id": "sm29498987",
+          "source": "https://www.nicovideo.jp/watch/sm29498987"
+        }
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "レン"
+        }
+      ],
+      "addAttributes": [
+        {
+          "kind": "voice",
+          "name": "闇音レンリ",
+          "weight": 1,
+          "confidence": 1
+        }
+      ],
+      "reason": "現行の歌唱属性は鏡音レン（レン）だが、公式動画は『Sugar Guitar / 闇音レンリ』で歌唱音源はUTAUの闇音レンリ。レン属性を削除し闇音レンリを追加する。",
+      "sources": [
+        "https://www.nicovideo.jp/watch/sm29498987"
+      ]
+    }
+  ]
+}

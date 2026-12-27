@@ -3,72 +3,6 @@
  "id": "2026-12-27-negi-attrs-1306",
  "songs": [
   {
-   "producer": "ポリスピカデリー",
-   "title": "ナーヴ・インパルス",
-   "year": 2017,
-   "attributes": [
-    {
-     "kind": "voice",
-     "name": "レン",
-     "weight": 1,
-     "confidence": 1
-    },
-    {
-     "kind": "genre",
-     "name": "ロック",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "mood",
-     "name": "疾走",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "mood",
-     "name": "不穏",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "tag",
-     "name": "バンド",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "tag",
-     "name": "ギター",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "feel",
-     "name": "速さ感",
-     "weight": 0.8,
-     "confidence": 0.6
-    },
-    {
-     "kind": "feel",
-     "name": "重さ",
-     "weight": 0.6,
-     "confidence": 0.6
-    },
-    {
-     "kind": "feel",
-     "name": "ライブ熱",
-     "weight": 0.6,
-     "confidence": 0.6
-    }
-   ],
-   "video": {
-    "provider": "nico",
-    "id": "sm30686469",
-    "source": "https://www.nicovideo.jp/watch/sm30686469"
-   }
-  },
-  {
    "producer": "DECO*27",
    "title": "ラヴゲイザー",
    "year": 2009,
@@ -1254,6 +1188,12 @@
      "name": "ライブ熱",
      "weight": 0.7,
      "confidence": 0.6
+    },
+    {
+     "kind": "tag",
+     "name": "マジミラ書下ろし",
+     "weight": 1,
+     "confidence": 0.95
     }
    ],
    "video": {
@@ -1410,84 +1350,6 @@
     "provider": "nico",
     "id": "sm34557208",
     "source": "https://www.nicovideo.jp/watch/sm34557208"
-   }
-  },
-  {
-   "producer": "ポリスピカデリー",
-   "title": "Sugar Guitar",
-   "year": 2016,
-   "attributes": [
-    {
-     "kind": "voice",
-     "name": "レン",
-     "weight": 1,
-     "confidence": 1
-    },
-    {
-     "kind": "genre",
-     "name": "ロック",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "genre",
-     "name": "ポップ",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "mood",
-     "name": "爽快",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "mood",
-     "name": "かわいい",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "tag",
-     "name": "バンド",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "tag",
-     "name": "ギター",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "tag",
-     "name": "日常",
-     "weight": 0.85,
-     "confidence": 0.65
-    },
-    {
-     "kind": "feel",
-     "name": "明るさ",
-     "weight": 0.7,
-     "confidence": 0.6
-    },
-    {
-     "kind": "feel",
-     "name": "速さ感",
-     "weight": 0.6,
-     "confidence": 0.6
-    },
-    {
-     "kind": "feel",
-     "name": "ライブ熱",
-     "weight": 0.6,
-     "confidence": 0.6
-    }
-   ],
-   "video": {
-    "provider": "nico",
-    "id": "sm29498987",
-    "source": "https://www.nicovideo.jp/watch/sm29498987"
    }
   },
   {
@@ -4368,6 +4230,12 @@
      "name": "ライブ熱",
      "weight": 0.8,
      "confidence": 0.6
+    },
+    {
+     "kind": "tag",
+     "name": "プロセカ書下ろし",
+     "weight": 1,
+     "confidence": 0.95
     }
    ],
    "video": {
@@ -5412,6 +5280,12 @@
      "name": "明るさ",
      "weight": 0.5,
      "confidence": 0.6
+    },
+    {
+     "kind": "tag",
+     "name": "プロセカ収録曲",
+     "weight": 1,
+     "confidence": 0.95
     }
    ],
    "video": {

@@ -662,6 +662,12 @@
      "confidence": 0.65
     },
     {
+     "kind": "tag",
+     "name": "企業企画",
+     "weight": 1,
+     "confidence": 0.95
+    },
+    {
      "kind": "feel",
      "name": "電子感",
      "weight": 0.9,
@@ -1488,6 +1494,12 @@
      "name": "空",
      "weight": 0.85,
      "confidence": 0.65
+    },
+    {
+     "kind": "tag",
+     "name": "企業企画",
+     "weight": 1,
+     "confidence": 0.95
     },
     {
      "kind": "feel",
@@ -6504,6 +6516,12 @@
      "name": "空",
      "weight": 0.85,
      "confidence": 0.65
+    },
+    {
+     "kind": "tag",
+     "name": "企業企画",
+     "weight": 1,
+     "confidence": 0.95
     },
     {
      "kind": "feel",

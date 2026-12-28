@@ -1136,6 +1136,12 @@
           "name": "デュエット",
           "weight": 1,
           "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 0.95
         }
       ]
     },

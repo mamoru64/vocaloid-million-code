@@ -8,7 +8,7 @@ const MOODS={
 // One sprite sheet keeps all six expressions ready without changing network requests.
 const bot=(mood='welcome')=>`<span class="kaito mascot" data-mood="${MOODS[mood]?mood:'welcome'}" role="img" aria-label="${esc(detective())}：${MOODS[mood]||MOODS.welcome}"><span class="mascot-pose"></span></span>`;
 const stage=(mood='think')=>`<div class="kaito-stage" data-mood="${mood}"><span class="stage-orbit" aria-hidden="true"></span><span class="stage-note note-left" aria-hidden="true">♪</span><span class="stage-note note-right" aria-hidden="true">✦</span><span class="mood-mark" aria-hidden="true"></span>${bot(mood)}</div>`;
-function setMode(next){mode=next;document.body.dataset.screen=next;const t=document.getElementById('modeToggle');if(t){const revMode=next==='reverse';t.setAttribute('aria-label',revMode?'推理モードに切り替え':'逆アキネイターに切り替え');t.title=revMode?'推理モード':'逆アキネイター';}}
+function setMode(next){mode=next;document.body.dataset.screen=next;const t=document.getElementById('modeToggle');if(t){const revMode=next==='reverse';t.setAttribute('aria-label',revMode?'推理モードに切り替え':'逆アキネイターに切り替え');t.title=revMode?'推理モード':'逆アキネイター';t.disabled=next==='game'||(revMode&&!!rev&&!rev.done);}}
 function selectMood(percent,forced){
  if(forced)return forced;
  const latest=history.at(-1)?.answer;

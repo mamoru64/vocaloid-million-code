@@ -145,3 +145,6 @@ body[data-player=note] .mascot-pose{
 .rev-hints li{min-width:0}
 .rev-hint-text{min-width:0;overflow-wrap:anywhere}
 .game-top{flex-wrap:wrap}
+
+.mode-toggle:disabled{opacity:.35;cursor:default}
+.mode-toggle:disabled:hover svg{transform:none}

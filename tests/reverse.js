@@ -35,14 +35,14 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  await new Promise(r=>setTimeout(r,50));
  const toggle=els.modeToggle,click=act=>els.app.on_click({target:{closest:()=>({dataset:{act}})}});
  const label=()=>toggle.attrs['aria-label']+'/'+toggle.title;
- assert.equal(label(),'逆アキネイターに切り替え/逆アキネイター','home: destination is reverse');
+ assert.equal(label(),'曲当てモードに切り替え/曲当てモード','home: destination is reverse');
  click('reverse');
  assert.equal(label(),'推理モードに切り替え/推理モード','home button entry: destination is normal');
  click('rev-home');
- assert.equal(label(),'逆アキネイターに切り替え/逆アキネイター','in-screen exit: destination is reverse');
+ assert.equal(label(),'曲当てモードに切り替え/曲当てモード','in-screen exit: destination is reverse');
  toggle.onclick();
  assert.equal(label(),'推理モードに切り替え/推理モード','header entry: destination is normal');
  toggle.onclick();
- assert.equal(label(),'逆アキネイターに切り替え/逆アキネイター','header exit: destination is reverse');
+ assert.equal(label(),'曲当てモードに切り替え/曲当てモード','header exit: destination is reverse');
  console.log('Passed: toggle label destination via DOM for both entries/exits.');
 })().catch(e=>{console.error(e);process.exit(1)});

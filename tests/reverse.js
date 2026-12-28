@@ -11,6 +11,7 @@ const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・�
 assert.equal(normTitle('！！！'),'');
 assert.equal(normTitle('テレパシ'),'テレパシ');
 assert.notEqual(normTitle('カー'),normTitle('カ'));
+assert.notEqual(normTitle('ルマ'),normTitle('ルーマー'));
 assert.equal(normTitle('ＫＩＮＧ'),'king');
 assert(app.includes('normTitle(v)&&normTitle(v)===normTitle(rev.song.title)'));
 // Empty catalog guard

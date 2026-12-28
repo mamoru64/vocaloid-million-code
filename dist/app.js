@@ -127,7 +127,7 @@ function revHints(song){
  hints.push({kind:'クリエイター',text:'クリエイターは '+song.producer+' だよ'});
  return hints;
 }
-const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・･!！?？.。,、~〜ー\-_=+*＊'’"“”「」『』()（）[\]【】]/g,'');
+const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・･!！?？.。,、~〜\-_=+*＊'’"“”「」『』()（）[\]【】]/g,'');
 function startReverse(level){
  const pool=revPool(level);
  if(!pool.length){showReverseHome();return}

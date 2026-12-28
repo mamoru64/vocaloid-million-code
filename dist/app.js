@@ -187,6 +187,8 @@ function action(a){switch(a){
 }}
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});
 document.addEventListener('keydown',e=>{if(mode!=='game'||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,textarea')||document.getElementById('help').open)return;const a={1:'yes',2:'no',3:'likely',4:'unlikely',5:'unknown'}[e.key];if(a){e.preventDefault();respond(a)}});
+const modeToggle=document.getElementById('modeToggle');
+if(modeToggle)modeToggle.onclick=()=>{if(mode==='reverse'){rev=null;showHome();modeToggle.setAttribute('aria-label','逆アキネイターに切り替え');modeToggle.title='逆アキネイター';}else{showReverseHome();modeToggle.setAttribute('aria-label','推理モードに切り替え');modeToggle.title='推理モード';}};
 const help=document.getElementById('help');document.getElementById('about').onclick=()=>help.showModal();help.querySelector('.close').onclick=document.getElementById('helpClose').onclick=()=>help.close();
 const players=[
  {id:'ichika',label:'重度のミク廃',name:'星乃一歌'},

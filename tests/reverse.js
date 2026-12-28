@@ -16,7 +16,33 @@ assert.equal(normTitle('ＫＩＮＧ'),'king');
 assert(app.includes('normTitle(v)&&normTitle(v)===normTitle(rev.song.title)'));
 // Empty catalog guard
 assert(app.includes('if(!pool.length)'));
-// Mode toggle label follows actual mode via setMode, whichever entry/exit is used
-assert(app.includes("const revMode=next==='reverse'"));
-assert(!app.includes("modeToggle.setAttribute('aria-label'"));
 console.log('Passed: reverse mode hints, round preservation, title normalization.');
+
+// DOM-level check: run the real app.js and verify the toggle label always
+// names the destination, whichever entry/exit is used.
+(async()=>{
+ const vm=require('vm');
+ const els={};
+ const mk=()=>({innerHTML:'',textContent:'',title:'',dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(t,f){this['on_'+t]=f},querySelector:()=>mk(),showModal(){},close(){}});
+ const document={body:{dataset:{}},getElementById:id=>els[id]||(els[id]=mk()),addEventListener(){}};
+ const tsv=fs.readFileSync(__dirname+'/../dist/song-data.tsv','utf8');
+ const ctx={document,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},console,
+  fetch:async u=>u.includes('videos')?{ok:true,json:async()=>({})}:{ok:true,text:async()=>tsv}};
+ ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(__dirname+'/../dist/engine.js','utf8'),ctx);
+ ctx.API='';
+ vm.runInContext(fs.readFileSync(__dirname+'/../dist/app.js','utf8'),ctx);
+ await new Promise(r=>setTimeout(r,50));
+ const toggle=els.modeToggle,click=act=>els.app.on_click({target:{closest:()=>({dataset:{act}})}});
+ const label=()=>toggle.attrs['aria-label']+'/'+toggle.title;
+ assert.equal(label(),'逆アキネイターに切り替え/逆アキネイター','home: destination is reverse');
+ click('reverse');
+ assert.equal(label(),'推理モードに切り替え/推理モード','home button entry: destination is normal');
+ click('rev-home');
+ assert.equal(label(),'逆アキネイターに切り替え/逆アキネイター','in-screen exit: destination is reverse');
+ toggle.onclick();
+ assert.equal(label(),'推理モードに切り替え/推理モード','header entry: destination is normal');
+ toggle.onclick();
+ assert.equal(label(),'逆アキネイターに切り替え/逆アキネイター','header exit: destination is reverse');
+ console.log('Passed: toggle label destination via DOM for both entries/exits.');
+})().catch(e=>{console.error(e);process.exit(1)});

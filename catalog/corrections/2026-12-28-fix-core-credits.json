@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "id": "2026-12-28-fix-core-credits",
+ "corrections": [
+  {
+   "target": {
+    "producer": "斜め上P",
+    "title": "きみとぼくのレゾナンス"
+   },
+   "expect": {
+    "year": 2020
+   },
+   "removeAttributes": [
+    {
+     "kind": "voice",
+     "name": "ミク"
+    }
+   ],
+   "addAttributes": [
+    {
+     "kind": "voice",
+     "name": "MEIKO",
+     "weight": 1,
+     "confidence": 1
+    }
+   ],
+   "reason": "現行の歌唱属性はミクだが、公式クレジットはMEIKO 15周年テーマソングで歌唱はMEIKOのみ。ミク属性を削除しMEIKOを追加する。",
+   "sources": [
+    "https://www.nicovideo.jp/watch/sm37280092",
+    "https://vocaloid.reload.co.jp/song/kimi-to-boku-no-resonance/"
+   ]
+  },
+  {
+   "target": {
+    "producer": "Re:nG",
+    "title": "レイニースノードロップ"
+   },
+   "expect": {
+    "year": 2021
+   },
+   "removeAttributes": [
+    {
+     "kind": "voice",
+     "name": "ミク"
+    }
+   ],
+   "addAttributes": [
+    {
+     "kind": "voice",
+     "name": "KAITO",
+     "weight": 1,
+     "confidence": 1
+    }
+   ],
+   "reason": "現行の歌唱属性はミクだが、KAITO 15周年テーマソングで歌唱はKAITOのみ。ミク属性を削除しKAITOを追加する。",
+   "sources": [
+    "https://www.youtube.com/watch?v=XQh5Uf5itkI",
+    "https://www.nicovideo.jp/watch/so39241003"
+   ]
+  },
+  {
+   "target": {
+    "producer": "めろくる",
+    "title": "SUPERHERO"
+   },
+   "expect": {
+    "year": 2024
+   },
+   "removeAttributes": [
+    {
+     "kind": "voice",
+     "name": "ミク"
+    }
+   ],
+   "addAttributes": [
+    {
+     "kind": "voice",
+     "name": "レン",
+     "weight": 1,
+     "confidence": 1
+    }
+   ],
+   "reason": "現行の歌唱属性はミクだが、マジカルミライ2024楽曲コンテストグランプリ曲で歌唱は鏡音レンのみ（ミク以外の歌唱での初受賞）。ミク属性を削除しレンを追加する。",
+   "sources": [
+    "https://magicalmirai.com/2024/procon/index_en.html",
+    "https://www.youtube.com/watch?v=EWGe3KRc144"
+   ]
+  },
+  {
+   "target": {
+    "producer": "DECO*27",
+    "title": "ハッピーチートデー"
+   },
+   "expect": {
+    "year": 2024
+   },
+   "set": {
+    "producer": "れるりり",
+    "year": 2023
+   },
+   "reason": "現行の作者はDECO*27・2024年だが、SNOW MIKU 2024テーマソングの作詞・作曲はれるりりで、2023年12月20日公開。作者をれるりり、年を2023に訂正する。",
+   "sources": [
+    "https://www.youtube.com/watch?v=7l-iaGDdrnw",
+    "https://vocaloid.reload.co.jp/song/happy-cheat-day/"
+   ]
+  }
+ ]
+}

@@ -184,6 +184,12 @@
      "confidence": 0.65
     },
     {
+     "kind": "tag",
+     "name": "企業企画",
+     "weight": 1,
+     "confidence": 0.95
+    },
+    {
      "kind": "feel",
      "name": "ライブ熱",
      "weight": 0.9,
@@ -2862,6 +2868,12 @@
      "kind": "tag",
      "name": "歌い分け",
      "weight": 0.95,
+     "confidence": 0.95
+    },
+    {
+     "kind": "tag",
+     "name": "プロセカ書下ろし",
+     "weight": 1,
      "confidence": 0.95
     },
     {

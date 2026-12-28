@@ -130,3 +130,21 @@ body[data-player=note] .mascot-pose{
 }
 
 .header-actions{display:flex;align-items:center;gap:4px}.mode-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%}.mode-toggle svg{transition:transform .35s ease}.mode-toggle:hover svg,.mode-toggle:focus-visible svg{transform:rotate(180deg)}
+
+.reverse-game .prompt{min-height:0;padding:14px 18px}
+.rev-hints{margin:10px 0;padding:6px 14px 6px 34px;max-height:38vh;overflow-y:auto;scroll-behavior:smooth}
+.rev-hints li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rev-hints li.latest{background:#eef4ff;border-radius:10px;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px;font-weight:700}
+.rev-hint-kind{flex-shrink:0;font-size:.72rem;background:#e9eefe;border-radius:99px;padding:1px 8px}
+.rev-answer-bar{position:sticky;bottom:0;background:linear-gradient(transparent,#f4f8ff 18%);padding:10px 0 calc(8px + env(safe-area-inset-bottom))}
+.rev-result-actions{flex-wrap:wrap}
+@media(max-width:650px){.rev-hints{max-height:32vh}}
+
+.reverse-game .question h2{font-size:clamp(1.45rem,5vw,1.9rem)}
+.rev-hints{font-size:1.08rem;line-height:1.55;overflow-x:hidden}
+.rev-hints li{min-width:0}
+.rev-hint-text{min-width:0;overflow-wrap:anywhere}
+.game-top{flex-wrap:wrap}
+
+.mode-toggle:disabled{opacity:.35;cursor:default}
+.mode-toggle:disabled:hover svg{transform:none}

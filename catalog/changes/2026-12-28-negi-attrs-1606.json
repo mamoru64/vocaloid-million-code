@@ -105,6 +105,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "電子",
           "weight": 0.9,
@@ -186,6 +192,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -275,6 +287,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.9,
@@ -356,6 +374,12 @@
         {
           "kind": "voice",
           "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
           "weight": 1,
           "confidence": 1
         },
@@ -445,6 +469,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -526,6 +556,12 @@
         {
           "kind": "voice",
           "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "紲星あかり",
           "weight": 1,
           "confidence": 1
         },
@@ -615,6 +651,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "電子",
           "weight": 0.9,
@@ -696,6 +738,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "可不",
           "weight": 1,
           "confidence": 1
         },
@@ -785,6 +833,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "電子",
           "weight": 0.9,
@@ -866,6 +920,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
           "weight": 1,
           "confidence": 1
         },
@@ -955,6 +1015,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -1040,6 +1106,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.9,
@@ -1121,6 +1193,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "音街ウナ",
           "weight": 1,
           "confidence": 1
         },
@@ -1289,6 +1367,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "電子",
           "weight": 0.9,
@@ -1370,6 +1454,12 @@
         {
           "kind": "voice",
           "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
           "weight": 1,
           "confidence": 1
         },
@@ -1459,6 +1549,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -1540,6 +1636,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
           "weight": 1,
           "confidence": 1
         },
@@ -1629,6 +1731,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -1704,6 +1812,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
           "weight": 1,
           "confidence": 1
         },
@@ -1793,6 +1907,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.9,
@@ -1874,6 +1994,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -1963,6 +2089,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -2044,6 +2176,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
           "weight": 1,
           "confidence": 1
         },
@@ -2133,6 +2271,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.9,
@@ -2214,6 +2358,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
           "weight": 1,
           "confidence": 1
         },
@@ -2303,6 +2453,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "足立レイ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "電子",
           "weight": 0.9,
@@ -2384,6 +2540,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
           "weight": 1,
           "confidence": 1
         },
@@ -2473,6 +2635,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -2552,6 +2720,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.9,
@@ -2627,6 +2801,12 @@
         {
           "kind": "voice",
           "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "歌愛ユキ",
           "weight": 1,
           "confidence": 1
         },
@@ -2716,6 +2896,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "Lily",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "EDM",
           "weight": 0.9,
@@ -2797,6 +2983,12 @@
         {
           "kind": "voice",
           "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "神威がくぽ",
           "weight": 1,
           "confidence": 1
         },
@@ -2886,6 +3078,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "バラード",
           "weight": 0.9,
@@ -2967,6 +3165,12 @@
         {
           "kind": "voice",
           "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "足立レイ",
           "weight": 1,
           "confidence": 1
         },
@@ -3056,6 +3260,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -3137,6 +3347,12 @@
         {
           "kind": "voice",
           "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "歌愛ユキ",
           "weight": 1,
           "confidence": 1
         },
@@ -3226,6 +3442,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.9,
@@ -3311,6 +3533,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -3392,6 +3620,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
           "weight": 1,
           "confidence": 1
         },
@@ -3566,6 +3800,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -3647,6 +3887,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "可不",
           "weight": 1,
           "confidence": 1
         },
@@ -3736,6 +3982,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "バラード",
           "weight": 0.9,
@@ -3811,6 +4063,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -3900,6 +4158,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.9,
@@ -3969,6 +4233,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
           "weight": 1,
           "confidence": 1
         },
@@ -4058,6 +4328,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "バラード",
           "weight": 0.9,
@@ -4139,6 +4415,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "音街ウナ",
           "weight": 1,
           "confidence": 1
         },
@@ -4228,6 +4510,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "バラード",
           "weight": 0.85,
@@ -4303,6 +4591,12 @@
         {
           "kind": "voice",
           "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "IA",
           "weight": 1,
           "confidence": 1
         },
@@ -4392,6 +4686,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.85,
@@ -4477,6 +4777,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.85,
@@ -4552,6 +4858,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -4635,6 +4947,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "バラード",
           "weight": 0.85,
@@ -4710,6 +5028,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -4799,6 +5123,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "電子",
           "weight": 0.85,
@@ -4880,6 +5210,12 @@
         {
           "kind": "voice",
           "name": "裏命",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "狐子",
           "weight": 1,
           "confidence": 1
         },
@@ -4969,6 +5305,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.85,
@@ -5054,6 +5396,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.85,
@@ -5129,6 +5477,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -5218,6 +5572,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.85,
@@ -5293,6 +5653,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
           "weight": 1,
           "confidence": 1
         },
@@ -5467,6 +5833,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "バラード",
           "weight": 0.85,
@@ -5542,6 +5914,12 @@
         {
           "kind": "voice",
           "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
           "weight": 1,
           "confidence": 1
         },
@@ -5631,6 +6009,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.85,
@@ -5716,6 +6100,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.85,
@@ -5791,6 +6181,12 @@
         {
           "kind": "voice",
           "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "東北ずん子",
           "weight": 1,
           "confidence": 1
         },
@@ -5880,6 +6276,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ロック",
           "weight": 0.85,
@@ -5955,6 +6357,12 @@
         {
           "kind": "voice",
           "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "足立レイ",
           "weight": 1,
           "confidence": 1
         },
@@ -6044,6 +6452,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.85,
@@ -6129,6 +6543,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "genre",
           "name": "ポップ",
           "weight": 0.85,
@@ -6204,6 +6624,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
           "weight": 1,
           "confidence": 1
         },
@@ -6293,6 +6719,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -6374,6 +6806,12 @@
         {
           "kind": "voice",
           "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "結月ゆかり",
           "weight": 1,
           "confidence": 1
         },
@@ -6463,6 +6901,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -6544,6 +6988,12 @@
         {
           "kind": "voice",
           "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "神威がくぽ",
           "weight": 1,
           "confidence": 1
         },
@@ -6633,6 +7083,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "星尘",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -6714,6 +7170,12 @@
         {
           "kind": "voice",
           "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
           "weight": 1,
           "confidence": 1
         },
@@ -6803,6 +7265,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -6884,6 +7352,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
           "weight": 1,
           "confidence": 1
         },
@@ -6973,6 +7447,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -7048,6 +7528,12 @@
         {
           "kind": "voice",
           "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
           "weight": 1,
           "confidence": 1
         },
@@ -7137,6 +7623,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -7218,6 +7710,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "歌愛ユキ",
           "weight": 1,
           "confidence": 1
         },
@@ -7307,6 +7805,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -7388,6 +7892,12 @@
         {
           "kind": "voice",
           "name": "星界",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "可不",
           "weight": 1,
           "confidence": 1
         },
@@ -7477,6 +7987,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "花隈千冬",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -7552,6 +8068,12 @@
         {
           "kind": "voice",
           "name": "音街ウナ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ずんだもん",
           "weight": 1,
           "confidence": 1
         },
@@ -7641,6 +8163,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -7722,6 +8250,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
           "weight": 1,
           "confidence": 1
         },
@@ -7811,6 +8345,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -7892,6 +8432,12 @@
         {
           "kind": "voice",
           "name": "知声",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "歌愛ユキ",
           "weight": 1,
           "confidence": 1
         },
@@ -7981,6 +8527,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "歌愛ユキ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -8056,6 +8608,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
           "weight": 1,
           "confidence": 1
         },
@@ -8145,6 +8703,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -8230,6 +8794,12 @@
           "confidence": 1
         },
         {
+          "kind": "voice",
+          "name": "心華",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
           "kind": "tag",
           "name": "デュエット",
           "weight": 0.95,
@@ -8311,6 +8881,12 @@
         {
           "kind": "voice",
           "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "可不",
           "weight": 1,
           "confidence": 1
         },

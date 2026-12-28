@@ -45,4 +45,16 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  toggle.onclick();
  assert.equal(label(),'曲当てモードに切り替え/曲当てモード','header exit: destination is reverse');
  console.log('Passed: toggle label destination via DOM for both entries/exits.');
+ // A hint dropped by the per-kind cap must not consume its concept:
+ // with both feel slots taken, feel:速さ感 is skipped, so moods:疾走
+ // (same 'speed' concept, mood slot free) must still be shown.
+ const hintTexts=vm.runInContext(`(()=>{
+  const mk=(id,text,tc)=>({id,kind:'曲の雰囲気',text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
+  questions=[mk('feel:明るさ','明るい',2),mk('feel:物語性','物語',3),mk('feel:速さ感','速い',4),mk('moods:疾走','疾走',5)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(!hintTexts.includes('速い'),'feel cap drops the third feel hint');
+ assert(hintTexts.includes('疾走'),'skipped hint must not consume its concept');
+ console.log('Passed: concept registered only for adopted hints.');
 })().catch(e=>{console.error(e);process.exit(1)});

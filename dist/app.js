@@ -111,7 +111,7 @@ function revPool(level){
 function revHints(song){
  const idx=songs.indexOf(song),hints=[];
  const stage=q=>q.kind==='曲の雰囲気'||q.kind==='音楽性'?0:q.kind==='楽曲の特徴'?1:q.kind==='ライブの熱気'||q.kind==='ニコニコ文化'?2:q.kind==='歌唱音源'?3:q.kind==='年代'||q.kind==='発表年'?4:q.kind==='公演・文化'?5:q.kind==='クリエイター'?6:7;
- const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:)/.test(q.id))
+ const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:|since:)/.test(q.id))
   .map(q=>({q,trueCount:q.indices?q.indices.size:Array.from(q.values).filter(v=>v===true).length}))
   .filter(x=>x.trueCount>1)
   .sort((a,b)=>stage(a.q)-stage(b.q)||b.trueCount-a.trueCount);

@@ -6,14 +6,14 @@
 
 ## ローカルで遊ぶ
 
-リポジトリのルートで `python3 -m http.server 8000 --directory dist` を実行し、`http://localhost:8000` を開きます。推理用データは同梱しています。結果画面の動画の視聴には、動画サービスへの接続が必要です。
+リポジトリのルートで `python3 -m http.server 8000 --directory dist` を実行し、`http://localhost:8000` を開きます。プレイには `dist/config.js` に設定したカタログAPIへの接続が必要です。結果画面の動画の視聴には、動画サービスへの接続が必要です。
 
 MITライセンスの対象は本プロジェクトのコードです。作中の楽曲、動画、既存キャラクター等の権利は各権利者に帰属します。
 
 麺探偵のボカロ楽曲推理版。完全静的HTML/CSS/JS。dist/を静的ホスティングに配置すると動作します。
 
 ## データ
-- dist/song-data.tsv: producer|title|year|voices|genres|moods|tags|clue
+- `tests/fixtures/catalog-baseline.tsv`: 推理テスト用の固定データ。公開サイトでは読み込まない。
 - dist/engine.js: Pプロフィール、別名義、質問テンプレート、公式公演履歴の確認済み抜粋。
 - dist/sources.html: 参照先・収録方針。
 - dist/videos.json: producer|title をキーとした動画ID・提供元・参照先。320曲（YouTube 293、ニコニコ動画27）。前作のバーチャルシンガー版ID113件と今回の検索結果207件を統合。動画リンク確認と実際の埋め込み可否の全件検証は別。

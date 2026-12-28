@@ -25,12 +25,13 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  const els={};
  const mk=()=>({innerHTML:'',textContent:'',title:'',dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(t,f){this['on_'+t]=f},querySelector:()=>mk(),showModal(){},close(){}});
  const document={body:{dataset:{}},getElementById:id=>els[id]||(els[id]=mk()),addEventListener(){}};
- const tsv=fs.readFileSync(__dirname+'/../dist/song-data.tsv','utf8');
+ const tsv=fs.readFileSync(__dirname+'/fixtures/catalog-baseline.tsv','utf8');
  const ctx={document,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},console,
-  fetch:async u=>u.includes('videos')?{ok:true,json:async()=>({})}:{ok:true,text:async()=>tsv}};
+  MILLION_CODE_API:'https://catalog.test',
+  fetch:async u=>u==='videos.json'?{ok:true,json:async()=>({})}:{ok:true,json:async()=>({songs:rows})}};
  ctx.window=ctx;vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(__dirname+'/../dist/engine.js','utf8'),ctx);
- ctx.API='';
+ const rows=vm.runInContext('parseSongs',ctx)(tsv).slice(0,120).map(s=>({...s,attributes:Object.entries({voice:s.voices,genre:s.genres,mood:s.moods,tag:s.tags}).flatMap(([kind,names])=>names.map(name=>({kind,name,weight:1})))}));
  vm.runInContext(fs.readFileSync(__dirname+'/../dist/app.js','utf8'),ctx);
  await new Promise(r=>setTimeout(r,50));
  const toggle=els.modeToggle,click=act=>els.app.on_click({target:{closest:()=>({dataset:{act}})}});

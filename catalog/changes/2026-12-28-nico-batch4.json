@@ -58,7 +58,7 @@
       "attributes": [
         {
           "kind": "voice",
-          "name": "ナースロボ_タイプT",
+          "name": "ナースロボ＿タイプＴ",
           "weight": 1,
           "confidence": 1
         },
@@ -254,7 +254,7 @@
         },
         {
           "kind": "voice",
-          "name": "ナースロボ_タイプT",
+          "name": "ナースロボ＿タイプＴ",
           "weight": 1,
           "confidence": 1
         },
@@ -534,7 +534,7 @@
       "producer": "サツキ",
       "title": "さよならアポトーシス",
       "year": 2025,
-      "clue": "AIナースロボ_タイプTのデモソング、アルバム収録曲",
+      "clue": "AIナースロボ＿タイプＴのデモソング、アルバム収録曲",
       "video": {
         "provider": "nico",
         "id": "sm45176348",
@@ -543,7 +543,7 @@
       "attributes": [
         {
           "kind": "voice",
-          "name": "ナースロボ_タイプT",
+          "name": "ナースロボ＿タイプＴ",
           "weight": 1,
           "confidence": 1
         },

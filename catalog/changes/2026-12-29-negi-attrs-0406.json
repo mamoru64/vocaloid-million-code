@@ -7,6 +7,11 @@
    "title": "ミューテーション",
    "year": 2026,
    "clue": "突然変異を題材に、変わっていく自分を描く不穏で電子的な一曲",
+   "video": {
+    "provider": "youtube",
+    "id": "cWWrWLTQyE8",
+    "source": "https://www.youtube.com/watch?v=cWWrWLTQyE8"
+   },
    "attributes": [
     {
      "kind": "voice",
@@ -1742,6 +1747,12 @@
      "confidence": 1
     },
     {
+     "kind": "voice",
+     "name": "テト",
+     "weight": 1,
+     "confidence": 1
+    },
+    {
      "kind": "genre",
      "name": "EDM",
      "weight": 0.7,
@@ -1800,6 +1811,12 @@
      "name": "ダンス",
      "weight": 0.7,
      "confidence": 0.6
+    },
+    {
+     "kind": "tag",
+     "name": "デュエット",
+     "weight": 0.9,
+     "confidence": 0.95
     }
    ]
   },

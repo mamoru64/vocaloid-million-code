@@ -1,0 +1,1572 @@
+{
+  "version": 1,
+  "id": "2026-12-28-nico-batch5",
+  "songs": [
+    {
+      "producer": "ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ",
+      "title": "VOCAEND",
+      "year": 2025,
+      "clue": "クリプトン6人が最期をテーマに歌うボカコレ2025夏参加曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm45317637",
+        "source": "https://www.nicovideo.jp/watch/sm45317637"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ",
+      "title": "だ　れ　か　ぬ　い　て　く　れ",
+      "year": 2025,
+      "clue": "音街ウナが叫ぶモミアゲヲ投稿祭の電波曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm45232709",
+        "source": "https://www.nicovideo.jp/watch/sm45232709"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "音街ウナ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "自作MV",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "大漠波新",
+      "title": "む (裏)",
+      "year": 2026,
+      "clue": "テトとレイの同人誌制作を記念した裏ver曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm46100280",
+        "source": "https://www.nicovideo.jp/watch/sm46100280"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "足立レイ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "宮守文学",
+      "title": "main dishが足りてない",
+      "year": 2024,
+      "clue": "フルコースを求める4人の歌声のエレクトロスウィング",
+      "video": {
+        "provider": "nico",
+        "id": "sm43979857",
+        "source": "https://www.nicovideo.jp/watch/sm43979857"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ジャズ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "¿?",
+      "title": "すーぱーこんぷれっくす",
+      "year": 2026,
+      "clue": "足立レイが歌う、コンプレックスを刻むインダストリアルな曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm46047787",
+        "source": "https://www.nicovideo.jp/watch/sm46047787"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "足立レイ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "TRAP CHICK",
+      "title": "幽霊列車",
+      "year": 2026,
+      "clue": "海外PのTRAP CHICKによるミクとテトの幽霊列車",
+      "video": {
+        "provider": "nico",
+        "id": "sm47126430",
+        "source": "https://www.nicovideo.jp/watch/sm47126430"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "阿修",
+      "title": "最高のMVの作りかた",
+      "year": 2026,
+      "clue": "初音ミク本人がMVの作りかたを教えるメタなボカコレ2026夏曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm46702609",
+        "source": "https://www.nicovideo.jp/watch/sm46702609"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "自作MV",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "MIMI",
+      "title": "余熱",
+      "year": 2025,
+      "clue": "ピアノの余熱のように残る想いを歌うミクのバラード",
+      "video": {
+        "provider": "nico",
+        "id": "sm45162881",
+        "source": "https://www.nicovideo.jp/watch/sm45162881"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "A4。",
+      "title": "Mud Princeeeeess!!!",
+      "year": 2025,
+      "clue": "泥のプリンセスを名乗る可不のポストロック",
+      "video": {
+        "provider": "nico",
+        "id": "sm44567052",
+        "source": "https://www.nicovideo.jp/watch/sm44567052"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "シラサギタツ",
+      "title": "インヴィディア",
+      "year": 2025,
+      "clue": "羨望による自暴自棄を描くボカダーク投稿祭2025参加曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm45107270",
+        "source": "https://www.nicovideo.jp/watch/sm45107270"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ラフラ",
+      "title": "明日、天気になってほしい",
+      "year": 2025,
+      "clue": "薄い水色と紺色と紫色を混ぜたような、天気を願う曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm45301256",
+        "source": "https://www.nicovideo.jp/watch/sm45301256"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "hya",
+      "title": "ᵇᵉˢᵗ ᶠʳⁱᴱᴺᴰ",
+      "year": 2025,
+      "clue": "ミクと雨衣の百合的な電波曲、best friEND",
+      "video": {
+        "provider": "nico",
+        "id": "sm45537506",
+        "source": "https://www.nicovideo.jp/watch/sm45537506"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "雨衣",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "Nekozuki",
+      "title": "バグレポートは誰も見ない",
+      "year": 2025,
+      "clue": "第28回プロセカNEXT応募のバラード、誰も見ないバグレポート",
+      "video": {
+        "provider": "nico",
+        "id": "sm45027912",
+        "source": "https://www.nicovideo.jp/watch/sm45027912"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "sabio",
+      "title": "センス・オブ・ワンダー",
+      "year": 2025,
+      "clue": "4人の歌声で宇宙とセンス・オブ・ワンダーを歌う曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm44947863",
+        "source": "https://www.nicovideo.jp/watch/sm44947863"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "宮舞モカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "宇宙",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "hiroki.",
+      "title": "どっちにするの？",
+      "year": 2025,
+      "clue": "ミクとテトがどっちにするか迫るデュエット",
+      "video": {
+        "provider": "nico",
+        "id": "sm45272008",
+        "source": "https://www.nicovideo.jp/watch/sm45272008"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ちから",
+      "title": "アカペラでやれ！！",
+      "year": 2025,
+      "clue": "7人の合成音声がアカペラで歌うボカコレ2025冬参加曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm44683566",
+        "source": "https://www.nicovideo.jp/watch/sm44683566"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "宮舞モカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "四国めたん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "東北きりたん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "フリモメン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "青山龍星",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "合唱",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "フユウ",
+      "title": "ブラッドドール",
+      "year": 2025,
+      "clue": "第28回プロセカNEXT採用、血と人形を描くミクのロック",
+      "video": {
+        "provider": "nico",
+        "id": "sm45035930",
+        "source": "https://www.nicovideo.jp/watch/sm45035930"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカNEXT",
+          "weight": 1,
+          "confidence": 0.95
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ଳ",
+      "title": "ヒトダマと夏の神隠し",
+      "year": 2026,
+      "clue": "琴葉姉妹が歌う夏祭りと神隠しのボカコレ2026夏ルーキー曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm46672997",
+        "source": "https://www.nicovideo.jp/watch/sm46672997"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "琴葉茜",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "琴葉葵",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "夏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "自作MV",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "安見すや",
+      "title": "点.mp4",
+      "year": 2024,
+      "clue": "点の字を巡るflowerのラップ、ボカコレ2024冬参加曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm43427445",
+        "source": "https://www.nicovideo.jp/watch/sm43427445"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ヒップホップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "宮守文学",
+      "title": "桃園レイトチューン",
+      "year": 2024,
+      "clue": "第21回プロセカNEXT応募、帰って来れない街を歌うミクとMEIKOのラップ",
+      "video": {
+        "provider": "nico",
+        "id": "sm43523349",
+        "source": "https://www.nicovideo.jp/watch/sm43523349"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ジャズ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "大漠波新",
+      "title": "かんせい",
+      "year": 2024,
+      "clue": "ゲキヤクVとカゼヒキVのデモを兼ねたデュエット曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm43889897",
+        "source": "https://www.nicovideo.jp/watch/sm43889897"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ゲキヤク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "カゼヒキ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "シャノン",
+      "title": "死別",
+      "year": 2024,
+      "clue": "また会う日までと歌うGUMIの自作アニメーションMV曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm43590624",
+        "source": "https://www.nicovideo.jp/watch/sm43590624"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "自作MV",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "あばらや",
+      "title": "かなしばりに遭ったら",
+      "year": 2024,
+      "clue": "金縛りと昼夜逆転を描くユキとナースロボのEDM",
+      "video": {
+        "provider": "nico",
+        "id": "sm44053464",
+        "source": "https://www.nicovideo.jp/watch/sm44053464"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "歌愛ユキ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ナースロボ＿タイプＴ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "マイキP",
+      "title": "サイバーパンクデッドボーイ",
+      "year": 2024,
+      "clue": "ワンダーランズ×ショウタイムへのプロセカ書き下ろし",
+      "video": {
+        "provider": "nico",
+        "id": "sm43355353",
+        "source": "https://www.nicovideo.jp/watch/sm43355353"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "吉田夜世",
+      "title": "I know 愛脳.",
+      "year": 2024,
+      "clue": "第20回プロセカNEXT採用、声ネタも全てミク加工のEDM",
+      "video": {
+        "provider": "nico",
+        "id": "sm43332544",
+        "source": "https://www.nicovideo.jp/watch/sm43332544"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカNEXT",
+          "weight": 1,
+          "confidence": 0.95
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "藤原ハガネ",
+      "title": "ルルブ",
+      "year": 2024,
+      "clue": "第25回プロセカNEXT採用、青天井な期待を歌う曲",
+      "video": {
+        "provider": "nico",
+        "id": "sm44377007",
+        "source": "https://www.nicovideo.jp/watch/sm44377007"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカNEXT",
+          "weight": 1,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "producer": "Aira",
+      "title": "ファミリア",
+      "year": 2024,
+      "clue": "小さな天使の物語を描くIAのバラード",
+      "video": {
+        "provider": "nico",
+        "id": "sm44255231",
+        "source": "https://www.nicovideo.jp/watch/sm44255231"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "稲むり",
+      "title": "うらみ交信",
+      "year": 2024,
+      "clue": "人が死んだら悲しいねと歌うデフォ子のポップ・レクイエム",
+      "video": {
+        "provider": "nico",
+        "id": "sm43340135",
+        "source": "https://www.nicovideo.jp/watch/sm43340135"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "唄音ウタ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "自作MV",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "あんみつ",
+      "title": "たまゆらの恋",
+      "year": 2024,
+      "clue": "40mP編曲、百年（たまゆら）の恋を歌うミクうた",
+      "video": {
+        "provider": "nico",
+        "id": "sm43430218",
+        "source": "https://www.nicovideo.jp/watch/sm43430218"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "内緒のピアス",
+      "title": "ギフト",
+      "year": 2024,
+      "clue": "もしも神様がいるならと歌う可不のヤンデレロック",
+      "video": {
+        "provider": "nico",
+        "id": "sm43617714",
+        "source": "https://www.nicovideo.jp/watch/sm43617714"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

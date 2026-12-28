@@ -151,7 +151,7 @@ function renderReverse(msg=''){
  </div></div></section>`;
  const hintsEl=app.querySelector('.rev-hints');if(hintsEl)hintsEl.scrollTop=hintsEl.scrollHeight;
  const input=document.getElementById('rev-answer');
- if(input){input.focus();input.addEventListener('keydown',e=>{if(e.key==='Enter')action('rev-guess')});}
+ if(input){if(rev.shown===1&&rev.misses===0)input.focus();input.addEventListener('keydown',e=>{if(e.key==='Enter')action('rev-guess')});}
 }
 function showReverseHome(){
  setMode('reverse');

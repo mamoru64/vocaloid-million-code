@@ -113,8 +113,8 @@ function revHints(song){
  const stage=q=>q.kind==='曲の雰囲気'||q.kind==='音楽性'?0:q.kind==='楽曲の特徴'?1:q.kind==='ライブの熱気'||q.kind==='ニコニコ文化'?2:q.kind==='歌唱音源'?3:q.kind==='年代'||q.kind==='発表年'?4:q.kind==='公演・文化'?5:q.kind==='クリエイター'?6:7;
  const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:|since:)/.test(q.id))
   .map(q=>({q,trueCount:q.indices?q.indices.size:Array.from(q.values).filter(v=>v===true).length}))
-  .filter(x=>x.trueCount>1)
-  .sort((a,b)=>stage(a.q)-stage(b.q)||b.trueCount-a.trueCount);
+  .filter(x=>x.trueCount>1&&x.trueCount<=songs.length*0.5)
+  .sort((a,b)=>stage(a.q)-stage(b.q)||a.trueCount-b.trueCount);
  const usedKinds={},usedConcepts=new Set();
  const concept=id=>({'feel:速さ感':'speed','moods:疾走':'speed','tag:高速':'speed','feel:電子感':'elec','genres:電子':'elec','tag:電子':'elec','genres:EDM':'elec','feel:泣き':'cry','moods:切ない':'cry','moods:感動':'cry','moods:切実':'cry','feel:物語性':'story','tag:物語':'story','feel:明るさ':'bright','moods:爽快':'bright','moods:かわいい':'bright','feel:ライブ熱':'live','tag:コール':'live','tag:拳':'live','tag:合唱':'live','tag:大サビ':'live','genres:和風':'wafu','tag:和風':'wafu'}[id]);
  for(const {q} of cand){
@@ -127,6 +127,8 @@ function revHints(song){
  }
  if(song.clue)hints.push({kind:'ディープな手がかり',text:song.clue});
  hints.push({kind:'クリエイター',text:'クリエイターは '+song.producer+' だよ'});
+ const t=[...song.title];hints.push({kind:'タイトル',text:'タイトルは'+t.length+'文字だよ'});
+ hints.push({kind:'タイトル',text:'タイトルは「'+t[0]+'」から始まるよ'});
  return hints;
 }
 const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・･!！?？.。,、~〜\-_=+*＊'’"“”「」『』()（）[\]【】]/g,'');

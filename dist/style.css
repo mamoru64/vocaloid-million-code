@@ -128,3 +128,5 @@ body[data-player=note] .mascot-pose{
   -webkit-mask-repeat:no-repeat;
   mask-repeat:no-repeat;
 }
+
+.header-actions{display:flex;align-items:center;gap:4px}.mode-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%}.mode-toggle svg{transition:transform .35s ease}.mode-toggle:hover svg,.mode-toggle:focus-visible svg{transform:rotate(180deg)}

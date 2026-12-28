@@ -8,7 +8,7 @@ const MOODS={
 // One sprite sheet keeps all six expressions ready without changing network requests.
 const bot=(mood='welcome')=>`<span class="kaito mascot" data-mood="${MOODS[mood]?mood:'welcome'}" role="img" aria-label="${esc(detective())}：${MOODS[mood]||MOODS.welcome}"><span class="mascot-pose"></span></span>`;
 const stage=(mood='think')=>`<div class="kaito-stage" data-mood="${mood}"><span class="stage-orbit" aria-hidden="true"></span><span class="stage-note note-left" aria-hidden="true">♪</span><span class="stage-note note-right" aria-hidden="true">✦</span><span class="mood-mark" aria-hidden="true"></span>${bot(mood)}</div>`;
-function setMode(next){mode=next;document.body.dataset.screen=next;}
+function setMode(next){mode=next;document.body.dataset.screen=next;const t=document.getElementById('modeToggle');if(t){const revMode=next==='reverse';t.setAttribute('aria-label',revMode?'推理モードに切り替え':'逆アキネイターに切り替え');t.title=revMode?'推理モード':'逆アキネイター';}}
 function selectMood(percent,forced){
  if(forced)return forced;
  const latest=history.at(-1)?.answer;
@@ -187,6 +187,8 @@ function action(a){switch(a){
 }}
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});
 document.addEventListener('keydown',e=>{if(mode!=='game'||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,textarea')||document.getElementById('help').open)return;const a={1:'yes',2:'no',3:'likely',4:'unlikely',5:'unknown'}[e.key];if(a){e.preventDefault();respond(a)}});
+const modeToggle=document.getElementById('modeToggle');
+if(modeToggle)modeToggle.onclick=()=>{if(mode==='reverse'){rev=null;showHome();}else{showReverseHome();}};
 const help=document.getElementById('help');document.getElementById('about').onclick=()=>help.showModal();help.querySelector('.close').onclick=document.getElementById('helpClose').onclick=()=>help.close();
 const players=[
  {id:'ichika',label:'重度のミク廃',name:'星乃一歌'},

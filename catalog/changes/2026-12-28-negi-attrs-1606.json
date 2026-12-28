@@ -881,6 +881,12 @@
           "confidence": 0.7
         },
         {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 0.95
+        },
+        {
           "kind": "feel",
           "name": "明るさ",
           "weight": 0.8,
@@ -2044,6 +2050,12 @@
           "name": "合唱",
           "weight": 0.85,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 0.95
         },
         {
           "kind": "feel",
@@ -3488,6 +3500,12 @@
           "name": "歌い分け",
           "weight": 0.9,
           "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 0.95
         },
         {
           "kind": "feel",

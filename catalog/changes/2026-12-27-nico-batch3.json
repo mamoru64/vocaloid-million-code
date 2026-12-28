@@ -1185,7 +1185,7 @@
         },
         {
           "kind": "voice",
-          "name": "ナースロボ_タイプT",
+          "name": "ナースロボ＿タイプＴ",
           "weight": 1,
           "confidence": 1
         },
@@ -1424,7 +1424,7 @@
         },
         {
           "kind": "voice",
-          "name": "ナースロボ_タイプT",
+          "name": "ナースロボ＿タイプＴ",
           "weight": 1,
           "confidence": 1
         },

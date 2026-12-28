@@ -3,14 +3,12 @@
   "id": "2026-12-28-fix-happy-cheat-day",
   "corrections": [
     {
-      "target": {"producer": "DECO*27", "title": "ハッピーチートデー"},
-      "expect": {"year": 2024},
+      "target": {"producer": "れるりり", "title": "ハッピーチートデー"},
+      "expect": {"year": 2023},
       "set": {
-        "producer": "れるりり",
-        "year": 2023,
         "video": {"provider": "youtube", "id": "7l-iaGDdrnw", "source": "https://www.youtube.com/watch?v=7l-iaGDdrnw"}
       },
-      "reason": "公式クレジットは作詞・作曲れるりり、SNOW MIKU 2024テーマソングでMV公開は2023-12-20。producerと年を訂正し公式動画を補完する。",
+      "reason": "作者・年の訂正は #53 でマージ済みのため、訂正後のキー（れるりり / ハッピーチートデー、2023年）に対して公式動画だけを補完する。SNOW MIKU 2024テーマソングでMV公開は2023-12-20。既存動画は未登録（19:06スナップショットで video null、#53 でも動画は設定していない）。",
       "sources": [
         "https://snowmiku.com/2024/info_news.html",
         "https://www.youtube.com/watch?v=7l-iaGDdrnw"

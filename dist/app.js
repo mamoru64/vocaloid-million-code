@@ -35,7 +35,7 @@ function beginRound(){
 function save(){try{localStorage.setItem('million-code-round',JSON.stringify({version:1,opening,history:history.map(h=>({q:h.q.id,answer:h.answer})),excluded,mode}));}catch{}}
 function restore(){try{const r=JSON.parse(localStorage.getItem('million-code-round'));if(r?.history?.length&&r.version===1){opening=Array.isArray(r.opening?.ids)?r.opening:null;history=r.history.map(h=>({q:questions.find(q=>q.id===h.q),answer:h.answer})).filter(h=>h.q);excluded=r.excluded||[];return true;}}catch{}return false}
 function clear(){history=[];excluded=[];current=null;result=null;showEvidence=false;try{localStorage.removeItem('million-code-round')}catch{}}
-function showHome(){setMode('home');const t=totals();app.innerHTML=`<section class="hero"><div><div class="eyebrow">プレイヤータイプ</div><h1>あなたは<br>どのタイプ<em>？</em></h1><p class="intro">好きな曲を1曲思い浮かべてね。${esc(detective())}が君の思い浮かべた曲を当ててみせるよ！</p>${chooser()}<div class="start-buttons"><button class="primary" data-act="start">推理スタート</button>${history.length?'<button class="secondary" data-act="resume">続きから</button>':''}</div></div><div class="visual">${wave()}<span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">♪</span><span class="spark spark-d">✦</span>${bot()}<div class="lab">${esc(detective())}</div></div></section><div class="stats"><div class="stat"><b>${t.songs}</b><small>収録楽曲</small></div><div class="stat"><b>${t.producers}</b><small>クリエイター</small></div><div class="stat"><b>${t.questions}</b><small>推理の手がかり</small></div></div><p class="tip">VOCALOIDをはじめ、UTAU・CeVIO・Synthesizer Vなどの合成音声楽曲も対象。</p>`;}
+function showHome(){setMode('home');const t=totals();app.innerHTML=`<section class="hero"><div><div class="eyebrow">プレイヤータイプ</div><h1>あなたは<br>どのタイプ<em>？</em></h1><p class="intro">好きな曲を1曲思い浮かべてね。${esc(detective())}が君の思い浮かべた曲を当ててみせるよ！</p>${chooser()}<div class="start-buttons"><button class="primary" data-act="start">推理スタート</button><button class="secondary" data-act="reverse">逆アキネイター</button>${history.length?'<button class="secondary" data-act="resume">続きから</button>':''}</div></div><div class="visual">${wave()}<span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">♪</span><span class="spark spark-d">✦</span>${bot()}<div class="lab">${esc(detective())}</div></div></section><div class="stats"><div class="stat"><b>${t.songs}</b><small>収録楽曲</small></div><div class="stat"><b>${t.producers}</b><small>クリエイター</small></div><div class="stat"><b>${t.questions}</b><small>推理の手がかり</small></div></div><p class="tip">VOCALOIDをはじめ、UTAU・CeVIO・Synthesizer Vなどの合成音声楽曲も対象。</p>`;}
 function progress(ranking){return Math.min(100,Math.round((1-Math.log2(Math.max(1,1/ranking[0].p))/Math.log2(songs.length))*100))}
 function advance(force=false,reaction){const ranked=rank(songs,history,excluded);setMode('game');const top=ranked[0];if(!top||!top.p){showMiss();return}
  const answered=history.filter(h=>h.answer!=='unknown').length;
@@ -97,6 +97,68 @@ function showWin(){setMode('win');try{const r=JSON.parse(localStorage.getItem('m
  window.scrollTo(0,0);
 }
 function showMiss(){setMode('miss');app.innerHTML=`<section class="result"><div class="result-card">${mini('puzzled')}<h2>今回は当てられなかった…</h2><p class="subtitle">思い浮かべていた曲を教えて。次回から当てられるよう学習します。</p><div class="empty-field"><label>曲名<input id="missing-title" placeholder="曲名"></label><label>クリエイター名<input id="missing-p" placeholder="ボカロP名"></label><label>MVのURL<input id="missing-mv" placeholder="YouTube / ニコニコ動画のURL（任意）" inputmode="url"></label><label>曲の簡単な説明<textarea id="missing-desc" placeholder="どんな曲？ 例: 夏の終わりの切ないバラード（任意）" rows="2"></textarea></label><button class="primary" data-act="record">記録する</button><div class="toast" id="toast"></div></div></div><div class="result-actions"><button class="primary" data-act="start">もう1回</button><button class="secondary" data-act="home">ホーム</button></div></section>`;}
+
+// --- Reverse mode: detective picks a song, player guesses from hints ---
+let rev=null;
+const CORE_TAGS=['マジミラ過去公演曲','マジミラ書下ろし','マジミラグランプリ','ミクエキスポ','雪ミク','プロセカ記念楽曲','プロセカ書下ろし'];
+const fameScore=s=>(s.viewCount?Math.log10(s.viewCount+1)*10:0)+CORE_TAGS.filter(t=>s.tags.includes(t)).length*25+(s.clue?5:0);
+function revPool(level){
+ const sorted=[...songs].sort((a,b)=>fameScore(b)-fameScore(a));
+ if(level==='easy')return sorted.slice(0,150);
+ if(level==='normal')return sorted.slice(0,600);
+ return sorted;
+}
+function revHints(song){
+ const idx=songs.indexOf(song),hints=[];
+ const stage=q=>q.kind==='曲の雰囲気'||q.kind==='音楽性'?0:q.kind==='楽曲の特徴'?1:q.kind==='ライブの熱気'||q.kind==='ニコニコ文化'?2:q.kind==='歌唱音源'?3:q.kind==='年代'||q.kind==='発表年'?4:q.kind==='公演・文化'?5:q.kind==='クリエイター'?6:7;
+ const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:)/.test(q.id))
+  .map(q=>({q,trueCount:q.indices?q.indices.size:Array.from(q.values).filter(v=>v===true).length}))
+  .filter(x=>x.trueCount>1)
+  .sort((a,b)=>stage(a.q)-stage(b.q)||b.trueCount-a.trueCount);
+ const usedKinds={};
+ for(const {q} of cand){
+  const key=q.id.split(':')[0];
+  if((usedKinds[key]||0)>=2)continue;
+  usedKinds[key]=(usedKinds[key]||0)+1;
+  hints.push({kind:q.kind,text:q.text});
+  if(hints.length>=18)break;
+ }
+ if(song.clue)hints.push({kind:'ディープな手がかり',text:song.clue});
+ hints.push({kind:'クリエイター',text:'クリエイターは '+song.producer+' だよ'});
+ return hints;
+}
+const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・･!！?？.。,、~〜\-_=+*＊'’"“”「」『』()（）[\]【】]/g,'');
+function startReverse(level){
+ const pool=revPool(level);
+ if(!pool.length){showReverseHome();return}
+ const song=pool[Math.floor(Math.random()*pool.length)];
+ rev={level,song,hints:revHints(song),shown:1,misses:0,done:false};
+ renderReverse();
+}
+function renderReverse(msg=''){
+ setMode('reverse');
+ const levelName={easy:'イージー',normal:'ノーマル',hard:'ハード'}[rev.level];
+ app.innerHTML=`<section class="game"><div class="game-top"><span>逆アキネイター <b>${levelName}</b></span><span class="game-status">ヒント ${rev.shown} / ${rev.hints.length}</span></div>
+ <div class="play-layout">${stage(rev.done?'celebrate':'think')}<div class="play-controls">
+ <div class="prompt"><div class="question"><span class="kind">探偵が選んだ曲</span><h2>この曲、わかるかな？</h2></div></div>
+ <ol class="evidence open">${rev.hints.slice(0,rev.shown).map(h=>`<li>${esc(h.text)} <span>${esc(h.kind)}</span></li>`).join('')}</ol>
+ ${msg?`<p class="tip">${esc(msg)}</p>`:''}
+ ${rev.done?`<div class="result-card"><h1>${esc(rev.song.title)}</h1><div class="producer">${esc(rev.song.producer)}</div><div class="meta">${rev.song.year}年 ・ ${esc(rev.song.voices.join(' / '))}</div>${videoMarkup(rev.song)}</div>
+ <div class="result-actions"><button class="primary" data-act="reverse-again">もう1曲！</button><button class="secondary" data-act="rev-home">ホーム</button></div>`
+ :`<div class="empty-field"><label>曲名<input id="rev-answer" placeholder="曲名を入力" autocomplete="off"></label></div>
+ <div class="result-actions"><button class="primary" data-act="rev-guess">わかった！</button><button class="secondary" data-act="rev-hint" ${rev.shown>=rev.hints.length?'disabled':''}>ヒント！</button></div>
+ <button class="plain" data-act="rev-giveup">答えを教えて</button>`}
+ </div></div></section>`;
+ const input=document.getElementById('rev-answer');
+ if(input){input.focus();input.addEventListener('keydown',e=>{if(e.key==='Enter')action('rev-guess')});}
+}
+function showReverseHome(){
+ setMode('reverse');
+ app.innerHTML=`<section class="hero"><div><div class="eyebrow">逆アキネイター</div><h1>今度は君が<br>当てる番<em>！</em></h1><p class="intro">${esc(detective())}が曲を1つ選ぶよ。ヒントを頼りに曲名を当ててね。</p>
+ <div class="start-buttons"><button class="primary" data-act="rev-easy">イージー（有名曲）</button><button class="secondary" data-act="rev-normal">ノーマル</button><button class="secondary" data-act="rev-hard">ハード（全曲）</button></div>
+ <button class="plain" data-act="rev-home">ホーム</button></div><div class="visual">${wave()}${bot('idea')}<div class="lab">${esc(detective())}</div></div></section>`;
+}
+
 function respond(a){if(mode!=='game'||!current)return;history.push({q:current,answer:a});advance()}
 function action(a){switch(a){
  case 'ichika':case 'kaito':case 'note':selectPlayer(a);break;
@@ -110,6 +172,17 @@ function action(a){switch(a){
  case 'miss':showMiss();break;
  case 'home':clear();showHome();break;
  case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim(),mv=document.getElementById('missing-mv')?.value.trim()||'',desc=document.getElementById('missing-desc')?.value.trim()||'';if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));const toast=document.getElementById('toast');toast.textContent='記録中…';reportPlay({result:'lose',guessed_song_id:result?.dbId??null,new_song:producer?{producer,title,clue:desc,...parseVideoUrl(mv)}:undefined}).then(r=>{toast.textContent=!API||!producer?'この端末に記録しました。':r?.registered_new?'新しい曲として登録しました！次回から当てられるよう学習します♪':r?'この曲は収録済みでした。属性を学習して強化しました！':'記録に失敗しました。通信を確認してね。';})}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
+ case 'reverse':showReverseHome();break;
+ case 'rev-home':rev=null;showHome();break;
+ case 'rev-easy':startReverse('easy');break;
+ case 'rev-normal':startReverse('normal');break;
+ case 'rev-hard':startReverse('hard');break;
+ case 'reverse-again':startReverse(rev.level);break;
+ case 'rev-hint':if(rev.shown<rev.hints.length)rev.shown++;renderReverse();break;
+ case 'rev-giveup':rev.done=true;renderReverse('答えはこれだよ。次は当てよう！');break;
+ case 'rev-guess':{const v=document.getElementById('rev-answer')?.value||'';if(!v.trim()){renderReverse('曲名を入力してね');break}
+  if(normTitle(v)&&normTitle(v)===normTitle(rev.song.title)){rev.done=true;renderReverse('大正解！ ヒント'+rev.shown+'個で当てたね🎉');}
+  else{rev.misses++;renderReverse('違うみたい… 次のヒントを見るか、もう一度考えてみて');}break;}
  case 'share':{const text=`ボカロ探偵 MILLION CODE が「${result.title} / ${result.producer}」を${history.length}問で当てた！\n${location.href}`;if(navigator.share){navigator.share({text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>document.getElementById('toast').textContent='コピーしました。').catch(()=>{})}else document.getElementById('toast').textContent=text;break;}
 }}
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});

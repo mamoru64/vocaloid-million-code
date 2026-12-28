@@ -156,7 +156,7 @@ function renderReverse(msg=''){
 function showReverseHome(){
  setMode('reverse');
  app.innerHTML=`<section class="hero"><div><div class="eyebrow">曲当てモード</div><h1>今度は君が<br>当てる番<em>！</em></h1><p class="intro">${esc(detective())}が曲を1つ選ぶよ。ヒントを頼りに曲名を当ててね。</p>${chooser()}
- <div class="start-buttons"><button class="primary" data-act="rev-easy">イージー（有名曲）</button><button class="secondary" data-act="rev-normal">ノーマル</button><button class="secondary" data-act="rev-hard">ハード（全曲）</button></div>
+ <div class="choose rev-levels" role="group" aria-label="難易度"><button type="button" data-act="rev-easy"><strong>イージー</strong><small>有名曲</small></button><button type="button" data-act="rev-normal"><strong>ノーマル</strong><small>よく知られた曲</small></button><button type="button" data-act="rev-hard"><strong>ハード</strong><small>全曲</small></button></div>
  <button class="plain" data-act="rev-home">推理モードへ</button></div><div class="visual">${wave()}${bot('idea')}<div class="lab">${esc(detective())}</div></div></section>`;
 }
 

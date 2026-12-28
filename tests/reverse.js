@@ -16,4 +16,7 @@ assert.equal(normTitle('ＫＩＮＧ'),'king');
 assert(app.includes('normTitle(v)&&normTitle(v)===normTitle(rev.song.title)'));
 // Empty catalog guard
 assert(app.includes('if(!pool.length)'));
+// Mode toggle label follows actual mode via setMode, whichever entry/exit is used
+assert(app.includes("const revMode=next==='reverse'"));
+assert(!app.includes("modeToggle.setAttribute('aria-label'"));
 console.log('Passed: reverse mode hints, round preservation, title normalization.');

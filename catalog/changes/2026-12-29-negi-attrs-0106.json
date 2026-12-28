@@ -5314,12 +5314,6 @@
      "confidence": 1
     },
     {
-     "kind": "voice",
-     "name": "テト",
-     "weight": 1,
-     "confidence": 1
-    },
-    {
      "kind": "feel",
      "name": "物語性",
      "weight": 0.95,
@@ -5348,12 +5342,6 @@
      "name": "ライブ熱",
      "weight": 0.75,
      "confidence": 0.7
-    },
-    {
-     "kind": "tag",
-     "name": "デュエット",
-     "weight": 0.9,
-     "confidence": 0.9
     },
     {
      "kind": "genre",

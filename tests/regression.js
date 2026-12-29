@@ -42,9 +42,28 @@ assert.equal(rank(few,[{q:clue,answer:'yes'}])[0].song.title,'青空');
 assert.equal(rank(few,[{q:clue,answer:'no'}]).at(-1).song.title,'青空');
 assert.equal(rank(few,[{q:clue,answer:'yes'}],['1']).at(-1).p,0);
 console.log('Passed: script types and year bounds, sparse clues, missing labels and exclusions.');
-// 光景想像型の言い換え（2026-12-30）: 判定属性を直接聞く文言であること
-const wording={'tag:大サビ':'最後のサビで一段ギアが上がる盛り上がりがある？','tag:合唱':'みんなで同じメロディを歌う、合唱パートがある曲？','tag:コール':'曲の合間にみんなで叫ぶ、決まった掛け声がある？','tag:低音':'ベースやキックの低音が前面に出ている曲？'};
+// Wording describes the existing attribute without changing its positive set.
+const wording={
+ 'tag:大サビ':'最後のサビで一段ギアが上がる盛り上がりがある？',
+ 'tag:拳':'サビや盛り上がる場面で、拳を突き上げたくなる曲？',
+ 'tag:合唱':'ライブで観客も一緒にメロディを歌いたくなるパートがある？',
+ 'tag:コール':'曲に合わせてみんなで入れる、決まった掛け声がある？',
+ 'tag:跳ね':'リズムが跳ねていて、思わず身体でリズムを取りたくなる曲？',
+ 'tag:低音':'ベースやキックの低音が前面に出ている曲？',
+ 'tag:静寂':'静かな入りや、音がすっと引く間が印象的な曲？',
+ 'tag:弾幕':'ニコ動で特定の場面にコメントが一斉に流れ、画面を埋める曲？'
+};
 for(const [id,text] of Object.entries(wording))assert.equal(q(id).text,text,id);
-for(const id of ['tag:拳','tag:跳ね','tag:静寂','tag:弾幕'])assert(!/想像できる|客席|スピーカーで|ペンライトを振るより/.test(q(id).text),id+' must not ask to imagine a live scene');
+few[0].weights={'feel:ライブ熱':1};few[1].weights={'feel:ライブ熱':-1};
+assert.equal(makeQuestions(few).find(x=>x.id==='feel:ライブ熱').text,'ライブでみんなが盛り上がれる、熱量の高い曲？');
+for(const [id,titles] of Object.entries({
+ 'tag:合唱':['Tell Your World','メルト'],
+ 'tag:拳':['千本桜','アルカリレットウセイ'],
+ 'tag:弾幕':['初音ミクの消失'],
+ 'tag:コール':['太陽系デスコ']
+}))for(const title of titles){
+ const idx=songs.findIndex(s=>s.title===title);
+ assert(idx>=0&&q(id).values[idx]===true,id+' example '+title);
+}
 assert.notEqual(q('tag:合唱').text,q('tag:コール').text,'合唱とコールは区別できる文言');
-console.log('Passed: scene-imagination wording rewritten to judged properties.');
+console.log('Passed: concise wording and existing real-song positive examples.');

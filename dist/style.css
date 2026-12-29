@@ -183,3 +183,10 @@ body[data-reverse-play="true"] footer{display:none}
  body[data-reverse-play="true"] .reverse-game .question h2{font-size:1.15rem}
  body[data-reverse-play="true"] .rev-hints{max-height:99px;margin:5px 0}
 }
+
+/* Dedicated single-column quota rest screen, independent of the game's hero grid. */
+.quota-rest{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;gap:10px;padding:12px 0}
+.quota-rest-art{display:block;width:min(100%,360px);height:auto;max-height:38svh;object-fit:contain}
+.quota-rest h1{width:100%;font-size:clamp(1.25rem,6.6vw,3.6rem);letter-spacing:-.035em;line-height:1.35;margin:0;text-wrap:balance}
+.quota-rest .intro{width:100%;max-width:none;margin:0;font-size:clamp(.84rem,3.6vw,1.15rem);text-wrap:balance}
+@media(max-height:480px) and (orientation:landscape){.quota-rest{gap:5px;padding:0}.quota-rest-art{max-height:32svh}.quota-rest h1{font-size:clamp(1.25rem,4.4vw,2.1rem)}}

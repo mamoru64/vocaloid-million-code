@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "id": "2026-12-29-fix-placeholder-voices",
+  "corrections": [
+    {
+      "target": {
+        "producer": "傘村トータ",
+        "title": "贖罪"
+      },
+      "expect": {
+        "year": 2018,
+        "video": {
+          "provider": "youtube",
+          "id": "uoL_7cX0pCQ",
+          "source": "https://www.youtube.com/watch?v=uoL_7cX0pCQ"
+        }
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "複数"
+        }
+      ],
+      "addAttributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "Fukase",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "Ken",
+          "weight": 1,
+          "confidence": 1
+        }
+      ],
+      "reason": "作者の原曲説明欄に5音源が明記されているため、歌唱欄の「複数」を個別の音源名に置き換える。",
+      "sources": [
+        "https://www.youtube.com/watch?v=uoL_7cX0pCQ"
+      ]
+    },
+    {
+      "target": {
+        "producer": "ひとしずく×やま△",
+        "title": "Bad ∞ End ∞ Night"
+      },
+      "expect": {
+        "year": 2012
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "複数"
+        }
+      ],
+      "addAttributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "神威がくぽ",
+          "weight": 1,
+          "confidence": 1
+        }
+      ],
+      "reason": "KARENTの収録曲解説に8音源が明記されているため、歌唱欄の「複数」を個別の音源名に置き換える。",
+      "sources": [
+        "https://karent.jp/album/1306",
+        "https://www.youtube.com/watch?v=WDUA7z3703g"
+      ]
+    }
+  ]
+}

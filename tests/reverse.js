@@ -102,4 +102,25 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  assert(!vocalTexts.includes('2種類以上')&&!vocalTexts.includes('リンかレン')&&!vocalTexts.includes('6人の中だけ'),'inclusive vocal hints excluded when individual voices shown');
  assert(!vocalTexts.includes('鏡音代表曲')&&!vocalTexts.includes('複数音源P'),'producer voice-profile hints suppressed');
  console.log('Passed: vocal hint dedupe.');
+ // Multi-singer songs: inclusive hints (penlight colour, several voices)
+ // come before individual names, and only one individual voice is shown.
+ const multiTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:['複数歌唱'],voices:['リン','レン','ミク','ルカ','MEIKO','KAITO']}));
+  questions=[mk('voices:レン','歌唱音源','レン',2),mk('voices:リン','歌唱音源','リン',3),mk('voices:ミク','歌唱音源','ミク',4),mk('multi','歌唱音源','2種類以上',5),mk('cast:yellow','歌唱音源','ペンライト黄色かオレンジ',6),mk('tag:複数歌唱','楽曲の特徴','複数歌唱',2)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(multiTexts.indexOf('ペンライト黄色かオレンジ')<multiTexts.indexOf('レン'),'penlight hint before individual voice');
+ assert(multiTexts.includes('2種類以上')&&multiTexts.includes('複数歌唱'),'inclusive multi hints kept');
+ assert.equal(multiTexts.filter(t=>['レン','リン','ミク'].includes(t)).length,1,'individual voices capped at 1 for multi-singer');
+ console.log('Passed: multi-singer vocal priority.');
+ // Solo songs: individual voice first, inclusive hints excluded.
+ const soloTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[],voices:['リン']}));
+  questions=[mk('voices:リン','歌唱音源','リン',3),mk('cast:yellow','歌唱音源','ペンライト黄色かオレンジ',2)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(soloTexts.includes('リン')&&!soloTexts.includes('ペンライト黄色かオレンジ'),'solo voice prioritized over inclusive');
+ console.log('Passed: solo vocal priority.');
 })().catch(e=>{console.error(e);process.exit(1)});

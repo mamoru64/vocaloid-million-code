@@ -111,21 +111,27 @@ function revPool(level){
 function revHints(song){
  const idx=songs.indexOf(song),hints=[];
  const stage=q=>q.kind==='曲の雰囲気'||q.kind==='音楽性'?0:q.kind==='楽曲の特徴'?1:q.kind==='ライブの熱気'||q.kind==='ニコニコ文化'?2:q.kind==='歌唱音源'?3:q.kind==='年代'||q.kind==='発表年'?4:q.kind==='公演・文化'?5:q.kind==='クリエイター'?6:7;
+ const multiVoice=(song.voices||[]).length>1||(song.voices||[]).includes('複数')||(song.tags||[]).includes('複数歌唱')||(song.tags||[]).includes('デュエット');
+ // Multi-singer songs: two individual names don't identify the cast, so
+ // inclusive hints (penlight colour, several voices) come first and only
+ // one individual voice is shown. Solo songs keep the individual voice.
+ const vocalRank=q=>!multiVoice?0:q.id.startsWith('cast:')?0:(q.id==='multi'||q.id==='tag:複数歌唱'||q.id==='tag:デュエット')?1:q.id.startsWith('voices:')?2:0;
  const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:|since:)/.test(q.id))
   .map(q=>({q,trueCount:q.indices?q.indices.size:Array.from(q.values).filter(v=>v===true).length}))
   .filter(x=>x.trueCount>1&&x.trueCount<=songs.length*0.5)
-  .sort((a,b)=>stage(a.q)-stage(b.q)||a.trueCount-b.trueCount);
+  .sort((a,b)=>stage(a.q)-stage(b.q)||vocalRank(a.q)-vocalRank(b.q)||a.trueCount-b.trueCount);
  const usedKinds={},usedConcepts=new Set(),adoptedVoices=new Set();
  const hasVoice=cand.some(({q})=>q.id.startsWith('voices:'));
  const pVoice={'p:鏡音P':['リン','レン'],'p:ミクP':['ミク'],'p:GUMIP':['GUMI'],'p:flowerP':['flower'],'p:IA P':['IA'],'p:ユキP':['ユキ'],'p:テトP':['テト'],'p:LilyP':['Lily']};
  const concept=id=>({'feel:速さ感':'speed','moods:疾走':'speed','tag:高速':'speed','feel:電子感':'elec','genres:電子':'elec','tag:電子':'elec','genres:EDM':'elec','feel:泣き':'cry','moods:切ない':'cry','moods:感動':'cry','moods:切実':'cry','feel:物語性':'story','tag:物語':'story','feel:明るさ':'bright','moods:爽快':'bright','moods:かわいい':'bright','feel:ライブ熱':'live','tag:コール':'live','tag:拳':'live','tag:合唱':'live','tag:大サビ':'live','genres:和風':'wafu','tag:和風':'wafu','tag:初期':'era','genres:ロック':'rock','tag:ロック':'rock','tag:バンド':'rock','tag:ギター':'rock','p:バンドP':'rock'}[id]||(/^nico:/.test(id)?'nico':/^era:/.test(id)?'era':undefined));
  for(const {q} of cand){
   const c=concept(q.id);if(c&&usedConcepts.has(c))continue;
-  if(hasVoice&&(q.id==='multi'||q.id.startsWith('cast:')))continue;
+  if(!multiVoice&&hasVoice&&(q.id==='multi'||q.id.startsWith('cast:')||q.id==='tag:複数歌唱'||q.id==='tag:デュエット'))continue;
+  if(multiVoice&&q.id.startsWith('voices:')&&adoptedVoices.size>=1)continue;
   if(pVoice[q.id]&&pVoice[q.id].some(v=>adoptedVoices.has(v)))continue;
-  if(q.id==='p:複数P'&&adoptedVoices.size>=2)continue;
+  if(q.id==='p:複数P'&&(multiVoice||adoptedVoices.size>=2))continue;
   const key=/^(voices:|cast:|multi$)/.test(q.id)?'vocal':q.id.split(':')[0];
-  if((usedKinds[key]||0)>=2)continue;
+  if((usedKinds[key]||0)>=(key==='vocal'&&multiVoice?3:2))continue;
   if(c)usedConcepts.add(c);
   usedKinds[key]=(usedKinds[key]||0)+1;
   if(q.id.startsWith('voices:'))adoptedVoices.add(q.id.slice(7));

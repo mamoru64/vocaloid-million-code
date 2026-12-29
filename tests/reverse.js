@@ -67,4 +67,13 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  })()`,ctx);
  assert.equal(nicoTexts.filter(t=>['黎明期','コメント1万','ミリオン','2009年以前'].includes(t)).length,1,'nico/era hints deduped to one');
  console.log('Passed: nico/era concept dedupe.');
+ // Rock hints are one concept: genre/tag/producer must not repeat.
+ const rockTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
+  questions=[mk('genres:ロック','音楽性','ロック',2),mk('tag:バンド','楽曲の特徴','バンド',3),mk('tag:ギター','楽曲の特徴','ギター',4),mk('p:バンドP','クリエイター','バンドP',5)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert.equal(rockTexts.filter(t=>['ロック','バンド','ギター','バンドP'].includes(t)).length,1,'rock hints deduped to one');
+ console.log('Passed: rock concept dedupe.');
 })().catch(e=>{console.error(e);process.exit(1)});

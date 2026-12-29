@@ -116,7 +116,7 @@ function revHints(song){
   .filter(x=>x.trueCount>1&&x.trueCount<=songs.length*0.5)
   .sort((a,b)=>stage(a.q)-stage(b.q)||a.trueCount-b.trueCount);
  const usedKinds={},usedConcepts=new Set();
- const concept=id=>({'feel:速さ感':'speed','moods:疾走':'speed','tag:高速':'speed','feel:電子感':'elec','genres:電子':'elec','tag:電子':'elec','genres:EDM':'elec','feel:泣き':'cry','moods:切ない':'cry','moods:感動':'cry','moods:切実':'cry','feel:物語性':'story','tag:物語':'story','feel:明るさ':'bright','moods:爽快':'bright','moods:かわいい':'bright','feel:ライブ熱':'live','tag:コール':'live','tag:拳':'live','tag:合唱':'live','tag:大サビ':'live','genres:和風':'wafu','tag:和風':'wafu','tag:初期':'nico'}[id]||(/^(nico:|era:)/.test(id)?'nico':undefined));
+ const concept=id=>({'feel:速さ感':'speed','moods:疾走':'speed','tag:高速':'speed','feel:電子感':'elec','genres:電子':'elec','tag:電子':'elec','genres:EDM':'elec','feel:泣き':'cry','moods:切ない':'cry','moods:感動':'cry','moods:切実':'cry','feel:物語性':'story','tag:物語':'story','feel:明るさ':'bright','moods:爽快':'bright','moods:かわいい':'bright','feel:ライブ熱':'live','tag:コール':'live','tag:拳':'live','tag:合唱':'live','tag:大サビ':'live','genres:和風':'wafu','tag:和風':'wafu','tag:初期':'nico','genres:ロック':'rock','tag:ロック':'rock','tag:バンド':'rock','tag:ギター':'rock','p:バンドP':'rock'}[id]||(/^(nico:|era:)/.test(id)?'nico':undefined));
  for(const {q} of cand){
   const c=concept(q.id);if(c&&usedConcepts.has(c))continue;
   const key=q.id.split(':')[0];

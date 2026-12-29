@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Check out exact source
@@ -32,5 +32,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright@1.58.2
-      - run: npx --no-install playwright install --with-deps chromium
-      - run: node tests/ui-mock.cjs
+      - name: Run with runner browser or Playwright Chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM_PATH="$(command -v google-chrome)"
+            google-chrome --version
+          else
+            npx --no-install playwright install --with-deps chromium
+          fi
+          node tests/ui-mock.cjs

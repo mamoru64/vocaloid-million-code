@@ -16,7 +16,7 @@ const songs = Array.from({length: 120}, (_, i) => ({
     ...tags.filter((_,j)=>(i+j)%5<2).map(name=>({kind:'tag',name,weight:1}))
   ]
 }));
-const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.json':'application/json'};
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.json':'application/json'};
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   const file=path.resolve(root, '.'+(url.pathname==='/'?'/index.html':url.pathname));
@@ -113,6 +113,34 @@ function visibleLatest(s,label){
   check(!errors.length,label+' no page errors: '+errors.join('; '));
   check(!blocked.length,label+' no external requests: '+blocked.join('; '));
   await page.close();
+  const rest=await browser.newPage({viewport:{width,height},isMobile:width<900,hasTouch:width<900,deviceScaleFactor:1,reducedMotion:'reduce'});
+  const roll=width===375?.4:width===390?.8:0;
+  const expected=roll===.4?'kaito':roll===.8?'ichika':'miku';
+  await rest.addInitScript(value=>{Math.random=()=>value;},roll);
+  const restErrors=[],restBlocked=[];
+  rest.on('pageerror',e=>restErrors.push(e.message));
+  let restCalls=0;
+  await rest.route('**/*',route=>{
+   const u=route.request().url();
+   if(u===base+'/config.js')return route.fulfill({contentType:'text/javascript',body:'window.MILLION_CODE_API=location.origin;'});
+   if(u===base+'/api/songs'){restCalls++;return route.fulfill({status:500,json:{error:"D1_ERROR: Your account has exceeded D1's free tier daily row read limit."}});}
+   if(u.startsWith(base+'/'))return route.continue();
+   restBlocked.push(u);return route.abort();
+  });
+  await rest.goto(base);
+  await rest.locator('.quota-rest-art').waitFor();
+  await rest.locator('.quota-rest-art').evaluate(img=>img.decode());
+  const layout=await rest.evaluate(()=>{
+   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+   const art=document.querySelector('.quota-rest-art');
+   return {src:art.getAttribute('src'),width:art.naturalWidth,h1:rect('.quota-rest h1').width,main:rect('main').width,
+    message:rect('.quota-rest .intro').bottom,overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  check(layout.src==='sleep-'+expected+'.webp'&&layout.width>0,label+' correct random sleeping art loaded');
+  check(layout.h1>=layout.main-2&&!layout.overflow,label+' rest title uses full width without horizontal overflow');
+  check(layout.message<=height+2,label+' rest message is visible');
+  check(restCalls===1&&!restErrors.length&&!restBlocked.length,label+' rest uses one mocked API request only');
+  await rest.close();
  }
  }finally{await browser.close();server.close();}
  assert.deepEqual(failures,[],'UI mock regressions');

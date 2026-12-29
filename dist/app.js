@@ -348,10 +348,19 @@ async function loadData(){
  videos={...videoMap,...videos};
  return list;
 }
+function quotaRestMarkup(){
+ const sleepers=[
+  {image:'sleep-miku.webp',alt:'布団で眠る初音ミク'},
+  {image:'sleep-kaito.webp',alt:'布団で眠るKAITO'},
+  {image:'sleep-ichika.webp',alt:'ベッドで眠る星乃一歌'}
+ ];
+ const sleeper=sleepers[Math.floor(Math.random()*sleepers.length)];
+ return `<section class="quota-rest" role="status"><img class="quota-rest-art" src="${sleeper.image}" alt="${sleeper.alt}" width="480" height="480"><h1>たくさん遊んでお休み中だよ</h1><p class="intro">午前9時ごろにまた来てね（日本時間）</p></section>`;
+}
 if(modeToggle)modeToggle.disabled=true;
 loadData().then(list=>{questions=makeQuestions(list);songs=list;restore();document.getElementById('footstats').textContent=`${songs.length}曲 / ${new Set(songs.map(x=>x.producer)).size}組`;if(modeToggle)modeToggle.disabled=false;((typeof location!=='undefined'&&location.hash==='#/challenge')?showReverseHome():showHome())}).catch(e=>{
  app.innerHTML=e instanceof CatalogQuotaError
-  ?'<section class="hero"><div role="status"><h1>たくさん遊んでお休み中だよ</h1><p class="intro">午前9時ごろにまた来てね（日本時間）</p></div></section>'
+  ?quotaRestMarkup()
   :'<section class="hero"><div role="status"><h1>今は曲を読み込めないみたい</h1><p class="intro">少し時間をおいて、また来てね。</p></div></section>';
 });
 

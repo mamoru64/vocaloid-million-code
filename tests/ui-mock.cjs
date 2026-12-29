@@ -77,12 +77,16 @@ function visibleLatest(s,label){
   check(await page.locator('#modeToggle').isDisabled(),label+' mode locked during play');
   const total=Number((await page.locator('.game-status').innerText()).split('/').at(-1));
   check(total>=6,label+' mock provides enough hints');
+  await page.evaluate(()=>{window.__answerNode=document.querySelector('#rev-answer');window.__mascotNode=document.querySelector('.kaito-stage .mascot');});
   for(let i=1;i<total;i++){
+   if(i===Math.ceil(total/2))await page.locator('.rev-hints').evaluate(el=>{el.scrollTop=0;});
    await page.locator('#rev-answer').fill('取り下げる入力');
    await btn('rev-hint').click();await page.waitForTimeout(80);
    s=await state(page);
    visibleLatest(s,label+' hint '+(i+1));
    check(s.value==='',label+' hint clears input');
+   check(await page.evaluate(()=>window.__answerNode===document.querySelector('#rev-answer')&&window.__mascotNode===document.querySelector('.kaito-stage .mascot')),label+' hint does not replace answer or mascot');
+   if(width===390||width===375)check(s.hint.top>=-2&&s.hint.bottom<=height+2,label+' hint button remains in view');
    check(s.active===(i+1===total?'rev-guess':'rev-hint'),label+' hint retains a usable focus target');
    if(i===total-1)console.log(label,'last hint',JSON.stringify(s));
   }

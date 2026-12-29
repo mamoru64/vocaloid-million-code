@@ -148,3 +148,37 @@ body[data-player=note] .mascot-pose{
 
 .mode-toggle:disabled{opacity:.35;cursor:default}
 .mode-toggle:disabled:hover svg{transform:none}
+
+/* Active song challenge: keep the question, newest hint and answer close together.
+   Use normal document flow instead of covering hints with a sticky answer bar. */
+body[data-reverse-play="true"] header{flex-shrink:0}
+body[data-reverse-play="true"] main{width:min(100% - 28px,940px);margin:0 auto;padding:12px 0 calc(12px + env(safe-area-inset-bottom));flex:1}
+body[data-reverse-play="true"] footer{display:none}
+.reverse-game .rev-hints{scroll-behavior:auto;overscroll-behavior-y:contain}
+.reverse-game .rev-hints li{font-size:.93rem;line-height:1.5}
+.reverse-game .rev-answer-bar{position:static;background:none;padding:0}
+.reverse-game .rev-answer-bar .empty-field{margin:6px 0;max-width:none}
+.reverse-game .rev-answer-bar .empty-field input{font-size:16px;min-height:44px;padding:8px 12px;scroll-margin:12px 0}
+.reverse-game .rev-answer-bar .result-actions{margin:8px 0 2px;gap:8px}
+.reverse-game .rev-answer-bar .result-actions button{min-height:44px;padding:8px 12px}
+.reverse-game .rev-answer-bar [data-act="rev-giveup"]{min-height:44px;padding:6px 10px}
+.reverse-game .rev-feedback{margin:5px 0;color:var(--ink)}
+.reverse-game [tabindex="-1"]:focus{outline:none}
+@media(max-width:650px){
+ body[data-reverse-play="true"] main{padding-top:8px}
+ body[data-reverse-play="true"] .reverse-game .kaito-stage{height:clamp(62px,calc(100svh - 480px),145px);min-height:62px}
+ body[data-reverse-play="true"] .reverse-game .prompt{padding:8px 12px}
+ body[data-reverse-play="true"] .reverse-game .question h2{font-size:clamp(1.15rem,4.5vw,1.4rem);line-height:1.35}
+ body[data-reverse-play="true"] .reverse-game .question .kind{margin-bottom:2px}
+ body[data-reverse-play="true"] .rev-hints{margin:7px 0;max-height:clamp(100px,calc(100svh - 440px),250px);padding:5px 10px 5px 16px}
+ .reverse-game .rev-hint-kind{font-size:.68rem;padding:1px 5px}
+ .reverse-game .rev-hints li{gap:5px}
+}
+@media(max-width:950px) and (max-height:480px) and (orientation:landscape){
+ body[data-reverse-play="true"] main{padding-top:5px}
+ body[data-reverse-play="true"] .reverse-game .play-layout{grid-template-columns:minmax(110px,.4fr) minmax(0,1fr);align-items:start;gap:12px}
+ body[data-reverse-play="true"] .reverse-game .kaito-stage{height:155px;min-height:0}
+ body[data-reverse-play="true"] .reverse-game .prompt{padding:6px 12px}
+ body[data-reverse-play="true"] .reverse-game .question h2{font-size:1.15rem}
+ body[data-reverse-play="true"] .rev-hints{max-height:99px;margin:5px 0}
+}

@@ -18,6 +18,31 @@ async function boot(response){
  assert.deepEqual(calls,['https://catalog.test/api/songs']);
  return html;
 }
+async function verifyVideoPrecedence(){
+ const els={},calls=[];
+ const mk=()=>({innerHTML:'',dataset:{},setAttribute(){},addEventListener(){},querySelector:()=>mk()});
+ const document={body:{dataset:{}},getElementById:id=>els[id]??=mk(),addEventListener(){}};
+ const rows=Array.from({length:100},(_,i)=>({id:i+1,producer:'モックP',title:'曲'+i,year:2025,
+  ...(i===0?{video_provider:'youtube',video_id:'NewVideo001',source:'https://www.youtube.com/watch?v=NewVideo001'}:{}),
+  attributes:[{kind:'voice',name:'ミク',weight:1}]}));
+ const videoMap={'モックP|曲0':{provider:'youtube',id:'OldVideo001'},'モックP|曲1':{provider:'nico',id:'sm12345'}};
+ const ctx={document,localStorage:{getItem:()=>null},location:{hash:'#/challenge'},MILLION_CODE_API:'https://catalog.test',
+  makeQuestions:()=>[],addEventListener(){},
+  fetch:async url=>{calls.push(url);return {ok:true,json:async()=>url.endsWith('/api/songs')?{songs:rows}:videoMap}}};
+ ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(app,ctx);
+ await new Promise(resolve=>setImmediate(resolve));
+ const first=vm.runInContext('videoMarkup(songs[0])',ctx);
+ const second=vm.runInContext('videoMarkup(songs[1])',ctx);
+ const third=vm.runInContext('videoMarkup(songs[2])',ctx);
+ assert.match(first,/youtube-nocookie\.com\/embed\/NewVideo001/);
+ assert.match(first,/youtube\.com\/watch\?v=NewVideo001/);
+ assert.doesNotMatch(first,/OldVideo001/);
+ assert.match(second,/embed\.nicovideo\.jp\/watch\/sm12345/);
+ assert.match(third,/YouTubeで曲を探す/);
+ assert.deepEqual(calls,['https://catalog.test/api/songs','videos.json']);
+ console.log('Passed: D1 video correction overrides stale static reference; legacy missing-video behavior preserved.');
+}
 (async()=>{
  const failure=error=>({ok:false,status:500,json:async()=>({error})});
  const quota=await boot(()=>failure("D1_ERROR: Your account has exceeded D1's free tier daily row read limit."));
@@ -29,4 +54,5 @@ async function boot(response){
   assert.doesNotMatch(html,/午前9時/);
  }
  console.log('Passed: quota, unrelated error, offline, empty response; no fallback requests.');
+ await verifyVideoPrecedence();
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -357,6 +357,12 @@
      "name": "不思議さ",
      "weight": 0.3,
      "confidence": 0.65
+    },
+    {
+     "kind": "tag",
+     "name": "ゲーム",
+     "weight": 0.95,
+     "confidence": 0.95
     }
    ]
   },
@@ -1996,12 +2002,6 @@
      "name": "ミク",
      "weight": 1,
      "confidence": 1
-    },
-    {
-     "kind": "tag",
-     "name": "プロセカ書下ろし",
-     "weight": 0.95,
-     "confidence": 0.95
     },
     {
      "kind": "mood",
@@ -3894,91 +3894,6 @@
   },
   {
    "producer": "MIMI",
-   "title": "サイエンス",
-   "year": 2024,
-   "clue": "生きづらさと本心への鍵を、重音テトSVの歌声とピアノポップで軽やかに解く一曲。",
-   "video": {
-    "provider": "nico",
-    "id": "sm44409858",
-    "source": "https://www.nicovideo.jp/watch/sm44409858"
-   },
-   "attributes": [
-    {
-     "kind": "voice",
-     "name": "テト",
-     "weight": 1,
-     "confidence": 1
-    },
-    {
-     "kind": "genre",
-     "name": "ポップ",
-     "weight": 0.85,
-     "confidence": 0.8
-    },
-    {
-     "kind": "mood",
-     "name": "切ない",
-     "weight": 0.8,
-     "confidence": 0.75
-    },
-    {
-     "kind": "mood",
-     "name": "感動",
-     "weight": 0.8,
-     "confidence": 0.75
-    },
-    {
-     "kind": "mood",
-     "name": "爽快",
-     "weight": 0.75,
-     "confidence": 0.7
-    },
-    {
-     "kind": "tag",
-     "name": "日常",
-     "weight": 0.8,
-     "confidence": 0.75
-    },
-    {
-     "kind": "feel",
-     "name": "明るさ",
-     "weight": 0.6,
-     "confidence": 0.7
-    },
-    {
-     "kind": "feel",
-     "name": "速さ感",
-     "weight": 0.5,
-     "confidence": 0.7
-    },
-    {
-     "kind": "feel",
-     "name": "電子感",
-     "weight": 0.5,
-     "confidence": 0.65
-    },
-    {
-     "kind": "feel",
-     "name": "泣き",
-     "weight": 0.6,
-     "confidence": 0.7
-    },
-    {
-     "kind": "feel",
-     "name": "物語性",
-     "weight": 0.6,
-     "confidence": 0.65
-    },
-    {
-     "kind": "feel",
-     "name": "ライブ熱",
-     "weight": 0.6,
-     "confidence": 0.65
-    }
-   ]
-  },
-  {
-   "producer": "MIMI",
    "title": "モーメント",
    "year": 2017,
    "clue": "一瞬の輝きと切なさを、ピアノとバンドサウンドで描く初期MIMIのポップロック。",
@@ -4436,12 +4351,6 @@
      "name": "風刺",
      "weight": 0.7,
      "confidence": 0.75
-    },
-    {
-     "kind": "tag",
-     "name": "ゲーム",
-     "weight": 0.85,
-     "confidence": 0.9
     },
     {
      "kind": "tag",
@@ -6207,6 +6116,12 @@
      "name": "物語性",
      "weight": 0.4,
      "confidence": 0.65
+    },
+    {
+     "kind": "tag",
+     "name": "ゲーム",
+     "weight": 0.95,
+     "confidence": 0.95
     }
    ]
   },
@@ -8179,6 +8094,12 @@
      "name": "泣き",
      "weight": 0.5,
      "confidence": 0.65
+    },
+    {
+     "kind": "tag",
+     "name": "企業企画",
+     "weight": 0.95,
+     "confidence": 0.95
     }
    ]
   },

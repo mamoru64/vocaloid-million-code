@@ -25,12 +25,13 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  const els={};
  const mk=()=>({innerHTML:'',textContent:'',title:'',dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(t,f){this['on_'+t]=f},querySelector:()=>mk(),showModal(){},close(){}});
  const document={body:{dataset:{}},getElementById:id=>els[id]||(els[id]=mk()),addEventListener(){}};
- const tsv=fs.readFileSync(__dirname+'/../dist/song-data.tsv','utf8');
+ const tsv=fs.readFileSync(__dirname+'/fixtures/catalog-baseline.tsv','utf8');
  const ctx={document,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},console,
-  fetch:async u=>u.includes('videos')?{ok:true,json:async()=>({})}:{ok:true,text:async()=>tsv}};
+  MILLION_CODE_API:'https://catalog.test',
+  fetch:async u=>u==='videos.json'?{ok:true,json:async()=>({})}:{ok:true,json:async()=>({songs:rows})}};
  ctx.window=ctx;vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(__dirname+'/../dist/engine.js','utf8'),ctx);
- ctx.API='';
+ const rows=vm.runInContext('parseSongs',ctx)(tsv).slice(0,120).map(s=>({...s,attributes:Object.entries({voice:s.voices,genre:s.genres,mood:s.moods,tag:s.tags}).flatMap(([kind,names])=>names.map(name=>({kind,name,weight:1})))}));
  vm.runInContext(fs.readFileSync(__dirname+'/../dist/app.js','utf8'),ctx);
  await new Promise(r=>setTimeout(r,50));
  const toggle=els.modeToggle,click=act=>els.app.on_click({target:{closest:()=>({dataset:{act}})}});
@@ -45,4 +46,16 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  toggle.onclick();
  assert.equal(label(),'曲当てモードに切り替え/曲当てモード','header exit: destination is reverse');
  console.log('Passed: toggle label destination via DOM for both entries/exits.');
+ // A hint dropped by the per-kind cap must not consume its concept:
+ // with both feel slots taken, feel:速さ感 is skipped, so moods:疾走
+ // (same 'speed' concept, mood slot free) must still be shown.
+ const hintTexts=vm.runInContext(`(()=>{
+  const mk=(id,text,tc)=>({id,kind:'曲の雰囲気',text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
+  questions=[mk('feel:明るさ','明るい',2),mk('feel:物語性','物語',3),mk('feel:速さ感','速い',4),mk('moods:疾走','疾走',5)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(!hintTexts.includes('速い'),'feel cap drops the third feel hint');
+ assert(hintTexts.includes('疾走'),'skipped hint must not consume its concept');
+ console.log('Passed: concept registered only for adopted hints.');
 })().catch(e=>{console.error(e);process.exit(1)});

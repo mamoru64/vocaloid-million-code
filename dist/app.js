@@ -113,18 +113,23 @@ function revHints(song){
  const stage=q=>q.kind==='曲の雰囲気'||q.kind==='音楽性'?0:q.kind==='楽曲の特徴'?1:q.kind==='ライブの熱気'||q.kind==='ニコニコ文化'?2:q.kind==='歌唱音源'?3:q.kind==='年代'||q.kind==='発表年'?4:q.kind==='公演・文化'?5:q.kind==='クリエイター'?6:7;
  const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:|since:)/.test(q.id))
   .map(q=>({q,trueCount:q.indices?q.indices.size:Array.from(q.values).filter(v=>v===true).length}))
-  .filter(x=>x.trueCount>1)
-  .sort((a,b)=>stage(a.q)-stage(b.q)||b.trueCount-a.trueCount);
- const usedKinds={};
+  .filter(x=>x.trueCount>1&&x.trueCount<=songs.length*0.5)
+  .sort((a,b)=>stage(a.q)-stage(b.q)||a.trueCount-b.trueCount);
+ const usedKinds={},usedConcepts=new Set();
+ const concept=id=>({'feel:速さ感':'speed','moods:疾走':'speed','tag:高速':'speed','feel:電子感':'elec','genres:電子':'elec','tag:電子':'elec','genres:EDM':'elec','feel:泣き':'cry','moods:切ない':'cry','moods:感動':'cry','moods:切実':'cry','feel:物語性':'story','tag:物語':'story','feel:明るさ':'bright','moods:爽快':'bright','moods:かわいい':'bright','feel:ライブ熱':'live','tag:コール':'live','tag:拳':'live','tag:合唱':'live','tag:大サビ':'live','genres:和風':'wafu','tag:和風':'wafu'}[id]);
  for(const {q} of cand){
+  const c=concept(q.id);if(c&&usedConcepts.has(c))continue;
   const key=q.id.split(':')[0];
   if((usedKinds[key]||0)>=2)continue;
+  if(c)usedConcepts.add(c);
   usedKinds[key]=(usedKinds[key]||0)+1;
   hints.push({kind:q.kind,text:q.text});
   if(hints.length>=18)break;
  }
  if(song.clue)hints.push({kind:'ディープな手がかり',text:song.clue});
  hints.push({kind:'クリエイター',text:'クリエイターは '+song.producer+' だよ'});
+ const t=[...song.title];hints.push({kind:'タイトル',text:'タイトルは'+t.length+'文字だよ'});
+ hints.push({kind:'タイトル',text:'タイトルは「'+t[0]+'」から始まるよ'});
  return hints;
 }
 const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・･!！?？.。,、~〜\-_=+*＊'’"“”「」『』()（）[\]【】]/g,'');
@@ -190,7 +195,7 @@ function action(a){switch(a){
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});
 document.addEventListener('keydown',e=>{if(mode!=='game'||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,textarea')||document.getElementById('help').open)return;const a={1:'yes',2:'no',3:'likely',4:'unlikely',5:'unknown'}[e.key];if(a){e.preventDefault();respond(a)}});
 const modeToggle=document.getElementById('modeToggle');
-if(modeToggle)modeToggle.onclick=()=>{if(mode==='reverse'){showHome();}else if(rev&&!rev.done){renderReverse();}else{showReverseHome();}};
+if(modeToggle)modeToggle.onclick=()=>{if(!songs.length)return;if(mode==='reverse'){showHome();}else if(rev&&!rev.done){renderReverse();}else{showReverseHome();}};
 const help=document.getElementById('help');document.getElementById('about').onclick=()=>help.showModal();help.querySelector('.close').onclick=document.getElementById('helpClose').onclick=()=>help.close();
 const players=[
  {id:'ichika',label:'重度のミク廃',name:'星乃一歌'},
@@ -211,7 +216,7 @@ function selectPlayer(id){
  if(mode==='reverse')showReverseHome();else showHome();
  app.querySelector('.choose [aria-pressed=true]').focus({preventScroll:true});
 }
-// --- Backend API integration (falls back to bundled TSV) ---
+// --- Backend API integration ---
 const API=(typeof window!=='undefined'&&window.MILLION_CODE_API)||'';
 function apiSongs(data){
  const kinds={voice:'voices',genre:'genres',mood:'moods',tag:'tags'};
@@ -248,18 +253,30 @@ function reportPlay(payload){
  return fetch(API+'/api/plays',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({...payload,answers})}).then(r=>r.ok?r.json():null).catch(()=>null);
 }
+class CatalogQuotaError extends Error {}
 async function loadData(){
- const videoMap=await fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
- videos=videoMap||{};
- if(API){
-  try{
-   const r=await fetch(API+'/api/songs');
-   if(r.ok){const data=await r.json();const list=apiSongs(data);if(list.length>=100)return list;}
-  }catch{}
+ if(!API)throw Error('Catalog API is not configured');
+ const r=await fetch(API+'/api/songs');
+ if(!r.ok){
+  if(r.status===429 || r.status===500 || r.status===503){
+   const detail=await r.json().catch(()=>null);
+   if(/exceeded D1['’]s free tier daily row (read|write) limit/i.test(String(detail?.error||'')))throw new CatalogQuotaError();
+  }
+  throw Error('Catalog unavailable');
  }
- const raw=await fetch('song-data.tsv').then(r=>{if(!r.ok)throw Error('読み込み失敗');return r.text()});
- return parseSongs(raw);
+ const data=await r.json();
+ if(!Array.isArray(data?.songs))throw Error('Invalid catalog');
+ const list=apiSongs(data);
+ if(list.length<100)throw Error('Incomplete catalog');
+ const videoMap=await fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+ videos={...videos,...videoMap};
+ return list;
 }
-loadData().then(list=>{songs=list;questions=makeQuestions(songs);restore();document.getElementById('footstats').textContent=`${songs.length}曲 / ${new Set(songs.map(x=>x.producer)).size}組`;((typeof location!=='undefined'&&location.hash==='#/challenge')?showReverseHome():showHome())}).catch(e=>app.innerHTML='<p class="loading">データを読み込めませんでした。ページを再読み込みしてください。</p>');
+if(modeToggle)modeToggle.disabled=true;
+loadData().then(list=>{questions=makeQuestions(list);songs=list;restore();document.getElementById('footstats').textContent=`${songs.length}曲 / ${new Set(songs.map(x=>x.producer)).size}組`;if(modeToggle)modeToggle.disabled=false;((typeof location!=='undefined'&&location.hash==='#/challenge')?showReverseHome():showHome())}).catch(e=>{
+ app.innerHTML=e instanceof CatalogQuotaError
+  ?'<section class="hero"><div role="status"><h1>たくさん遊んでお休み中だよ</h1><p class="intro">午前9時ごろにまた来てね（日本時間）</p></div></section>'
+  :'<section class="hero"><div role="status"><h1>今は曲を読み込めないみたい</h1><p class="intro">少し時間をおいて、また来てね。</p></div></section>';
+});
 
-if(window.addEventListener)window.addEventListener('hashchange',()=>{if(mode==='game'||(mode==='reverse'&&rev&&!rev.done))return;if(location.hash==='#/challenge'&&mode!=='reverse')showReverseHome();else if(location.hash!=='#/challenge'&&mode==='reverse')showHome();});
+if(window.addEventListener)window.addEventListener('hashchange',()=>{if(!songs.length)return;if(mode==='game'||(mode==='reverse'&&rev&&!rev.done))return;if(location.hash==='#/challenge'&&mode!=='reverse')showReverseHome();else if(location.hash!=='#/challenge'&&mode==='reverse')showHome();});

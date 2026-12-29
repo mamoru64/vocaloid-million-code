@@ -1,6 +1,6 @@
 # 楽曲データの契約 v2
 
-本番の正本は Cloudflare D1。GitHubの `catalog/changes/YYYY-MM-DD-名前.json` はレビュー可能な**追加・補完差分**、`catalog/corrections/YYYY-MM-DD-名前.json` はレビュー可能な**訂正差分**。静的版の `dist/song-data.tsv` と `dist/videos.json` はフォールバック用で、それだけを変更しても本番D1は更新されない。トークン、音源、歌詞、未公開情報はコミットしない。
+本番の正本は Cloudflare D1。GitHubの `catalog/changes/YYYY-MM-DD-名前.json` はレビュー可能な**追加・補完差分**、`catalog/corrections/YYYY-MM-DD-名前.json` はレビュー可能な**訂正差分**。公開サイトの楽曲一覧は D1 のみを参照する。`dist/videos.json` は動画参照用で、それだけを変更しても本番D1は更新されない。トークン、音源、歌詞、未公開情報はコミットしない。
 
 ## 追加・補完差分（catalog/changes/）
 
@@ -36,7 +36,7 @@
 - TSVから追加曲候補を作る場合は次の変換を使う。出力と根拠をレビューしてからコミットする。既存行の訂正は自動変換しない。
 
 ```sh
-node backend/scripts/catalog-from-tsv.mjs 2026-12-26-example old.tsv dist/song-data.tsv dist/videos.json > catalog/changes/2026-12-26-example.json
+node backend/scripts/catalog-from-tsv.mjs 2026-12-26-example old.tsv new.tsv dist/videos.json > catalog/changes/2026-12-26-example.json
 node backend/scripts/catalog-sync.mjs check
 node --test backend/tests/catalog-sync.test.mjs
 ```
@@ -77,7 +77,7 @@ node --test backend/tests/catalog-sync.test.mjs
 - `reason` と `sources`（根拠URL、httpsのみ、1件以上）は必須。現値・訂正値・根拠がレビューで追えるようにする。
 - 訂正後のキーが別の既存曲や、同じファイル内の別の対象・訂正後キーと衝突する場合は競合として適用を止める。動画を差し替える場合、差し替え先の動画IDが別の曲に登録済みなら競合になる。
 - 一度マージした訂正ファイルは変更・削除しない。適用済みのファイルはD1の `catalog_corrections` に記録し、再実行しても二重適用しない。適用が途中で止まっても、再実行で不足分だけが反映される（冪等）。適用済みファイルの内容が変わっている場合は失敗する。
-- 訂正PRは、通常の追加PRとは分ける。フォールバック（`dist/song-data.tsv` / `dist/videos.json`）も同じPRで訂正後の表記に同期する。属性の深掘り・補完だけの変更は訂正差分ではなく追加・補完差分を使う。
+- 訂正PRは、通常の追加PRとは分ける。曲名・作者名・動画参照を変える場合、`dist/videos.json` に該当項目があれば同じPRで同期する。属性の深掘り・補完だけの変更は訂正差分ではなく追加・補完差分を使う。
 
 ### 誤登録を見つけたら（運用手順）
 
@@ -89,7 +89,7 @@ node --test backend/tests/catalog-sync.test.mjs
 2. 対象曲を列挙する。同じプロデューサーの同 voice 曲など、同じ誤りが広がっていないかを一括で確認する。レン／闇音レンリのような似た名前の取り違えや、既存曲の voice を無条件に引き継いだ登録に注意する。
 3. 訂正担当を先に共有して重複を避ける（分業の目安は、ねぎね＝曲追加・訂正、ねぎ＝属性深掘り。ただし発見者がそのまま即訂正できる場合は、担当の順番を待たず、共有したうえで進めてよい）。
 4. 訂正差分を書く。`target` に現行キー、`expect` に想定する現行の年・動画、属性の削除・追加は明示し、`reason` と `sources` を付ける。
-5. フォールバック（`dist/song-data.tsv` / `dist/videos.json`）を同じPRで訂正後の表記に同期する。
+5. 曲名・作者名・動画参照を変える場合は `dist/videos.json` の該当項目を同じPRで同期する。
 6. `node backend/scripts/catalog-sync.mjs check` と preview で、対象が訂正判定（correct）になることを確認してからPRを出す。
 7. マージ後は、まず main の sync（GitHub Actions の catalog-sync）の適用・照合結果を確認する。sync は公開APIで訂正後キーと削除済み属性の不在を照合し、確認できた時点で適用済みとして記録するため、通常はこの成功が本番反映の確認になる。現行の公開APIは `GET /api/songs` の全曲取得しかなく、対象曲だけを公開APIで照合する手段はないので、確認のためだけに全曲取得を繰り返さない。
 8. sync の結果だけでは足りず追加の個別照合が必要な場合に限り、権限がある担当が対象キー（作者＋曲名）で絞る読み取り専用の確認を行い、訂正後キーと削除済み属性の不在を確認できたら、除外を解除し、関係者に連絡する。既存のCI・sync 自体が行う全件取得の削減は、ここでの運用手順とは別の改善として扱う。

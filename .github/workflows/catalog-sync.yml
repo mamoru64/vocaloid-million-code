@@ -48,6 +48,7 @@ jobs:
           node-version: '22'
       - run: node backend/scripts/catalog-sync.mjs check
       - run: node --test backend/tests/catalog-sync.test.mjs
+      - run: node tests/catalog-rest.js
       - if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -61,7 +62,10 @@ jobs:
             echo 'Catalog manifests are append-only.'
             exit 1
           fi
-          if ! git diff --quiet "$BASE_SHA" HEAD -- dist/song-data.tsv &&             git diff --quiet "$BASE_SHA" HEAD -- catalog/changes/ catalog/corrections/; then
+          # Removing the legacy public fallback does not change the production catalogue.
+          # Still require a reviewed manifest if it is reintroduced or its content changes.
+          if ! git diff --no-renames --diff-filter=d --quiet "$BASE_SHA" HEAD -- dist/song-data.tsv &&
+             git diff --quiet "$BASE_SHA" HEAD -- catalog/changes/ catalog/corrections/; then
             echo 'Changes to the bundled song catalogue require a reviewed production JSON manifest.'
             exit 1
           fi

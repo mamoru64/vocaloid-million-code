@@ -343,7 +343,9 @@ async function loadData(){
  const list=apiSongs(data);
  if(list.length<100)throw Error('Incomplete catalog');
  const videoMap=await fetch('videos.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
- videos={...videos,...videoMap};
+ // The D1 catalogue is authoritative for video corrections. Static metadata
+ // may fill a missing reference only; it must never overwrite a D1 video.
+ videos={...videoMap,...videos};
  return list;
 }
 if(modeToggle)modeToggle.disabled=true;

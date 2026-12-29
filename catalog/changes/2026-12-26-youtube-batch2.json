@@ -1,0 +1,2610 @@
+{
+  "version": 1,
+  "id": "2026-12-26-youtube-batch2",
+  "songs": [
+    {
+      "producer": "Vane Lily",
+      "title": "BUTCHER VANITY",
+      "year": 2024,
+      "clue": "肉屋の店先で愛と食欲が混ざり合う、海外合作の不穏なポップ",
+      "video": {
+        "provider": "youtube",
+        "id": "vjBFftpQxxM",
+        "source": "https://www.youtube.com/watch?v=vjBFftpQxxM"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "奕夕",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "合作",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "뭐든지모에화",
+      "title": "ヤラララ",
+      "year": 2026,
+      "clue": "ゾンビと戦うような勢いで叫び続ける韓国のバトル系EDM",
+      "video": {
+        "provider": "youtube",
+        "id": "T24rF_x0TmQ",
+        "source": "https://www.youtube.com/watch?v=T24rF_x0TmQ"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ",
+      "title": "みむかわナイストライ",
+      "year": 2024,
+      "clue": "猫耳と文字化けとミームが暴走する電波系の怪曲",
+      "video": {
+        "provider": "youtube",
+        "id": "Ljr2wMSBHqU",
+        "source": "https://www.youtube.com/watch?v=Ljr2wMSBHqU"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "四国めたん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "탁",
+      "title": "PPPP",
+      "year": 2025,
+      "clue": "二人の歌声が戦いながら惹かれ合うバイレファンキ風デュエット",
+      "video": {
+        "provider": "youtube",
+        "id": "8Cm-7oCq9HA",
+        "source": "https://www.youtube.com/watch?v=8Cm-7oCq9HA"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "東京真中",
+      "title": "ブレインロット",
+      "year": 2026,
+      "clue": "ネットミームの洪水をハウスビートで踊らせる曲",
+      "video": {
+        "provider": "youtube",
+        "id": "UsjsYMo3O1Q",
+        "source": "https://www.youtube.com/watch?v=UsjsYMo3O1Q"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "rice",
+      "title": "スタティック",
+      "year": 2025,
+      "clue": "古いテレビの砂嵐の向こうから呼びかけるようなホラーポップ",
+      "video": {
+        "provider": "youtube",
+        "id": "KlTNKOnfXFk",
+        "source": "https://www.youtube.com/watch?v=KlTNKOnfXFk"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "Enid",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "合作",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "트랩칙",
+      "title": "처형박수",
+      "year": 2026,
+      "clue": "処刑と拍手を題材にした韓国のエレクトロスウィング風の曲",
+      "video": {
+        "provider": "youtube",
+        "id": "YcxhmHEykPg",
+        "source": "https://www.youtube.com/watch?v=YcxhmHEykPg"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ジェイミー・ペイジュ",
+      "title": "トリアタマ",
+      "year": 2025,
+      "clue": "鳥頭と自己嫌悪を笑い飛ばす海外Pのギターポップ",
+      "video": {
+        "provider": "youtube",
+        "id": "0iVlSNpq8i8",
+        "source": "https://www.youtube.com/watch?v=0iVlSNpq8i8"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "フリモメン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "合作",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "SAWTOWNE",
+      "title": "Confessions of a Rotten Girl",
+      "year": 2025,
+      "clue": "腐女子の告白をミームとチップチューンで爆発させる英語曲",
+      "video": {
+        "provider": "youtube",
+        "id": "sV2H712ldOI",
+        "source": "https://www.youtube.com/watch?v=sV2H712ldOI"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "チップチューン",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "学校",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "뭐든지모에화",
+      "title": "次元通信",
+      "year": 2026,
+      "clue": "次元を越えた通信をモールス信号のように交わすデュエット",
+      "video": {
+        "provider": "youtube",
+        "id": "PqpCRSOUuIE",
+        "source": "https://www.youtube.com/watch?v=PqpCRSOUuIE"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "はろける",
+      "title": "目撃！テト31世",
+      "year": 2025,
+      "clue": "怪盗と探偵が入り乱れるハロウィン仕様のエレクトロスウィング",
+      "video": {
+        "provider": "youtube",
+        "id": "uWMr16O_Aso",
+        "source": "https://www.youtube.com/watch?v=uWMr16O_Aso"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "雨衣",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ジャズ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ぴーなた",
+      "title": "アンタに言ってんの！！！",
+      "year": 2026,
+      "clue": "ツンデレの怒号を電波ポップで連射する曲",
+      "video": {
+        "provider": "youtube",
+        "id": "V4elF7---KQ",
+        "source": "https://www.youtube.com/watch?v=V4elF7---KQ"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "東京真中",
+      "title": "ドゥーマー",
+      "year": 2025,
+      "clue": "世界の終わりを前に天使と踊るようなハウス曲で、音ゲーにも収録",
+      "video": {
+        "provider": "youtube",
+        "id": "YcO-MxPf_Vg",
+        "source": "https://www.youtube.com/watch?v=YcO-MxPf_Vg"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "producer": "kanaria",
+      "title": "Dec.",
+      "year": 2024,
+      "clue": "雨と傘の情景にピアノロックで叫ぶ失恋寄りの曲",
+      "video": {
+        "provider": "youtube",
+        "id": "9xbT8OZcDJQ",
+        "source": "https://www.youtube.com/watch?v=9xbT8OZcDJQ"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "jon-YAKITORY",
+      "title": "山田PERFECT",
+      "year": 2024,
+      "clue": "完璧な山田を讃えるような電波とジャズの暴走曲",
+      "video": {
+        "provider": "youtube",
+        "id": "zGMftuCqLhk",
+        "source": "https://www.youtube.com/watch?v=zGMftuCqLhk"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ジャズ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "R.I.P",
+      "title": "Language of the Lost",
+      "year": 2024,
+      "clue": "失われた言葉をロボットの視点で歌う英語のバラード寄りポップ",
+      "video": {
+        "provider": "youtube",
+        "id": "1xEfMnXyGkA",
+        "source": "https://www.youtube.com/watch?v=1xEfMnXyGkA"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "さたぱんP",
+      "title": "ヤババイナ",
+      "year": 2024,
+      "clue": "三重唱が怪獣のように暴れるハイパーポップ",
+      "video": {
+        "provider": "youtube",
+        "id": "DDZtUUVJ0yc",
+        "source": "https://www.youtube.com/watch?v=DDZtUUVJ0yc"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "탁",
+      "title": "レモンメロンクッキー",
+      "year": 2025,
+      "clue": "レモンとメロンのクッキーのように甘いKポップ風の曲で、音ゲーにも収録",
+      "video": {
+        "provider": "youtube",
+        "id": "5l8VZEyNRH8",
+        "source": "https://www.youtube.com/watch?v=5l8VZEyNRH8"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ジェイミー・ペイジュ",
+      "title": "Machine Love",
+      "year": 2024,
+      "clue": "機械への愛をドラムンベース混じりのポップで歌う英語曲",
+      "video": {
+        "provider": "youtube",
+        "id": "NKSqoIGYzGY",
+        "source": "https://www.youtube.com/watch?v=NKSqoIGYzGY"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "削除",
+      "title": "怪獣になりたい",
+      "year": 2025,
+      "clue": "怪獣への憧れをブレイクコアで叫ぶ、音ゲー大会の決勝書き下ろし曲",
+      "video": {
+        "provider": "youtube",
+        "id": "TbakFPc4ZTw",
+        "source": "https://www.youtube.com/watch?v=TbakFPc4ZTw"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "producer": "kanaria",
+      "title": "チャンピオン",
+      "year": 2024,
+      "clue": "ポケモンとのコラボ企画で生まれた、王者を讃えるバトル曲",
+      "video": {
+        "provider": "youtube",
+        "id": "VxjledMkwyk",
+        "source": "https://www.youtube.com/watch?v=VxjledMkwyk"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "Atena",
+      "title": "クローンクローン",
+      "year": 2025,
+      "clue": "クローンと宇宙とネットミームが交錯する電波デュエット",
+      "video": {
+        "provider": "youtube",
+        "id": "bmbAm-fKnbQ",
+        "source": "https://www.youtube.com/watch?v=bmbAm-fKnbQ"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "宇宙",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "雄之助",
+      "title": "Intergalactic Bound",
+      "year": 2024,
+      "clue": "銀河を越える旅を歌う、海外公演イベントのテーマ曲",
+      "video": {
+        "provider": "youtube",
+        "id": "jsQXgDZIIrY",
+        "source": "https://www.youtube.com/watch?v=jsQXgDZIIrY"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ミクエキスポ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "宇宙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "合作",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "MonochroMenace",
+      "title": "MINIMUM RAGE",
+      "year": 2025,
+      "clue": "ファストフード店の労働の怒りをパンクロックで吐き出す英語曲",
+      "video": {
+        "provider": "youtube",
+        "id": "J8vjHOyVxUA",
+        "source": "https://www.youtube.com/watch?v=J8vjHOyVxUA"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "kanaria",
+      "title": "カートゥーンガール",
+      "year": 2025,
+      "clue": "アニメの少女のような狂気をエレクトロスウィングで描く曲",
+      "video": {
+        "provider": "youtube",
+        "id": "BY7CnLX5Mk0",
+        "source": "https://www.youtube.com/watch?v=BY7CnLX5Mk0"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ジャズ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "탁",
+      "title": "孤独サイコ",
+      "year": 2025,
+      "clue": "孤独と執着を病みかわいいポップで歌う韓国のデュエット",
+      "video": {
+        "provider": "youtube",
+        "id": "xdNIO7WudEw",
+        "source": "https://www.youtube.com/watch?v=xdNIO7WudEw"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ろねぴ",
+      "title": "幸福刑",
+      "year": 2026,
+      "clue": "幸福を刑罰のように描く、深夜のユニットへの書き下ろし曲",
+      "video": {
+        "provider": "youtube",
+        "id": "MlTQUSFr-gw",
+        "source": "https://www.youtube.com/watch?v=MlTQUSFr-gw"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "producer": "いそのすけ",
+      "title": "凡愚",
+      "year": 2024,
+      "clue": "凡庸さへの自嘲をミニマルな電子音で描く曲",
+      "video": {
+        "provider": "youtube",
+        "id": "2y6t8q3GCLs",
+        "source": "https://www.youtube.com/watch?v=2y6t8q3GCLs"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "知声",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "cosMo＠暴走P",
+      "title": "コぇちっちゃ＜てゴ×ンネ",
+      "year": 2024,
+      "clue": "五人の歌声が小さな声で謝り続けるスピードコア",
+      "video": {
+        "provider": "youtube",
+        "id": "6wUqdA4SuBk",
+        "source": "https://www.youtube.com/watch?v=6wUqdA4SuBk"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "星界",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "裏命",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "狐子",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "羽累",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "はるまきごはん",
+      "title": "エンパープル",
+      "year": 2024,
+      "clue": "娘たちを紫に染め続ける物語の、深夜ユニットへの書き下ろし曲",
+      "video": {
+        "provider": "youtube",
+        "id": "InZ7GOU-CQ8",
+        "source": "https://www.youtube.com/watch?v=InZ7GOU-CQ8"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "かめりあ",
+      "title": "生命性シンドロウム",
+      "year": 2024,
+      "clue": "生命の症候群をブレイクコアで刻む、音ゲー周年記念の高難易度書き下ろし曲",
+      "video": {
+        "provider": "youtube",
+        "id": "OgQc2wSjy3c",
+        "source": "https://www.youtube.com/watch?v=OgQc2wSjy3c"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "producer": "ジェイミー・ペイジュ",
+      "title": "Cadmium Colors",
+      "year": 2024,
+      "clue": "秋の色と自己嫌悪をピアノポップで描く英語曲",
+      "video": {
+        "provider": "youtube",
+        "id": "1U6qefKcOrg",
+        "source": "https://www.youtube.com/watch?v=1U6qefKcOrg"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "あばらや",
+      "title": "花弁、それにまつわる音声",
+      "year": 2025,
+      "clue": "花弁と体験版の人間をグリッチポップで歌い、音ゲーの公募ランキングで採用された曲",
+      "video": {
+        "provider": "youtube",
+        "id": "LW1KBCgvEPQ",
+        "source": "https://www.youtube.com/watch?v=LW1KBCgvEPQ"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "Giga",
+      "title": "ULTRA C",
+      "year": 2024,
+      "clue": "RPGのバトルのように跳ねる、ストリートユニットへの書き下ろしデュエット",
+      "video": {
+        "provider": "youtube",
+        "id": "KF9Mu2gXNdI",
+        "source": "https://www.youtube.com/watch?v=KF9Mu2gXNdI"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "producer": "栗山夕璃",
+      "title": "ひゅ〜どろどろ",
+      "year": 2024,
+      "clue": "亡霊と三味線がうごめく、ポケモンコラボ企画の和風ロック",
+      "video": {
+        "provider": "youtube",
+        "id": "8D_7-jNaErg",
+        "source": "https://www.youtube.com/watch?v=8D_7-jNaErg"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "和風",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "企業企画",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "和風",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "八王子P",
+      "title": "嬢王",
+      "year": 2024,
+      "clue": "女王の戴冠をダブステップで祝う、音ゲー3周年記念の高難易度書き下ろし曲",
+      "video": {
+        "provider": "youtube",
+        "id": "7-A2FC4q4ac",
+        "source": "https://www.youtube.com/watch?v=7-A2FC4q4ac"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "producer": "KIRA",
+      "title": "FAKE HEART",
+      "year": 2024,
+      "clue": "ロボットの偽りの心を歌う海外合作のデュエットで、音ゲーにも収録",
+      "video": {
+        "provider": "youtube",
+        "id": "q2RQyrp6j_A",
+        "source": "https://www.youtube.com/watch?v=q2RQyrp6j_A"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "外国語",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ふるーり",
+      "title": "マジカル☆ミラクル☆メタギャルフォーゼ",
+      "year": 2024,
+      "clue": "ギャルへの変身を電波ポップで祝う曲",
+      "video": {
+        "provider": "youtube",
+        "id": "WYTSF1soBZs",
+        "source": "https://www.youtube.com/watch?v=WYTSF1soBZs"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "捨て垢",
+      "title": "SAN値直葬",
+      "year": 2024,
+      "clue": "正気度を葬る勢いのグリッチとラップで、音ゲーの超高難易度コンテスト採用曲",
+      "video": {
+        "provider": "youtube",
+        "id": "l36yKc43_9o",
+        "source": "https://www.youtube.com/watch?v=l36yKc43_9o"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "宮守文学",
+      "title": "パリィ",
+      "year": 2024,
+      "clue": "チェスの盤上で攻撃を受け流す、音ゲー楽曲コンテスト採用のエレクトロスウィング",
+      "video": {
+        "provider": "youtube",
+        "id": "p9F__9fciRo",
+        "source": "https://www.youtube.com/watch?v=p9F__9fciRo"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ジャズ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "デュエット",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカNEXT",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "ラップ",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "いよわ",
+      "title": "スリップ",
+      "year": 2025,
+      "clue": "砂浜と結婚式と時間のずれをシュルレアリスムに描く曲",
+      "video": {
+        "provider": "youtube",
+        "id": "B62fBqw2gDM",
+        "source": "https://www.youtube.com/watch?v=B62fBqw2gDM"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "夏",
+          "weight": 1,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "鬱P",
+      "title": "フューエル",
+      "year": 2024,
+      "clue": "炎を燃やし続ける決意のメタルコアで、ストリートユニットへの書き下ろし曲",
+      "video": {
+        "provider": "youtube",
+        "id": "n9xeDxXE4Jc",
+        "source": "https://www.youtube.com/watch?v=n9xeDxXE4Jc"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 1,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 1,
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

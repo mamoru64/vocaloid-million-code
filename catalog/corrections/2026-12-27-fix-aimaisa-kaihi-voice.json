@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-12-27-fix-aimaisa-kaihi-voice",
+  "corrections": [
+    {
+      "target": {
+        "producer": "ポリスピカデリー",
+        "title": "曖昧さ回避"
+      },
+      "expect": {
+        "year": 2016,
+        "video": {
+          "provider": "nico",
+          "id": "sm28038974",
+          "source": "https://www.nicovideo.jp/watch/sm28038974"
+        }
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "レン"
+        }
+      ],
+      "addAttributes": [
+        {
+          "kind": "voice",
+          "name": "闇音レンリ",
+          "weight": 1,
+          "confidence": 1
+        }
+      ],
+      "reason": "現行の歌唱属性は鏡音レン（レン）だが、公式動画タイトルは『曖昧さ回避 / 闇音レンリ』で、歌唱音源はUTAUの闇音レンリ。レン属性を削除し闇音レンリを追加する。",
+      "sources": [
+        "https://www.nicovideo.jp/watch/sm28038974"
+      ]
+    }
+  ]
+}

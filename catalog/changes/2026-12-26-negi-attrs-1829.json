@@ -1,0 +1,6408 @@
+{
+  "version": 1,
+  "id": "2026-12-26-negi-attrs-1829",
+  "songs": [
+    {
+      "producer": "Orangestar",
+      "title": "Alice in 冷凍庫",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm28242091",
+        "source": "https://www.nicovideo.jp/watch/sm28242091"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.65,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "夏",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.3,
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "producer": "かいりきベア",
+      "title": "ルマ",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm35992766",
+        "source": "https://www.nicovideo.jp/watch/sm35992766"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.4,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "いよわ",
+      "title": "IMAWANOKIWA",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm35933131",
+        "source": "https://www.nicovideo.jp/watch/sm35933131"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.75,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.9,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "チャンバラジョニー",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27804706",
+        "source": "https://www.nicovideo.jp/watch/sm27804706"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.5,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "和田たけあき",
+      "title": "キライ・キライ・ジガヒダイ！",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm29315733",
+        "source": "https://www.nicovideo.jp/watch/sm29315733"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "音街ウナ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "kanaria",
+      "title": "アイロニック",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm39776265",
+        "source": "https://www.nicovideo.jp/watch/sm39776265"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.75,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.65,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "syudou",
+      "title": "孤独の宗教",
+      "year": 2020,
+      "video": {
+        "provider": "nico",
+        "id": "sm36314325",
+        "source": "https://www.nicovideo.jp/watch/sm36314325"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "宗教",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "コインロッカーベイビー",
+      "year": 2013,
+      "video": {
+        "provider": "nico",
+        "id": "sm19980280",
+        "source": "https://www.nicovideo.jp/watch/sm19980280"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.65,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.95,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.8,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "40mP",
+      "title": "キリトリセン",
+      "year": 2011,
+      "video": {
+        "provider": "nico",
+        "id": "sm13715524",
+        "source": "https://www.nicovideo.jp/watch/sm13715524"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "sasakure.UK",
+      "title": "ワンダーラスト",
+      "year": 2009,
+      "video": {
+        "provider": "nico",
+        "id": "sm6020985",
+        "source": "https://www.nicovideo.jp/watch/sm6020985"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "壮大",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "空",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "みきとP",
+      "title": "バレリーコ",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm24108252",
+        "source": "https://www.nicovideo.jp/watch/sm24108252"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.5,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "Junky",
+      "title": "Happy Halloween",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm24657407",
+        "source": "https://www.nicovideo.jp/watch/sm24657407"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "コール",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "すこっぷ",
+      "title": "指切り",
+      "year": 2010,
+      "video": {
+        "provider": "nico",
+        "id": "sm10533832",
+        "source": "https://www.nicovideo.jp/watch/sm10533832"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.2,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.9,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "和田たけあき",
+      "title": "チェチェ・チェック・ワンツー！",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm29544351",
+        "source": "https://www.nicovideo.jp/watch/sm29544351"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.7
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.75,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.65,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.4,
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "producer": "r-906",
+      "title": "三日月ステップ",
+      "year": 2020,
+      "video": {
+        "provider": "nico",
+        "id": "sm36572789",
+        "source": "https://www.nicovideo.jp/watch/sm36572789"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.75,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "ジミーサムP",
+      "title": "No Logic",
+      "year": 2009,
+      "video": {
+        "provider": "nico",
+        "id": "sm8228650",
+        "source": "https://www.nicovideo.jp/watch/sm8228650"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.95,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "producer": "ryo",
+      "title": "罪の名前",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm29021785",
+        "source": "https://www.nicovideo.jp/watch/sm29021785"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.75,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 0.85,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.1,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.9,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "いよわ",
+      "title": "あだぽしゃ",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm38914370",
+        "source": "https://www.nicovideo.jp/watch/sm38914370"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.5,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.9,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ぬゆり",
+      "title": "ディカディズム",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm33182045",
+        "source": "https://www.nicovideo.jp/watch/sm33182045"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "Omoi",
+      "title": "君が飛び降りるのなら",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm32358510",
+        "source": "https://www.nicovideo.jp/watch/sm32358510"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "バルーン",
+      "title": "花に風",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm41770519",
+        "source": "https://www.nicovideo.jp/watch/sm41770519"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 0.75,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "花",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "アイムハイ",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm30990093",
+        "source": "https://www.nicovideo.jp/watch/sm30990093"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.5,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.85,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "kanaria",
+      "title": "レクイエム",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm42118418",
+        "source": "https://www.nicovideo.jp/watch/sm42118418"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.85,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "壮大",
+          "weight": 0.75,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.3,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "いよわ",
+      "title": "アプリコット",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm39746081",
+        "source": "https://www.nicovideo.jp/watch/sm39746081"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "電子",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.85,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "40mP",
+      "title": "ハイスペックニート",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm30376008",
+        "source": "https://www.nicovideo.jp/watch/sm30376008"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.65,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.75,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.85,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "syudou",
+      "title": "コールボーイ",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm34963017",
+        "source": "https://www.nicovideo.jp/watch/sm34963017"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "いいや",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm29378969",
+        "source": "https://www.nicovideo.jp/watch/sm29378969"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.4,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.5,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "アルティメットセンパイ",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm35818693",
+        "source": "https://www.nicovideo.jp/watch/sm35818693"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "罪と罰",
+      "year": 2009,
+      "video": {
+        "provider": "nico",
+        "id": "sm8166339",
+        "source": "https://www.nicovideo.jp/watch/sm8166339"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.6,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.5,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "トーマ",
+      "title": "マダラカルト",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm17754841",
+        "source": "https://www.nicovideo.jp/watch/sm17754841"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "宗教",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.7,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "かいりきベア",
+      "title": "イナイイナイ依存症",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm30379034",
+        "source": "https://www.nicovideo.jp/watch/sm30379034"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "ジレンマ",
+      "year": 2022,
+      "video": {
+        "provider": "nico",
+        "id": "sm40126515",
+        "source": "https://www.nicovideo.jp/watch/sm40126515"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.4,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.1,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "パケットヒーロー",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm25309940",
+        "source": "https://www.nicovideo.jp/watch/sm25309940"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ゲーム",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "Orangestar",
+      "title": "時ノ雨、最終戦争",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27833019",
+        "source": "https://www.nicovideo.jp/watch/sm27833019"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "壮大",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "雨",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "和田たけあき",
+      "title": "サヨナラチェーンソー",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm17637208",
+        "source": "https://www.nicovideo.jp/watch/sm17637208"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "結月ゆかり",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.5,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "しう",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm35928733",
+        "source": "https://www.nicovideo.jp/watch/sm35928733"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "syudou",
+      "title": "孤独毒毒",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm39666771",
+        "source": "https://www.nicovideo.jp/watch/sm39666771"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.6,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.6,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "柊マグネタイト",
+      "title": "リアライズ",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm42646085",
+        "source": "https://www.nicovideo.jp/watch/sm42646085"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 0.95,
+          "confidence": 0.95
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "音偽バナシ",
+      "year": 2013,
+      "video": {
+        "provider": "nico",
+        "id": "sm22361272",
+        "source": "https://www.nicovideo.jp/watch/sm22361272"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.2,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "Ayase",
+      "title": "シニカルナイトプラン",
+      "year": 2020,
+      "video": {
+        "provider": "nico",
+        "id": "sm36563884",
+        "source": "https://www.nicovideo.jp/watch/sm36563884"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "kanaria",
+      "title": "EYE",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm39083403",
+        "source": "https://www.nicovideo.jp/watch/sm39083403"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "心壊サミット",
+      "year": 2009,
+      "video": {
+        "provider": "nico",
+        "id": "sm7767386",
+        "source": "https://www.nicovideo.jp/watch/sm7767386"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.5,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "和田たけあき",
+      "title": "わたしのアール",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27056499",
+        "source": "https://www.nicovideo.jp/watch/sm27056499"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.8,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "愛言葉Ⅱ",
+      "year": 2013,
+      "video": {
+        "provider": "nico",
+        "id": "sm21986543",
+        "source": "https://www.nicovideo.jp/watch/sm21986543"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.5,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.5,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "コウカツ",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm32891453",
+        "source": "https://www.nicovideo.jp/watch/sm32891453"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "キメラ",
+      "year": 2022,
+      "video": {
+        "provider": "nico",
+        "id": "sm40247454",
+        "source": "https://www.nicovideo.jp/watch/sm40247454"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "セカイはまだ始まってすらいない",
+      "year": 2020,
+      "video": {
+        "provider": "nico",
+        "id": "sm36685972",
+        "source": "https://www.nicovideo.jp/watch/sm36685972"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "プロセカ書下ろし",
+          "weight": 0.95,
+          "confidence": 0.95
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "きみも悪い人でよかった",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm29520630",
+        "source": "https://www.nicovideo.jp/watch/sm29520630"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.3,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "いよわ",
+      "title": "パジャミィ",
+      "year": 2022,
+      "video": {
+        "provider": "nico",
+        "id": "sm40236688",
+        "source": "https://www.nicovideo.jp/watch/sm40236688"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "Orangestar",
+      "title": "未完成タイムリミッター",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm22792311",
+        "source": "https://www.nicovideo.jp/watch/sm22792311"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "夏",
+          "weight": 0.6,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "ナユタン星人",
+      "title": "ハウトゥワープ",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27061830",
+        "source": "https://www.nicovideo.jp/watch/sm27061830"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "宇宙",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "Eve",
+      "title": "ラストダンス",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm34317927",
+        "source": "https://www.nicovideo.jp/watch/sm34317927"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "きくお",
+      "title": "てんしょう　しょうてんしょう",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm19307778",
+        "source": "https://www.nicovideo.jp/watch/sm19307778"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "カンザキイオリ",
+      "title": "アダルトチルドレン",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm30912817",
+        "source": "https://www.nicovideo.jp/watch/sm30912817"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.7,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "トーマ",
+      "title": "幽霊屋敷の首吊り少女",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm16866078",
+        "source": "https://www.nicovideo.jp/watch/sm16866078"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.7,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "かいりきベア",
+      "title": "ヒトサマアレルギー",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm28108489",
+        "source": "https://www.nicovideo.jp/watch/sm28108489"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.5,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "producer": "sasakure.UK",
+      "title": "しゅうまつがやってくる！",
+      "year": 2010,
+      "video": {
+        "provider": "nico",
+        "id": "sm10948305",
+        "source": "https://www.nicovideo.jp/watch/sm10948305"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "週刊少年バイバイ",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm19028880",
+        "source": "https://www.nicovideo.jp/watch/sm19028880"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "学校",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "Neru",
+      "title": "延命治療",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm19697286",
+        "source": "https://www.nicovideo.jp/watch/sm19697286"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "愛迷エレジー",
+      "year": 2013,
+      "video": {
+        "provider": "nico",
+        "id": "sm22478322",
+        "source": "https://www.nicovideo.jp/watch/sm22478322"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "ギター",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.4,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "syudou",
+      "title": "爆笑",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm38790520",
+        "source": "https://www.nicovideo.jp/watch/sm38790520"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "sasakure.UK",
+      "title": "sasakure. UK",
+      "year": 2010,
+      "video": {
+        "provider": "nico",
+        "id": "sm11641089",
+        "source": "https://www.nicovideo.jp/watch/sm11641089"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "producer": "ナユタン星人",
+      "title": "ストラトステラ",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27758211",
+        "source": "https://www.nicovideo.jp/watch/sm27758211"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "tag",
+          "name": "宇宙",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "空",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "Orangestar",
+      "title": "濫觴生命",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27042325",
+        "source": "https://www.nicovideo.jp/watch/sm27042325"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "Orangestar",
+      "title": "CITRUS",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm25950409",
+        "source": "https://www.nicovideo.jp/watch/sm25950409"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "夏",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.3,
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "マエガミスト",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm28930143",
+        "source": "https://www.nicovideo.jp/watch/sm28930143"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "和田たけあき",
+      "title": "トラッシュ・アンド・トラッシュ！",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm30541190",
+        "source": "https://www.nicovideo.jp/watch/sm30541190"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.5,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "Mitchie M",
+      "title": "イージーデンス",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm16590269",
+        "source": "https://www.nicovideo.jp/watch/sm16590269"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.9,
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "内臓ありますか",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm34509853",
+        "source": "https://www.nicovideo.jp/watch/sm34509853"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.6,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.1,
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "スクラマイズ",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm26975206",
+        "source": "https://www.nicovideo.jp/watch/sm26975206"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "あいしていたのに",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm42540632",
+        "source": "https://www.nicovideo.jp/watch/sm42540632"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "きくお",
+      "title": "僕をそんな目で見ないで",
+      "year": 2011,
+      "video": {
+        "provider": "nico",
+        "id": "sm13664704",
+        "source": "https://www.nicovideo.jp/watch/sm13664704"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.4,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "ナユタン星人",
+      "title": "金星のダンス",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm33481720",
+        "source": "https://www.nicovideo.jp/watch/sm33481720"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "宇宙",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "ニューダーリン",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm39813844",
+        "source": "https://www.nicovideo.jp/watch/sm39813844"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "からっぽのまにまに",
+      "year": 2010,
+      "video": {
+        "provider": "nico",
+        "id": "sm12875726",
+        "source": "https://www.nicovideo.jp/watch/sm12875726"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.6,
+          "confidence": 0.65
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.75
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.7,
+          "confidence": 0.65
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.55
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "マッシュルームマザー",
+      "year": 2011,
+      "video": {
+        "provider": "nico",
+        "id": "sm15298030",
+        "source": "https://www.nicovideo.jp/watch/sm15298030"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "かいりきベア",
+      "title": "セイデンキニンゲン",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm25995740",
+        "source": "https://www.nicovideo.jp/watch/sm25995740"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "ハートアラモード",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm24606671",
+        "source": "https://www.nicovideo.jp/watch/sm24606671"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "MARETU",
+      "title": "ゴキブリの味",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm35584107",
+        "source": "https://www.nicovideo.jp/watch/sm35584107"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "wowaka",
+      "title": "積み木の人形",
+      "year": 2009,
+      "video": {
+        "provider": "nico",
+        "id": "sm8981824",
+        "source": "https://www.nicovideo.jp/watch/sm8981824"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "初期",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.3,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "niki",
+      "title": "ELECT",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm22587884",
+        "source": "https://www.nicovideo.jp/watch/sm22587884"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "Lily",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "EDM",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "バルーン",
+      "title": "ミラーリング",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm27993787",
+        "source": "https://www.nicovideo.jp/watch/sm27993787"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.6,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.2,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "40mP",
+      "title": "だんだん早くなる",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm25658559",
+        "source": "https://www.nicovideo.jp/watch/sm25658559"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "tag",
+          "name": "コール",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "Eve",
+      "title": "トーキョーゲットー",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm33475587",
+        "source": "https://www.nicovideo.jp/watch/sm33475587"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.4,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "カンザキイオリ",
+      "title": "君の神様になりたい。",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm32025594",
+        "source": "https://www.nicovideo.jp/watch/sm32025594"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "mood",
+          "name": "感動",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "宗教",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.8,
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "夜行性ハイズ",
+      "year": 2019,
+      "video": {
+        "provider": "nico",
+        "id": "sm34554538",
+        "source": "https://www.nicovideo.jp/watch/sm34554538"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.2,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "きくお",
+      "title": "幸福な死を",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm17961470",
+        "source": "https://www.nicovideo.jp/watch/sm17961470"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "死",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.5,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "カンザキイオリ",
+      "title": "自由に捕らわれる。",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm33013085",
+        "source": "https://www.nicovideo.jp/watch/sm33013085"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "バラード",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ピアノ",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.3,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "日向電工",
+      "title": "バケモノダンスフロア",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm30655135",
+        "source": "https://www.nicovideo.jp/watch/sm30655135"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "こどものしくみ",
+      "year": 2013,
+      "video": {
+        "provider": "nico",
+        "id": "sm21645689",
+        "source": "https://www.nicovideo.jp/watch/sm21645689"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "日常",
+          "weight": 0.6,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.4,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "Junky",
+      "title": "トゥインクル",
+      "year": 2011,
+      "video": {
+        "provider": "nico",
+        "id": "sm15016420",
+        "source": "https://www.nicovideo.jp/watch/sm15016420"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "空",
+          "weight": 0.6,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "Mitchie M",
+      "title": "アイドルを咲かせ",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm19577010",
+        "source": "https://www.nicovideo.jp/watch/sm19577010"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "爽快",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "コール",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "かいりきベア",
+      "title": "メロメロイド",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43461213",
+        "source": "https://www.nicovideo.jp/watch/sm43461213"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "チェリーポップ",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm45176104",
+        "source": "https://www.nicovideo.jp/watch/sm45176104"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "かわいい",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "ダンス",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "高速",
+          "weight": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.9,
+          "confidence": 0.85
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "おばけのウケねらい",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm32659903",
+        "source": "https://www.nicovideo.jp/watch/sm32659903"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "ネットミーム",
+          "weight": 0.6,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "Omoi",
+      "title": "ミスリード・ミスリード",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm34111863",
+        "source": "https://www.nicovideo.jp/watch/sm34111863"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "不穏",
+          "weight": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.6,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.4,
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "producer": "ピノキオピー",
+      "title": "ラブソングを殺さないで",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm17619510",
+        "source": "https://www.nicovideo.jp/watch/sm17619510"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ポップ",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切ない",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.5,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "いよわ",
+      "title": "バベル",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm42147038",
+        "source": "https://www.nicovideo.jp/watch/sm42147038"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "実験音楽",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "genre",
+          "name": "電子",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "壮大",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "奇妙",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "物語",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "tag",
+          "name": "宗教",
+          "weight": 0.6,
+          "confidence": 0.5
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.8,
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "producer": "ポリスピカデリー",
+      "title": "Cynic",
+      "year": 2016,
+      "video": {
+        "provider": "nico",
+        "id": "sm28668522",
+        "source": "https://www.nicovideo.jp/watch/sm28668522"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "風刺",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "mood",
+          "name": "疾走",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.2,
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "ラブドール",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm23668734",
+        "source": "https://www.nicovideo.jp/watch/sm23668734"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "genre",
+          "name": "ロック",
+          "weight": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "mood",
+          "name": "恋愛",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "mood",
+          "name": "切実",
+          "weight": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "tag",
+          "name": "バンド",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.8,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.5,
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

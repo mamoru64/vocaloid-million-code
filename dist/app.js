@@ -188,6 +188,12 @@ function revealLatestHint(hintsEl,latest){
   const top=window.visualViewport?.offsetTop||0, bottom=top+(window.visualViewport?.height||window.innerHeight);
   if(Math.max(row.top,list.top)<top||Math.min(row.bottom,list.bottom)>bottom)
    hintsEl.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  // When the latest hint and the two main controls fit together, keep both visible.
+  const buttons=app.querySelector('.rev-answer-bar .result-actions');
+  const actions=buttons?.getBoundingClientRect();
+  const hintTop=Math.max(latest.getBoundingClientRect().top,hintsEl.getBoundingClientRect().top);
+  if(actions&&actions.bottom>bottom&&actions.bottom-hintTop<=bottom-top-4)
+   window.scrollBy({top:actions.bottom-bottom+4,left:0,behavior:'instant'});
  }
 }
 function addReverseHint(){

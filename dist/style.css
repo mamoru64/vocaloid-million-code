@@ -170,11 +170,12 @@ body[data-reverse-play="true"] footer{display:none}
  body[data-reverse-play="true"] .reverse-game .prompt{padding:8px 12px}
  body[data-reverse-play="true"] .reverse-game .question h2{font-size:clamp(1.15rem,4.5vw,1.4rem);line-height:1.35}
  body[data-reverse-play="true"] .reverse-game .question .kind{margin-bottom:2px}
- body[data-reverse-play="true"] .rev-hints{margin:7px 0;max-height:clamp(100px,calc(100svh - 440px),250px);padding:5px 10px 5px 16px}
+ body[data-reverse-play="true"] .rev-hints{margin:7px 0;max-height:clamp(100px,calc(100svh - 535px),250px);padding:5px 10px 5px 16px}
  .reverse-game .rev-hint-kind{font-size:.68rem;padding:1px 5px}
  .reverse-game .rev-hints li{gap:5px}
 }
 @media(max-width:950px) and (max-height:480px) and (orientation:landscape){
+ body[data-reverse-play="true"] header{height:44px}
  body[data-reverse-play="true"] main{padding-top:5px}
  body[data-reverse-play="true"] .reverse-game .play-layout{grid-template-columns:minmax(110px,.4fr) minmax(0,1fr);align-items:start;gap:12px}
  body[data-reverse-play="true"] .reverse-game .kaito-stage{height:155px;min-height:0}

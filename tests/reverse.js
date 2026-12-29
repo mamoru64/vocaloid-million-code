@@ -107,11 +107,12 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  const multiTexts=vm.runInContext(`(()=>{
   const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
   songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:['複数歌唱'],voices:['リン','レン','ミク','ルカ','MEIKO','KAITO']}));
-  questions=[mk('voices:レン','歌唱音源','レン',2),mk('voices:リン','歌唱音源','リン',3),mk('voices:ミク','歌唱音源','ミク',4),mk('multi','歌唱音源','2種類以上',5),mk('cast:yellow','歌唱音源','ペンライト黄色かオレンジ',6),mk('tag:複数歌唱','楽曲の特徴','複数歌唱',2)];
+  questions=[mk('voices:レン','歌唱音源','レン',2),mk('voices:リン','歌唱音源','リン',3),mk('voices:ミク','歌唱音源','ミク',4),mk('multi','歌唱音源','2種類以上',5),mk('cast:yellow','歌唱音源','ペンライト黄色かオレンジ',5),mk('tag:複数歌唱','楽曲の特徴','複数歌唱',2)];
   return revHints(songs[0]).map(h=>h.text);
  })()`,ctx);
+ assert(multiTexts.includes('ペンライト黄色かオレンジ'),'penlight hint displayed');
  assert(multiTexts.indexOf('ペンライト黄色かオレンジ')<multiTexts.indexOf('レン'),'penlight hint before individual voice');
- assert(multiTexts.includes('2種類以上')&&multiTexts.includes('複数歌唱'),'inclusive multi hints kept');
+ assert.equal(multiTexts.filter(t=>['2種類以上','複数歌唱'].includes(t)).length,1,'multi and tag share one inclusive slot');
  assert.equal(multiTexts.filter(t=>['レン','リン','ミク'].includes(t)).length,1,'individual voices capped at 1 for multi-singer');
  console.log('Passed: multi-singer vocal priority.');
  // One shown voice + multi: the second voice is too rare to show

@@ -6,7 +6,7 @@
       "producer": "椎乃味醂×たなか",
       "title": "ピリオド",
       "year": 2024,
-      "clue": "椎乃味醂とたなかの共作、ミクとUTAU彼方のボカコレ2024冬曲",
+      "clue": "椎乃味醂とたなかの共作、初音ミク・UTAU彼方とたなかの部分歌唱があるボカコレ2024冬曲",
       "video": {
         "provider": "nico",
         "id": "sm43436216",
@@ -57,12 +57,6 @@
         },
         {
           "kind": "tag",
-          "name": "デュエット",
-          "weight": 1,
-          "confidence": 0.85
-        },
-        {
-          "kind": "tag",
           "name": "合作",
           "weight": 1,
           "confidence": 0.85
@@ -72,6 +66,12 @@
           "name": "ラップ",
           "weight": 1,
           "confidence": 0.85
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 1
         }
       ]
     },
@@ -246,15 +246,21 @@
         },
         {
           "kind": "tag",
-          "name": "デュエット",
+          "name": "バンド",
           "weight": 1,
           "confidence": 0.85
         },
         {
-          "kind": "tag",
-          "name": "バンド",
+          "kind": "voice",
+          "name": "ミク",
           "weight": 1,
-          "confidence": 0.85
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 1
         }
       ]
     },
@@ -1492,6 +1498,30 @@
           "name": "バンド",
           "weight": 1,
           "confidence": 0.85
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "人間",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "tag",
+          "name": "複数歌唱",
+          "weight": 1,
+          "confidence": 1
         }
       ]
     },

@@ -88,4 +88,54 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  })()`,ctx);
  assert.equal(rockTexts.filter(t=>['ロック','バンド','ギター','バンドP'].includes(t)).length,1,'rock hints deduped to one');
  console.log('Passed: rock concept dedupe.');
+ // Vocal hints: individual voices (max 2, duet names kept) replace the
+ // inclusive multi/cast questions, and producer voice-profile hints that
+ // repeat an adopted voice are suppressed.
+ const vocalTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
+  questions=[mk('voices:レン','歌唱音源','レン',2),mk('voices:リン','歌唱音源','リン',3),mk('voices:ミク','歌唱音源','ミク',4),mk('multi','歌唱音源','2種類以上',2),mk('cast:yellow','歌唱音源','リンかレン',3),mk('cast:piapro','歌唱音源','6人の中だけ',4),mk('p:鏡音P','クリエイター','鏡音代表曲',2),mk('p:複数P','クリエイター','複数音源P',3)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(vocalTexts.includes('レン')&&vocalTexts.includes('リン'),'duet voice names both kept');
+ assert(!vocalTexts.includes('ミク'),'individual voices capped at 2');
+ assert(!vocalTexts.includes('2種類以上')&&!vocalTexts.includes('リンかレン')&&!vocalTexts.includes('6人の中だけ'),'inclusive vocal hints excluded when individual voices shown');
+ assert(!vocalTexts.includes('鏡音代表曲')&&!vocalTexts.includes('複数音源P'),'producer voice-profile hints suppressed');
+ console.log('Passed: vocal hint dedupe.');
+ // Multi-singer songs: inclusive hints (penlight colour, several voices)
+ // come before individual names, and only one individual voice is shown.
+ const multiTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:['複数歌唱'],voices:['リン','レン','ミク','ルカ','MEIKO','KAITO']}));
+  questions=[mk('voices:レン','歌唱音源','レン',2),mk('voices:リン','歌唱音源','リン',3),mk('voices:ミク','歌唱音源','ミク',4),mk('multi','歌唱音源','2種類以上',5),mk('cast:yellow','歌唱音源','ペンライト黄色かオレンジ',5),mk('tag:複数歌唱','楽曲の特徴','複数歌唱',2)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(multiTexts.includes('ペンライト黄色かオレンジ'),'penlight hint displayed');
+ assert(multiTexts.indexOf('ペンライト黄色かオレンジ')<multiTexts.indexOf('レン'),'penlight hint before individual voice');
+ assert.equal(multiTexts.filter(t=>['2種類以上','複数歌唱'].includes(t)).length,1,'multi and tag share one inclusive slot');
+ assert.equal(multiTexts.filter(t=>['レン','リン','ミク'].includes(t)).length,1,'individual voices capped at 1 for multi-singer');
+ console.log('Passed: multi-singer vocal priority.');
+ // One shown voice + multi: the second voice is too rare to show
+ // (trueCount 1), so multi and cast:yellow must coexist with ミク.
+ const rareTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[],voices:['ミク','リン']}));
+  questions=[mk('voices:ミク','歌唱音源','ミク',4),mk('voices:リン','歌唱音源','リン',1),mk('multi','歌唱音源','2種類以上',2),mk('cast:yellow','歌唱音源','リンかレン',3)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(rareTexts.includes('ミク')&&rareTexts.includes('2種類以上'),'one shown voice coexists with multi');
+ assert(rareTexts.includes('リンかレン')&&!rareTexts.includes('リン'),'cast:yellow kept for unshown Rin');
+ console.log('Passed: rare second voice keeps multi/cast hints.');
+ // Solo songs: individual voice first, inclusive hints excluded.
+ const soloTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[],voices:['リン']}));
+  questions=[mk('voices:リン','歌唱音源','リン',3),mk('cast:yellow','歌唱音源','ペンライト黄色かオレンジ',2)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(soloTexts.includes('リン')&&!soloTexts.includes('ペンライト黄色かオレンジ'),'solo voice prioritized over inclusive');
+ console.log('Passed: solo vocal priority.');
 })().catch(e=>{console.error(e);process.exit(1)});
+
+// penlight multi wording
+{const fs=require('fs');const e=fs.readFileSync('dist/engine.js','utf8');if(!e.includes('何色のペンライトにするか迷っちゃう？'))throw new Error('multi penlight wording missing');console.log('multi penlight wording ok');}

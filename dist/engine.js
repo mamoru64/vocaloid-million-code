@@ -139,7 +139,7 @@ function makeQuestions(songs) {
  add('title:symbol','タイトル','曲名に句読点・記号が含まれますか？',s=>/[・！!？?。、「」★*×㋰&]/.test(s.title),1.0);
  add('title:digit','タイトル','曲名に数字（39、1000など）が含まれますか？',s=>/\d/.test(s.title),1.0);
  Object.entries(LIVE).forEach(([year,tracks])=>add('live:'+year,'公演・文化','マジカルミライ'+year+'公演で披露された曲？',s=>tracks.has(s.title)?true:s.year> (year==='10周年'?2022:Number(year))?false:null,0.95));
- add('multi','歌唱音源','歌う声は2種類以上？',s=>s.voices.length>1||s.voices.includes('複数'),1.05);
+ add('multi','歌唱音源','何色のペンライトにするか迷っちゃう？　歌う声は2種類以上？',s=>s.voices.length>1||s.voices.includes('複数'),1.05);
  // Fine-grained splits are used only after the broad clues.
  const years=[...new Set(songs.map(s=>s.year))].sort((a,b)=>a-b);
  for(const year of years.slice(1)){

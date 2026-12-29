@@ -135,3 +135,6 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  assert(soloTexts.includes('リン')&&!soloTexts.includes('ペンライト黄色かオレンジ'),'solo voice prioritized over inclusive');
  console.log('Passed: solo vocal priority.');
 })().catch(e=>{console.error(e);process.exit(1)});
+
+// penlight multi wording
+{const fs=require('fs');const e=fs.readFileSync('dist/engine.js','utf8');if(!e.includes('何色のペンライトにするか迷っちゃう？'))throw new Error('multi penlight wording missing');console.log('multi penlight wording ok');}

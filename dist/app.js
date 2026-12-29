@@ -8,7 +8,7 @@ const MOODS={
 // One sprite sheet keeps all six expressions ready without changing network requests.
 const bot=(mood='welcome')=>`<span class="kaito mascot" data-mood="${MOODS[mood]?mood:'welcome'}" role="img" aria-label="${esc(detective())}：${MOODS[mood]||MOODS.welcome}"><span class="mascot-pose"></span></span>`;
 const stage=(mood='think')=>`<div class="kaito-stage" data-mood="${mood}"><span class="stage-orbit" aria-hidden="true"></span><span class="stage-note note-left" aria-hidden="true">♪</span><span class="stage-note note-right" aria-hidden="true">✦</span><span class="mood-mark" aria-hidden="true"></span>${bot(mood)}</div>`;
-function setMode(next){mode=next;try{window.history.replaceState(null,'',next==='reverse'?'#/challenge':'#/detective')}catch{}document.body.dataset.screen=next;const t=document.getElementById('modeToggle');if(t){const revMode=next==='reverse';t.setAttribute('aria-label',revMode?'推理モードに切り替え':'曲当てモードに切り替え');t.title=revMode?'推理モード':'曲当てモード';t.disabled=next==='game'||(revMode&&!!rev&&!rev.done);}}
+function setMode(next){mode=next;try{window.history.replaceState(null,'',next==='reverse'?'#/challenge':'#/detective')}catch{}document.body.dataset.screen=next;document.body.dataset.reversePlay=String(next==='reverse'&&!!rev&&!rev.done);const t=document.getElementById('modeToggle');if(t){const revMode=next==='reverse';t.setAttribute('aria-label',revMode?'推理モードに切り替え':'曲当てモードに切り替え');t.title=revMode?'推理モード':'曲当てモード';t.disabled=next==='game'||(revMode&&!!rev&&!rev.done);}}
 function selectMood(percent,forced){
  if(forced)return forced;
  const latest=history.at(-1)?.answer;
@@ -37,21 +37,21 @@ function restore(){try{const r=JSON.parse(localStorage.getItem('million-code-rou
 function clear(){history=[];excluded=[];current=null;result=null;showEvidence=false;try{localStorage.removeItem('million-code-round')}catch{}}
 function showHome(){setMode('home');const t=totals();app.innerHTML=`<section class="hero"><div><div class="eyebrow">プレイヤータイプ</div><h1>あなたは<br>どのタイプ<em>？</em></h1><p class="intro">好きな曲を1曲思い浮かべてね。${esc(detective())}が君の思い浮かべた曲を当ててみせるよ！</p>${chooser()}<div class="start-buttons"><button class="primary" data-act="start">推理スタート</button><button class="secondary" data-act="reverse">曲当てモード</button>${history.length?'<button class="secondary" data-act="resume">続きから</button>':''}</div></div><div class="visual">${wave()}<span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">♪</span><span class="spark spark-d">✦</span>${bot()}<div class="lab">${esc(detective())}</div></div></section><div class="stats"><div class="stat"><b>${t.songs}</b><small>収録楽曲</small></div><div class="stat"><b>${t.producers}</b><small>クリエイター</small></div><div class="stat"><b>${t.questions}</b><small>推理の手がかり</small></div></div><p class="tip">VOCALOIDをはじめ、UTAU・CeVIO・Synthesizer Vなどの合成音声楽曲も対象。</p>`;}
 function progress(ranking){return Math.min(100,Math.round((1-Math.log2(Math.max(1,1/ranking[0].p))/Math.log2(songs.length))*100))}
-function advance(force=false,reaction){const ranked=rank(songs,history,excluded);setMode('game');const top=ranked[0];if(!top||!top.p){showMiss();return}
+function advance(force=false,reaction,answerFocus){const ranked=rank(songs,history,excluded);setMode('game');const top=ranked[0];if(!top||!top.p){showMiss();return}
  const answered=history.filter(h=>h.answer!=='unknown').length;
  if(!force&&((answered>=7&&top.p>=.84&&top.p>=(ranked[1]?.p||0)*4)||(answered>=12&&top.p>=.68&&top.p>=(ranked[1]?.p||0)*2.5)||history.length>=28)){showGuess(top);return}
  current=nextQuestion(questions,ranked,history,opening,player.id);
  if(!current){showGuess(top);return}
- renderQuestion(ranked,reaction);save();
+ renderQuestion(ranked,reaction,answerFocus);save();
 }
-function renderQuestion(ranking,reaction){setMode('game');const percent=progress(ranking),mood=selectMood(percent,reaction);
+function renderQuestion(ranking,reaction,answerFocus){setMode('game');const percent=progress(ranking),mood=selectMood(percent,reaction);
  const answerList=[ANSWERS[0],ANSWERS[4],ANSWERS[1],ANSWERS[3],ANSWERS[2]];
  const symbols={yes:'○',no:'×',likely:'◉',unlikely:'△',unknown:'?'};const keys={yes:'1',no:'2',likely:'3',unlikely:'4',unknown:'5'};
  app.innerHTML=`<section class="game"><div class="game-top"><span>QUESTION <b>${String(history.length+1).padStart(2,'0')}</b></span><span class="game-status">${percent>70?'かなり絞れてきた！':percent>35?'分析中':'推理開始'}</span></div><div class="meter" role="progressbar" aria-label="推理の進捗" aria-valuenow="${percent}"><i style="width:${Math.max(3,percent)}%"></i></div>
  <div class="play-layout">${stage(mood)}<div class="play-controls"><div class="prompt"><div class="question"><span class="kind">${esc(current.kind)}</span><h2>${esc(current.text)}</h2></div></div><div class="answers">${answerList.map(a=>`<button class="answer ${a.id}" data-answer="${a.id}"><span class="symbol" aria-hidden="true">${symbols[a.id]}</span><span>${a.label}</span><span class="key" aria-hidden="true">${keys[a.id]}</span></button>`).join('')}</div><div class="tools"><button class="plain" data-act="back" ${!history.length?'disabled':''}>↶ 前の質問</button><button class="plain" data-act="evidence" aria-expanded="${showEvidence}">回答履歴 (${history.length})</button><button class="plain" data-act="quit">中断</button></div></div></div>${history.length>=12?shortlist():''}<div class="evidence ${showEvidence?'open':''}">${history.length?'<ol>'+history.map(h=>`<li>${esc(h.q.text)} <span>${ANSWERS.find(a=>a.id===h.answer).label}</span></li>`).join('')+'</ol>':'まだ回答がありません。'}</div></section>`;
  // Start each new question at the top even after viewing a long answer history.
  if(window.scrollY>0)window.scrollTo(0,0);
-
+ if(answerFocus)app.querySelector('.answer.'+answerFocus)?.focus?.({preventScroll:true});
 }
 const validId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id);
 function videoMarkup(s){
@@ -154,26 +154,84 @@ function startReverse(level){
  if(!pool.length){showReverseHome();return}
  const song=pool[Math.floor(Math.random()*pool.length)];
  rev={level,song,hints:revHints(song),shown:1,misses:0,done:false};
- renderReverse();
+ renderReverse('', '', true);
 }
-function renderReverse(msg=''){
+function renderReverse(msg='',focusAction='',newRound=false){
  setMode('reverse');
  const levelName={easy:'イージー',normal:'ノーマル',hard:'ハード'}[rev.level];
  app.innerHTML=`<section class="game reverse-game"><div class="game-top"><span>曲当てモード <b>${levelName}</b></span><span class="game-status">ヒント ${rev.shown} / ${rev.hints.length}</span></div><div class="meter"><i style="width:${Math.round(rev.shown/rev.hints.length*100)}%"></i></div>
  <div class="play-layout">${stage(rev.done?'celebrate':'think')}<div class="play-controls">
- <div class="prompt"><div class="question"><span class="kind">探偵が選んだ曲</span><h2>この曲、わかるかな？</h2></div></div>
+ <div class="prompt"><div class="question"><span class="kind">探偵が選んだ曲</span><h2 tabindex="-1">この曲、わかるかな？</h2></div></div>
  <ol class="evidence open rev-hints">${rev.hints.slice(0,rev.shown).map((h,i)=>`<li class="${i===rev.shown-1?'latest':''}"><span class="rev-hint-text">${esc(h.text)}</span><span class="rev-hint-kind">${esc(h.kind)}</span></li>`).join('')}</ol>
- ${msg?`<p class="tip">${esc(msg)}</p>`:''}
- ${rev.done?`<div class="result-card"><h1>${esc(rev.song.title)}</h1><div class="producer">${esc(rev.song.producer)}</div><div class="meta">${rev.song.year}年 ・ ${esc(rev.song.voices.join(' / '))}</div>${videoMarkup(rev.song)}</div>
+ ${msg?`<p class="tip rev-feedback" role="status">${esc(msg)}</p>`:''}
+ ${rev.done?`<div class="result-card"><h1 tabindex="-1">${esc(rev.song.title)}</h1><div class="producer">${esc(rev.song.producer)}</div><div class="meta">${rev.song.year}年 ・ ${esc(rev.song.voices.join(' / '))}</div>${videoMarkup(rev.song)}</div>
  <div class="result-actions rev-result-actions"><button class="primary" data-act="reverse-again">もう1曲！</button><button class="secondary" data-act="reverse-level">曲当てトップへ</button><button class="plain" data-act="rev-home">推理モードへ</button></div>`
- :`<div class="rev-answer-bar"><div class="empty-field"><label>曲名<input id="rev-answer" placeholder="曲名を入力" autocomplete="off"></label></div>
+ :`<div class="rev-answer-bar"><div class="empty-field"><label>曲名<input id="rev-answer" placeholder="曲名を入力" autocomplete="off" enterkeyhint="go"></label></div>
  <div class="result-actions"><button class="primary" data-act="rev-guess">わかった！</button><button class="secondary" data-act="rev-hint" ${rev.shown>=rev.hints.length?'disabled':''}>ヒント！</button></div>
  <button class="plain" data-act="rev-giveup">答えを教えて</button></div>`}
  </div></div></section>`;
- const hintsEl=app.querySelector('.rev-hints');if(hintsEl)hintsEl.scrollTop=hintsEl.scrollHeight;
+ const hintsEl=app.querySelector('.rev-hints'),latest=hintsEl?.querySelector('.latest');
  const input=document.getElementById('rev-answer');
- if(input){if(rev.shown===1&&rev.misses===0)input.focus();input.addEventListener('keydown',e=>{if(e.key==='Enter')action('rev-guess')});}
+ if(input)input.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
+  e.preventDefault();action('rev-guess');
+ });
+ if(rev.done){
+  const title=app.querySelector('.reverse-game .result-card h1');
+  title?.focus?.({preventScroll:true});title?.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});
+  return;
+ }
+ // Do not open the mobile keyboard or jump to an empty answer at round start.
+ if(newRound){window.scrollTo(0,0);app.querySelector('.reverse-game .question h2')?.focus?.({preventScroll:true});}
+ else if(focusAction){
+  let control=app.querySelector('[data-act="'+focusAction+'"]');
+  if(control?.disabled)control=app.querySelector('[data-act="rev-guess"]');
+  control?.focus?.({preventScroll:true});
+ }
+ revealLatestHint(hintsEl,latest);
+ const feedback=app.querySelector('.rev-feedback');
+ if(feedback&&focusAction==='rev-guess')feedback.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 }
+function revealLatestHint(hintsEl,latest){
+ if(hintsEl&&latest){
+  // Scroll the hint list immediately; a hint taller than the list starts at its first line.
+  const listRect=hintsEl.getBoundingClientRect(), rowRect=latest.getBoundingClientRect();
+  hintsEl.scrollTop=rowRect.height>hintsEl.clientHeight
+   ?hintsEl.scrollTop+rowRect.top-listRect.top-hintsEl.clientTop
+   :hintsEl.scrollHeight;
+  // Only move the page if the latest hint would otherwise be off-screen.
+  const row=latest.getBoundingClientRect(),list=hintsEl.getBoundingClientRect();
+  const top=window.visualViewport?.offsetTop||0, bottom=top+(window.visualViewport?.height||window.innerHeight);
+  if(Math.max(row.top,list.top)<top||Math.min(row.bottom,list.bottom)>bottom)
+   hintsEl.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  // When the latest hint and the two main controls fit together, keep both visible.
+  const buttons=app.querySelector('.rev-answer-bar .result-actions');
+  const actions=buttons?.getBoundingClientRect();
+  const hintTop=Math.max(latest.getBoundingClientRect().top,hintsEl.getBoundingClientRect().top);
+  if(actions&&actions.bottom>bottom&&actions.bottom-hintTop<=bottom-top-4)
+   window.scrollBy({top:actions.bottom-bottom+4,left:0,behavior:'instant'});
+ }
+}
+function addReverseHint(){
+ if(!rev||rev.done||rev.shown>=rev.hints.length)return;
+ rev.shown++;
+ const list=app.querySelector('.rev-hints'),h=rev.hints[rev.shown-1];
+ list.querySelector('.latest')?.classList.remove('latest');
+ const row=document.createElement('li');
+ row.className='latest';
+ const text=document.createElement('span');text.className='rev-hint-text';text.textContent=h.text;
+ const kind=document.createElement('span');kind.className='rev-hint-kind';kind.textContent=h.kind;
+ row.append(text,kind);list.append(row);
+ app.querySelector('.reverse-game .game-status').textContent='ヒント '+rev.shown+' / '+rev.hints.length;
+ app.querySelector('.reverse-game .meter i').style.width=Math.round(rev.shown/rev.hints.length*100)+'%';
+ app.querySelector('.rev-feedback')?.remove();
+ const input=document.getElementById('rev-answer');input.value='';
+ const btn=app.querySelector('[data-act="rev-hint"]');
+ btn.disabled=rev.shown>=rev.hints.length;
+ (btn.disabled?app.querySelector('[data-act="rev-guess"]'):btn).focus({preventScroll:true});
+ revealLatestHint(list,row);
+}
+
 function showReverseHome(){
  setMode('reverse');
  app.innerHTML=`<section class="hero"><div><div class="eyebrow">曲当てモード</div><h1>今度は君が<br>当てる番<em>！</em></h1><p class="intro">${esc(detective())}が曲を1つ選ぶよ。ヒントを頼りに曲名を当ててね。</p>${chooser()}
@@ -181,7 +239,7 @@ function showReverseHome(){
  <button class="plain" data-act="rev-home">推理モードへ</button></div><div class="visual">${wave()}${bot('idea')}<div class="lab">${esc(detective())}</div></div></section>`;
 }
 
-function respond(a){if(mode!=='game'||!current)return;history.push({q:current,answer:a});advance()}
+function respond(a){if(mode!=='game'||!current)return;history.push({q:current,answer:a});advance(false,undefined,a)}
 function action(a){switch(a){
  case 'ichika':case 'kaito':case 'note':selectPlayer(a);break;
  case 'start':beginRound();break;
@@ -195,17 +253,17 @@ function action(a){switch(a){
  case 'home':clear();showHome();break;
  case 'record':{const title=document.getElementById('missing-title').value.trim(),producer=document.getElementById('missing-p').value.trim(),mv=document.getElementById('missing-mv')?.value.trim()||'',desc=document.getElementById('missing-desc')?.value.trim()||'';if(!title){document.getElementById('toast').textContent='曲名を入力してください';return}try{let list=JSON.parse(localStorage.getItem('million-code-missing')||'[]');list.push({title,producer,date:new Date().toISOString()});localStorage.setItem('million-code-missing',JSON.stringify(list));const toast=document.getElementById('toast');toast.textContent='記録中…';reportPlay({result:'lose',guessed_song_id:result?.dbId??null,new_song:producer?{producer,title,clue:desc,...parseVideoUrl(mv)}:undefined}).then(r=>{toast.textContent=!API||!producer?'この端末に記録しました。':r?.registered_new?'新しい曲として登録しました！次回から当てられるよう学習します♪':r?'この曲は収録済みでした。属性を学習して強化しました！':'記録に失敗しました。通信を確認してね。';})}catch{document.getElementById('toast').textContent='保存できませんでした。'}break;}
  case 'reverse':if(rev&&!rev.done)renderReverse();else showReverseHome();break;
- case 'reverse-level':rev=null;showReverseHome();break;
- case 'rev-home':rev=null;showHome();break;
+ case 'reverse-level':rev=null;showReverseHome();window.scrollTo(0,0);break;
+ case 'rev-home':rev=null;showHome();window.scrollTo(0,0);break;
  case 'rev-easy':startReverse('easy');break;
  case 'rev-normal':startReverse('normal');break;
  case 'rev-hard':startReverse('hard');break;
  case 'reverse-again':startReverse(rev.level);break;
- case 'rev-hint':if(rev.shown<rev.hints.length)rev.shown++;renderReverse();break;
+ case 'rev-hint':addReverseHint();break;
  case 'rev-giveup':rev.done=true;renderReverse('答えはこれだよ。次は当てよう！');break;
- case 'rev-guess':{const v=document.getElementById('rev-answer')?.value||'';if(!v.trim()){renderReverse('曲名を入力してね');break}
+ case 'rev-guess':{const v=document.getElementById('rev-answer')?.value||'';if(!v.trim()){renderReverse('曲名を入力してね', 'rev-guess');break}
   if(normTitle(v)&&normTitle(v)===normTitle(rev.song.title)){rev.done=true;renderReverse('大正解！ ヒント'+rev.shown+'個で当てたね🎉');}
-  else{rev.misses++;renderReverse('違うみたい… 次のヒントを見るか、もう一度考えてみて');}break;}
+  else{rev.misses++;renderReverse('違うみたい… 次のヒントを見るか、もう一度考えてみて', 'rev-guess');}break;}
  case 'share':{const text=`ボカロ探偵 MILLION CODE が「${result.title} / ${result.producer}」を${history.length}問で当てた！\n${location.href}`;if(navigator.share){navigator.share({text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>document.getElementById('toast').textContent='コピーしました。').catch(()=>{})}else document.getElementById('toast').textContent=text;break;}
 }}
 app.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.answer)respond(btn.dataset.answer);else if(btn.dataset.act)action(btn.dataset.act)});

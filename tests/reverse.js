@@ -4,7 +4,7 @@ const app=fs.readFileSync(__dirname+'/../dist/app.js','utf8');
 assert(app.includes('q.values[idx]===true'));
 assert(app.includes('q.indices?q.indices.size'));
 // Reverse mode must not clear the saved normal round
-assert(app.includes("case 'rev-home':rev=null;showHome();break;"));
+assert(app.includes("case 'rev-home':rev=null;showHome();"));
 assert(!/data-act="home">ホーム<\/button><\/div><div class="visual">/.test(app));
 // Empty normalized answers never match; long vowel mark is kept
 const normTitle=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s　・･!！?？.。,、~〜\-_=+*＊'’"“”「」『』()（）[\]]/g,'');
@@ -29,7 +29,7 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  const ctx={document,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},console,
   MILLION_CODE_API:'https://catalog.test',
   fetch:async u=>u==='videos.json'?{ok:true,json:async()=>({})}:{ok:true,json:async()=>({songs:rows})}};
- ctx.window=ctx;vm.createContext(ctx);
+ ctx.window=ctx;ctx.scrollTo=()=>{};vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(__dirname+'/../dist/engine.js','utf8'),ctx);
  const rows=vm.runInContext('parseSongs',ctx)(tsv).slice(0,120).map(s=>({...s,attributes:Object.entries({voice:s.voices,genre:s.genres,mood:s.moods,tag:s.tags}).flatMap(([kind,names])=>names.map(name=>({kind,name,weight:1})))}));
  vm.runInContext(fs.readFileSync(__dirname+'/../dist/app.js','utf8'),ctx);

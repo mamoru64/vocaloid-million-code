@@ -1,0 +1,43 @@
+name: UI mock browser tests
+on:
+  pull_request:
+    paths:
+      - 'dist/**'
+      - 'tests/ui-mock.cjs'
+      - '.github/workflows/ui-mock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact source
+        env:
+          CHECKOUT_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          CHECKOUT_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$CHECKOUT_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          git check-ref-format "refs/heads/$CHECKOUT_REF"
+          format=sha1
+          if [[ "${#PR_HEAD}" == 64 ]]; then format=sha256; fi
+          git init -q --object-format="$format"
+          git fetch --no-tags "https://github.com/$CHECKOUT_REPO.git" "refs/heads/$CHECKOUT_REF"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$PR_HEAD"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.58.2
+      - name: Run with runner browser or Playwright Chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM_PATH="$(command -v google-chrome)"
+            google-chrome --version
+          else
+            npx --no-install playwright install --with-deps chromium
+          fi
+          node tests/ui-mock.cjs

@@ -1623,7 +1623,7 @@
    "producer": "ぬゆり",
    "title": "終末じゃない",
    "year": 2018,
-   "clue": "終末ではないと前を向くぬゆりの爽快で切実なロック。",
+   "clue": "ゲーム『SIX SICKS』キャラクターソング。終末ではないと前を向く、flowerと心華の爽快で切実なロック。",
    "video": {
     "provider": "nico",
     "id": "sm33575428",
@@ -1633,6 +1633,12 @@
     {
      "kind": "voice",
      "name": "flower",
+     "weight": 1,
+     "confidence": 1
+    },
+    {
+     "kind": "voice",
+     "name": "心華",
      "weight": 1,
      "confidence": 1
     },
@@ -1665,6 +1671,18 @@
      "name": "空",
      "weight": 0.8,
      "confidence": 0.8
+    },
+    {
+     "kind": "tag",
+     "name": "デュエット",
+     "weight": 0.95,
+     "confidence": 0.95
+    },
+    {
+     "kind": "tag",
+     "name": "ゲーム",
+     "weight": 1,
+     "confidence": 0.95
     },
     {
      "kind": "feel",
@@ -6054,7 +6072,7 @@
    "producer": "すこっぷ",
    "title": "すれすれ",
    "year": 2024,
-   "clue": "すれ違いそうな心の距離を描く、すこっぷらしい切ないポップ",
+   "clue": "Leo/need書き下ろし。すれ違いそうな心の距離を描く、すこっぷらしい切ないポップ",
    "video": {
     "provider": "nico",
     "id": "sm43933172",
@@ -6090,6 +6108,12 @@
      "name": "ギター",
      "weight": 0.85,
      "confidence": 0.8
+    },
+    {
+     "kind": "tag",
+     "name": "プロセカ書下ろし",
+     "weight": 1,
+     "confidence": 0.95
     },
     {
      "kind": "feel",

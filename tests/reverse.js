@@ -88,4 +88,18 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  })()`,ctx);
  assert.equal(rockTexts.filter(t=>['ロック','バンド','ギター','バンドP'].includes(t)).length,1,'rock hints deduped to one');
  console.log('Passed: rock concept dedupe.');
+ // Vocal hints: individual voices (max 2, duet names kept) replace the
+ // inclusive multi/cast questions, and producer voice-profile hints that
+ // repeat an adopted voice are suppressed.
+ const vocalTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
+  questions=[mk('voices:レン','歌唱音源','レン',2),mk('voices:リン','歌唱音源','リン',3),mk('voices:ミク','歌唱音源','ミク',4),mk('multi','歌唱音源','2種類以上',2),mk('cast:yellow','歌唱音源','リンかレン',3),mk('cast:piapro','歌唱音源','6人の中だけ',4),mk('p:鏡音P','クリエイター','鏡音代表曲',2),mk('p:複数P','クリエイター','複数音源P',3)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(vocalTexts.includes('レン')&&vocalTexts.includes('リン'),'duet voice names both kept');
+ assert(!vocalTexts.includes('ミク'),'individual voices capped at 2');
+ assert(!vocalTexts.includes('2種類以上')&&!vocalTexts.includes('リンかレン')&&!vocalTexts.includes('6人の中だけ'),'inclusive vocal hints excluded when individual voices shown');
+ assert(!vocalTexts.includes('鏡音代表曲')&&!vocalTexts.includes('複数音源P'),'producer voice-profile hints suppressed');
+ console.log('Passed: vocal hint dedupe.');
 })().catch(e=>{console.error(e);process.exit(1)});

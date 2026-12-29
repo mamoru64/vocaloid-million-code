@@ -114,6 +114,17 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  assert(multiTexts.includes('2種類以上')&&multiTexts.includes('複数歌唱'),'inclusive multi hints kept');
  assert.equal(multiTexts.filter(t=>['レン','リン','ミク'].includes(t)).length,1,'individual voices capped at 1 for multi-singer');
  console.log('Passed: multi-singer vocal priority.');
+ // One shown voice + multi: the second voice is too rare to show
+ // (trueCount 1), so multi and cast:yellow must coexist with ミク.
+ const rareTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[],voices:['ミク','リン']}));
+  questions=[mk('voices:ミク','歌唱音源','ミク',4),mk('voices:リン','歌唱音源','リン',1),mk('multi','歌唱音源','2種類以上',2),mk('cast:yellow','歌唱音源','リンかレン',3)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(rareTexts.includes('ミク')&&rareTexts.includes('2種類以上'),'one shown voice coexists with multi');
+ assert(rareTexts.includes('リンかレン')&&!rareTexts.includes('リン'),'cast:yellow kept for unshown Rin');
+ console.log('Passed: rare second voice keeps multi/cast hints.');
  // Solo songs: individual voice first, inclusive hints excluded.
  const soloTexts=vm.runInContext(`(()=>{
   const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});

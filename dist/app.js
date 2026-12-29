@@ -121,12 +121,16 @@ function revHints(song){
   .filter(x=>x.trueCount>1&&x.trueCount<=songs.length*0.5)
   .sort((a,b)=>stage(a.q)-stage(b.q)||vocalRank(a.q)-vocalRank(b.q)||a.trueCount-b.trueCount);
  const usedKinds={},usedConcepts=new Set(),adoptedVoices=new Set();
- const hasVoice=cand.some(({q})=>q.id.startsWith('voices:'));
+ // Individual voices that will actually be shown; a rare second voice
+ // (trueCount<=1) is already filtered out of cand, so it must not cause
+ // the inclusive multi/cast hints to be dropped.
+ const shownVoices=cand.filter(({q})=>q.id.startsWith('voices:')).slice(0,multiVoice?1:2).map(({q})=>q.id.slice(7));
  const pVoice={'p:鏡音P':['リン','レン'],'p:ミクP':['ミク'],'p:GUMIP':['GUMI'],'p:flowerP':['flower'],'p:IA P':['IA'],'p:ユキP':['ユキ'],'p:テトP':['テト'],'p:LilyP':['Lily']};
  const concept=id=>({'feel:速さ感':'speed','moods:疾走':'speed','tag:高速':'speed','feel:電子感':'elec','genres:電子':'elec','tag:電子':'elec','genres:EDM':'elec','feel:泣き':'cry','moods:切ない':'cry','moods:感動':'cry','moods:切実':'cry','feel:物語性':'story','tag:物語':'story','feel:明るさ':'bright','moods:爽快':'bright','moods:かわいい':'bright','feel:ライブ熱':'live','tag:コール':'live','tag:拳':'live','tag:合唱':'live','tag:大サビ':'live','genres:和風':'wafu','tag:和風':'wafu','tag:初期':'era','genres:ロック':'rock','tag:ロック':'rock','tag:バンド':'rock','tag:ギター':'rock','p:バンドP':'rock'}[id]||(/^nico:/.test(id)?'nico':/^era:/.test(id)?'era':undefined));
  for(const {q} of cand){
   const c=concept(q.id);if(c&&usedConcepts.has(c))continue;
-  if(!multiVoice&&hasVoice&&(q.id==='multi'||q.id.startsWith('cast:')||q.id==='tag:複数歌唱'||q.id==='tag:デュエット'))continue;
+  if((q.id==='multi'||q.id==='tag:複数歌唱'||q.id==='tag:デュエット')&&shownVoices.length>=2)continue;
+  if(!multiVoice&&shownVoices.length&&q.id.startsWith('cast:'))continue;
   if(multiVoice&&q.id.startsWith('voices:')&&adoptedVoices.size>=1)continue;
   if(pVoice[q.id]&&pVoice[q.id].some(v=>adoptedVoices.has(v)))continue;
   if(q.id==='p:複数P'&&(multiVoice||adoptedVoices.size>=2))continue;

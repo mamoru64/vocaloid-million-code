@@ -42,3 +42,9 @@ assert.equal(rank(few,[{q:clue,answer:'yes'}])[0].song.title,'青空');
 assert.equal(rank(few,[{q:clue,answer:'no'}]).at(-1).song.title,'青空');
 assert.equal(rank(few,[{q:clue,answer:'yes'}],['1']).at(-1).p,0);
 console.log('Passed: script types and year bounds, sparse clues, missing labels and exclusions.');
+// 光景想像型の言い換え（2026-12-30）: 判定属性を直接聞く文言であること
+const wording={'tag:大サビ':'最後のサビで一段ギアが上がる盛り上がりがある？','tag:合唱':'みんなで同じメロディを歌う、合唱パートがある曲？','tag:コール':'曲の合間にみんなで叫ぶ、決まった掛け声がある？','tag:低音':'ベースやキックの低音が前面に出ている曲？'};
+for(const [id,text] of Object.entries(wording))assert.equal(q(id).text,text,id);
+for(const id of ['tag:拳','tag:跳ね','tag:静寂','tag:弾幕'])assert(!/想像できる|客席|スピーカーで|ペンライトを振るより/.test(q(id).text),id+' must not ask to imagine a live scene');
+assert.notEqual(q('tag:合唱').text,q('tag:コール').text,'合唱とコールは区別できる文言');
+console.log('Passed: scene-imagination wording rewritten to judged properties.');

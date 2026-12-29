@@ -58,15 +58,27 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  assert(!hintTexts.includes('速い'),'feel cap drops the third feel hint');
  assert(hintTexts.includes('疾走'),'skipped hint must not consume its concept');
  console.log('Passed: concept registered only for adopted hints.');
- // Nico/era hints are one concept: 初期 tag, nico culture and era must not repeat.
+ // tag:初期 and era are one concept; nico culture is a separate concept (max 1).
+ // So 黎明期 blocks 2009年以前, but a nico hint still shows alongside it.
  const nicoTexts=vm.runInContext(`(()=>{
   const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
   songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
   questions=[mk('tag:初期','楽曲の特徴','黎明期',2),mk('nico:comments','ニコニコ文化','コメント1万',3),mk('nico:legend','ニコニコ文化','ミリオン',4),mk('era:pre2010','年代','2009年以前',5)];
   return revHints(songs[0]).map(h=>h.text);
  })()`,ctx);
- assert.equal(nicoTexts.filter(t=>['黎明期','コメント1万','ミリオン','2009年以前'].includes(t)).length,1,'nico/era hints deduped to one');
- console.log('Passed: nico/era concept dedupe.');
+ assert(nicoTexts.includes('黎明期')&&nicoTexts.includes('コメント1万'),'era-frame and nico-frame hints coexist');
+ assert(!nicoTexts.includes('ミリオン'),'second nico hint deduped');
+ assert(!nicoTexts.includes('2009年以前'),'era hint deduped against tag:初期');
+ console.log('Passed: tag:初期/era dedupe, nico separate.');
+ // A 2020s song: nico million (reception) and post2020 era (年代) must both show.
+ const modernTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'',tags:[]}));
+  questions=[mk('nico:legend','ニコニコ文化','ミリオン',2),mk('era:post2020','年代','2020年以降',3)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(modernTexts.includes('ミリオン')&&modernTexts.includes('2020年以降'),'nico million and post2020 era coexist');
+ console.log('Passed: nico culture and modern era coexist.');
  // Rock hints are one concept: genre/tag/producer must not repeat.
  const rockTexts=vm.runInContext(`(()=>{
   const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "2026-12-29-fix-empurple-kokuhaku",
+  "corrections": [
+    {
+      "target": {
+        "producer": "はるまきごはん",
+        "title": "エンパープル"
+      },
+      "expect": {
+        "year": 2024,
+        "video": {
+          "provider": "youtube",
+          "id": "InZ7GOU-CQ8",
+          "source": "https://www.youtube.com/watch?v=InZ7GOU-CQ8"
+        }
+      },
+      "removeAttributes": [
+        {
+          "kind": "voice",
+          "name": "テト"
+        }
+      ],
+      "reason": "本番に voice=ミク＋テト で登録されているが、作者MVは初音ミク版で、テト歌唱の一次資料はない。PR #58 レビュー指摘により、属性補完バッチからはテトを外し、本番の既存誤登録はこの訂正差分で削除する。同一作者の他曲（ぽかぽかの星）は voice=ミクのみで同種の誤りなし（2026-12-29 01:06スナップショット確認）。",
+      "sources": [
+        "https://www.youtube.com/watch?v=InZ7GOU-CQ8"
+      ]
+    },
+    {
+      "target": {
+        "producer": "内緒のピアス",
+        "title": "告白"
+      },
+      "expect": {
+        "year": 2026,
+        "video": {
+          "provider": "nico",
+          "id": "sm46091306",
+          "source": "https://www.nicovideo.jp/watch/sm46091306"
+        },
+        "clue": "プロセカ収録曲で、オルゴールとピアノに乗せて重い愛を告げる"
+      },
+      "set": {
+        "clue": "25時、ナイトコードで。への書き下ろし曲で、オルゴールとピアノに乗せて重い愛を告げる"
+      },
+      "reason": "現行clueは「プロセカ収録曲」と単なる収録曲のように書かれているが、配信クレジットでは25時、ナイトコードで。への書き下ろし。プロセカ書下ろしタグは本番に登録済み（2026-12-29 01:06スナップショット id 3061、weight 1 / confidence 1）のためタグ追加はせず、誤clueのみ訂正する。PR #58 レビュー指摘対応。",
+      "sources": [
+        "https://linkco.re/UqrNyr4M?lang=ja"
+      ]
+    }
+  ]
+}

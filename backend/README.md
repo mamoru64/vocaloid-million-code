@@ -43,7 +43,7 @@ npx wrangler deploy
 ```
 
 デプロイ後、`dist/config.js` の `MILLION_CODE_API` に Workers の URL を設定すると
-フロントが API からデータを取得する（未設定・取得失敗時は従来 TSV にフォールバック）。
+フロントが API からデータを取得する。D1の日次上限到達時は午前9時ごろ（日本時間）の再訪を案内する。
 
 ## ローカル検証
 

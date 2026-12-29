@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const {parseSongs,makeQuestions,rank,nextQuestion,isLockedQuestion,latestLocks,effectiveHistory}=require('../dist/engine.js');
-const songs=parseSongs(fs.readFileSync(path.join(__dirname,'../dist/song-data.tsv'),'utf8'));
+const songs=parseSongs(fs.readFileSync(path.join(__dirname,'fixtures/catalog-baseline.tsv'),'utf8'));
 const qs=makeQuestions(songs),q=id=>qs.find(x=>x.id===id);
 const eras=qs.filter(x=>x.id.startsWith('era:'));
 const modern={q:q('era:post2020'),answer:'yes'};

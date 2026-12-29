@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const engine=require(process.argv[2]||'../dist/engine.js');
 const {parseSongs,makeQuestions,rank,nextQuestion}=engine;
-const songs=parseSongs(fs.readFileSync(__dirname+'/../dist/song-data.tsv','utf8'));
+const songs=parseSongs(fs.readFileSync(__dirname+'/fixtures/catalog-baseline.tsv','utf8'));
 function play(list,qs,i,skip){
  const history=[];
  for(;;){

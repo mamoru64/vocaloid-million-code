@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert/strict');
 const {parseSongs,makeQuestions,rank,nextQuestion}=require('../dist/engine.js');
-const songs=parseSongs(fs.readFileSync(require('path').join(__dirname,'../dist/song-data.tsv'),'utf8')), qs=makeQuestions(songs);
+const songs=parseSongs(fs.readFileSync(require('path').join(__dirname,'fixtures/catalog-baseline.tsv'),'utf8')), qs=makeQuestions(songs);
 assert.equal(new Set(songs.map(s=>s.producer+'|'+s.title)).size,songs.length);
 assert(songs.every(s=>s.year>=2007&&s.year<=2026&&s.voices.length));
 const counts={}, cache=new Map();

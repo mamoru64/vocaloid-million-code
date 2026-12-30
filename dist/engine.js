@@ -1,6 +1,21 @@
 'use strict';
 const split = s => s ? s.split(',').map(x=>x.trim()).filter(Boolean) : [];
 const DEF = {
+  '日常':'日々の暮らしや身近な出来事が題材に出てくる？',
+  '花':'花が歌詞やMVで印象的なモチーフになってる？',
+  '死':'生と死、あるいは死別が曲のテーマとして描かれてる？',
+  '宗教':'宗教や信仰にまつわるモチーフが出てくる？',
+  '猫':'猫が歌詞やMVで印象的に登場する？',
+  '春':'春や桜、新しい季節の訪れを感じる曲？',
+  '仕事':'仕事や働くことが題材になってる？',
+  'お金':'お金、富、貧しさが歌詞や世界観に関わる？',
+  '犯罪':'犯罪や事件が歌詞やMVの題材になってる？',
+  '酒':'お酒や酔いが歌詞や世界観に出てくる？',
+  'クリスマス':'クリスマスを題材にした曲？',
+  'リメイク':'以前発表された曲を、新しい音源やアレンジで作り直した作品？',
+  '中華風':'中国風の音階や楽器、モチーフを感じる曲？',
+  'デスボイス':'唸るようなデスボイスが印象的な曲？',
+  'プロセカ収録曲':'書き下ろし・プロセカNEXT採用とは別に、既存曲や公募採用としてプロセカに収録された曲？',
  'マジミラ書下ろし':'マジカルミライのテーマソングとして書き下ろされた曲？',
  'マジミラグランプリ':'マジカルミライ楽曲コンテストのグランプリ曲？',
  'マジミラ過去公演曲':'マジカルミライの過去公演で披露されたことがある曲？',
@@ -119,7 +134,7 @@ function makeQuestions(songs) {
  cats('voices','歌唱音源',v=> '歌唱に'+({ミク:'初音ミク',リン:'鏡音リン',レン:'鏡音レン',ルカ:'巡音ルカ',テト:'重音テト',flower:'v flower',人間:'人間の声',複数:'複数の音源'}[v]||v)+'が使われていますか？',1.15);
  cats('genres','音楽性',g=>(g==='電子'?'電子音楽':g)+'の要素を強く感じる曲ですか？',0.72);
  cats('moods','音楽性',m=>({恋愛:'恋愛がテーマの曲ですか？',疾走:'テンポが速く、疾走感が強い曲ですか？',切ない:'聴くとどこか切なさや物悲しさを感じる曲ですか？',不穏:'不穏でダークな雰囲気が強いですか？',かわいい:'かわいらしい印象の曲ですか？',風刺:'皮肉や社会風刺が感じられますか？',爽快:'清々しさや爽快感のある曲ですか？',切実:'心の痛みや切実さが伝わる曲ですか？',奇妙:'奇妙さや中毒性が強い曲ですか？',感動:'胸が熱くなる感動的な曲ですか？',壮大:'スケールの大きな壮大さを感じる曲ですか？'}[m]||m+'な雰囲気ですか？'),0.7);
- Object.entries(DEF).forEach(([tag,q])=>add('tag:'+tag, ['拳','合唱','大サビ','低音','静寂'].includes(tag)?'ライブの熱気':['弾幕','ダンス','ネットミーム'].includes(tag)?'ニコニコ文化':['マジミラテーマ','プロセカ書下ろし','雪ミク','ゲーム','アニメ','CM','企業企画','ボカコレ1位','ボカコレ上位','コール','ダンス','ネットミーム','マジミラ書下ろし','マジミラグランプリ','マジミラ過去公演曲','ミクエキスポ','ジャパンツアー','プロセカ記念楽曲','プロセカNEXT'].includes(tag)?'公演・文化':'楽曲の特徴',q,s=>tag==='ジャズ'&&s.genres.includes(tag)?true:s.tags.length?s.tags.includes(tag):null,['マジミラテーマ','プロセカ書下ろし','ボカコレ1位','ボカコレ上位','カゲプロ','雪ミク','マジミラ書下ろし','マジミラグランプリ','ミクエキスポ','プロセカ記念楽曲'].includes(tag)?1.08:0.7));
+ Object.entries(DEF).forEach(([tag,q])=>add('tag:'+tag, ['拳','合唱','大サビ','低音','静寂'].includes(tag)?'ライブの熱気':['弾幕','ダンス','ネットミーム'].includes(tag)?'ニコニコ文化':['マジミラテーマ','プロセカ書下ろし','プロセカ収録曲','雪ミク','ゲーム','アニメ','CM','企業企画','ボカコレ1位','ボカコレ上位','コール','ダンス','ネットミーム','マジミラ書下ろし','マジミラグランプリ','マジミラ過去公演曲','ミクエキスポ','ジャパンツアー','プロセカ記念楽曲','プロセカNEXT'].includes(tag)?'公演・文化':'楽曲の特徴',q,s=>tag==='ジャズ'&&s.genres.includes(tag)?true:s.tags.length?s.tags.includes(tag):null,['マジミラテーマ','プロセカ書下ろし','ボカコレ1位','ボカコレ上位','カゲプロ','雪ミク','マジミラ書下ろし','マジミラグランプリ','ミクエキスポ','プロセカ記念楽曲'].includes(tag)?1.08:0.7));
  // Dynamic tags added by analysis (not in DEF) also become questions.
  const tagCounts={}; songs.forEach(s=>s.tags.forEach(t=>tagCounts[t]=(tagCounts[t]||0)+1));
  Object.entries(tagCounts).forEach(([tag,count])=>{
@@ -254,19 +269,20 @@ function makeOpening(recent=[],random=Math.random){
  };
  const pools=[
   ['voices:ミク','multi','cast:piapro','cast:yellow'],
-  ['era:post2020','era:2010-14','era:2015-19'],
-  ['genres:ロック','genres:EDM','moods:疾走','moods:切ない','moods:不穏','moods:爽快'],
-  ['tag:バンド','tag:電子','tag:物語','tag:高速','tag:ピアノ','tag:ギター'],
-  ['tag:拳','tag:コール','tag:合唱','tag:大サビ']
+  ['era:post2020','era:2010-14','era:2015-19','era:pre2010'],
+  ['genres:ロック','genres:EDM','genres:バラード','moods:疾走','moods:切ない','moods:不穏','moods:爽快','moods:奇妙','moods:かわいい','moods:風刺','moods:感動','moods:恋愛'],
+  ['tag:バンド','tag:電子','tag:物語','tag:高速','tag:ピアノ','tag:ギター','tag:日常','tag:ダンス','tag:会話','tag:静寂'],
+  ['tag:拳','tag:コール','tag:合唱','tag:大サビ','tag:歌い分け','tag:跳ね'],
+  ['feel:明るさ','feel:重さ','feel:速さ感','feel:物語性','feel:ライブ熱','feel:電子感','feel:泣き','feel:不思議さ']
  ];
- const order=shuffle([0,1,2,3,4]);
+ const order=shuffle(pools.map((_,i)=>i));
  const first=order.findIndex(k=>pools[k].some(id=>!recent.includes(id)));
  if(first>0)[order[0],order[first]]=[order[first],order[0]];
  const ids=order.map(k=>{
   const options=shuffle(pools[k]);
   return options.find(id=>!recent.includes(id))||options[0];
  });
- return {ids,seed:Math.floor(random()*4294967296)};
+ return {ids,seed:Math.floor(random()*4294967296),recent:recent.slice(0,9)};
 }
 function openingBias(plan,step,id){
  let h=plan.seed^step;
@@ -277,7 +293,7 @@ function openingBias(plan,step,id){
 function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
  const used=new Set(history.map(h=>h.q.id)); const step=history.length; const locks=latestLocks(history);
  // Information gain + diversity; start with broad signals and creator trends.
- let best=null,bestScore=-1;
+ let best=null,bestScore=-1,bestFresh=null,bestFreshScore=-1;
  const prev=history.at(-1)?.q.kind;
  const mass=new Float64Array(ranking.length);
  for(const r of ranking)mass[r.index]=r.p;
@@ -316,7 +332,7 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
  const lastVocal=history.lastIndexOf(vocals.at(-1));
  const lastDate=history.lastIndexOf(dates.at(-1));
  const locked=new Map();
- const music=q=>/^(nico:|tag:|moods:|genres:|live:|fan:)/.test(q.id);
+ const music=q=>/^(nico:|tag:|moods:|genres:|feel:|live:|fan:)/.test(q.id);
  const musicCount=history.filter(h=>music(h.q)).length;
  const lastMusic=history.findLastIndex(h=>music(h.q));
  const invite=step>=2&&step-lastMusic>=3&&musicCount<3;
@@ -325,6 +341,22 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
  const profiles=history.filter(h=>h.q.id.startsWith('p:')).length;
  const skippedListening=history.some(h=>h.answer==="unknown"&&/^(tag|moods|genres):/.test(h.q.id));
  const facts=history.filter(h=>h.q.id.startsWith('fact:')).length;
+ // Cool down closely related questions, even when their displayed kinds differ.
+ const families=[
+  ['genres:ロック','tag:バンド','tag:ギター','p:バンドP'],
+  ['genres:EDM','genres:電子','tag:電子','feel:電子感','p:電子P'],
+  ['moods:疾走','feel:速さ感','tag:高速','p:高速P'],
+  ['tag:物語','feel:物語性','p:物語P','tag:シリーズ'],
+  ['moods:切ない','moods:切実','feel:泣き'],
+  ['moods:爽快','feel:明るさ'],
+  ['moods:奇妙','feel:不思議さ'],
+  ['tag:拳','tag:コール','tag:合唱','feel:ライブ熱','tag:大サビ'],
+  ['tag:ジャズ','p:ジャズP','tag:跳ね']
+ ];
+ const familyOf=id=>families.findIndex(f=>f.includes(id));
+ const recentFamilies=history.slice(-3).map(h=>familyOf(h.q.id)).filter(i=>i>=0);
+ const kindCounts=new Map();
+ for(const h of history)kindCounts.set(h.q.kind,(kindCounts.get(h.q.kind)||0)+1);
 
 
  for(const q of questions){
@@ -382,16 +414,18 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
   const p=yes/known;
   const entropy=-p*Math.log2(p)-(1-p)*Math.log2(1-p);
   const fan=/^(nico:|fan:|motif:|cast:|upload:|live:|tag:)/.test(q.id);
-  const priority=fan?1.52:q.kind==='クリエイター'?.84:q.kind==='タイトル'?.63:q.kind==='ディープな手がかり'?2:1;
-  const variety=prev===q.kind?.56:1;
+  const priority=fan?(['公演・文化','ライブの熱気'].includes(q.kind)?1.9:1.35):q.id.startsWith('feel:')?1.75:q.kind==='クリエイター'?.84:q.kind==='タイトル'?.63:q.kind==='ディープな手がかり'?2:1;
+  const relatedFamily=familyOf(q.id);
+   const related=relatedFamily>=0&&recentFamilies.includes(relatedFamily);
+   const variety=(prev===q.kind?.56:1)*(related?.36:1)/Math.sqrt(1+.18*(kindCounts.get(q.kind)||0));
   const familiarity=1/(1+.45*(unknownKinds.get(q.kind)||0));
   const fallback=letter?.49:fine?.84:q.id.startsWith('length:')?.68:1;
   // Keep eligibility and answer locks above all opening preferences.
   const listening=opening&&step<7
-   ? openingBias(opening,step,q.id)*(opening.ids[step]===q.id&&!(skippedListening&&known<.5)&&!unknownKinds.has(q.kind)&&known>=.08?8/known:
+   ? openingBias(opening,step,q.id)*(opening.ids[step]===q.id&&!(step===0&&opening.recent?.includes(q.id))&&!(skippedListening&&known<.5)&&!unknownKinds.has(q.kind)&&known>=(q.id.startsWith('feel:')?.4:.08)?5/known:
       step<3&&q.id.startsWith('nico:')?.15:music(q)&&invite?3:1)
    :step===2&&q.kind==='音楽性'?24:step===6&&q.kind==='ライブの熱気'?45:music(q)&&invite?7:1;
-  const pacing=(q.id==='tag:ジャズ'?3.2:1)*(q.id.startsWith('voices:')&&vocals.length===1?1.25:1)*(date&&dates.length?.55:1)*(vocal&&vocals.length?.8:1);
+  const pacing=(q.id.startsWith('voices:')&&vocals.length===1?1.25:1)*(date&&dates.length?.55:1)*(vocal&&vocals.length?.8:1);
   // Detective style: ichika = qualitative/core, miku = numeric/mechanical, kaito = balanced.
   const qualitative=/^(feel:|moods:|genres:|tag:|fact:|fan:|live:|p:)/.test(q.id);
   const numeric=/^(era:|since:|title:|nico:|voices:|cast:|multi$|alias:)/.test(q.id);
@@ -399,7 +433,11 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
     :style==='note'?(numeric?1.8:qualitative?.6:1):1;
   const score=pacing*entropy*known*priority*variety*(.65+.35*q.weight)*fallback*familiarity*listening*styleBias;
   if(score>bestScore){best=q;bestScore=score;}
+   if(step===0&&opening?.recent&&!opening.recent.includes(q.id)&&score>bestFreshScore){bestFresh=q;bestFreshScore=score;}
  }
+ // A saved opening can refer to an attribute not present in this catalogue.
+ // Prefer a fresh, still informative question rather than repeating yesterday's first.
+ if(bestFresh&&bestFreshScore>=bestScore*.25)best=bestFresh;
  // Explicitly signal a rare reconsideration rather than silently asking
  // another conflicting era/identity question.
  if(best&&locks[exclusiveFamily(best)]){

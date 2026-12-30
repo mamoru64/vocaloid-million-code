@@ -4,6 +4,7 @@ on:
     paths:
       - 'dist/**'
       - 'tests/ui-mock.cjs'
+      - 'tests/opening.js'
       - '.github/workflows/ui-mock.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +32,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Check question diversity and opening behavior
+        run: node tests/opening.js
       - run: npm install --no-save --ignore-scripts playwright@1.58.2
       - name: Run with runner browser or Playwright Chromium
         run: |

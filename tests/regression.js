@@ -68,7 +68,8 @@ for(const [id,titles] of Object.entries({
 assert.notEqual(q('tag:合唱').text,q('tag:コール').text,'合唱とコールは区別できる文言');
 console.log('Passed: concise wording and existing real-song positive examples.');
 // Clue-derived questions are positive-only: confirmed tag/explicit phrase
-// = true, explicit participation-only = false, other/no clue = null.
+// = true, explicitly negated clue = false, participation-only/other/no
+// clue = null (unknown, never NO).
 const clueSongs=parseSongs([
  'P|入賞曲A|2024|ミク|||ボカコレ1位|',
  'P|入賞曲B|2024|ミク||||ボカコレ2024冬で入賞した曲',
@@ -83,20 +84,35 @@ const clueSongs=parseSongs([
  'P|企画曲|2024|ミク||||企業とのコラボ企画曲',
  'P|披露曲|2024|ミク||||周年イベントで披露された曲',
  'P|言及曲|2024|ミク||||Project DIVAの話題で言及された曲',
+ 'P|入賞なし曲|2024|ミク||||コンテストに応募したが入賞できなかった',
+ 'P|明示なし曲|2024|ミク||||投稿祭は入賞なし',
+ 'P|テーマ曲A|2024|ミク|||マジミラテーマ|',
+ 'P|テーマ曲B|2024|ミク||||作品の主題歌として作られた曲',
+ 'P|テーマ曲C|2024|ミク|||雪ミク|',
+ 'P|落選曲|2024|ミク||||イベントのテーマ曲には選ばれなかった曲',
+ 'P|関連曲|2024|ミク|||ミクエキスポ|',
+ 'P|候補曲|2024|ミク||||テーマ曲候補だった曲',
 ].join('\n'));
 const cqs=makeQuestions(clueSongs),cq=id=>cqs.find(x=>x.id===id);
 const contest=cq('clue:contest');
 assert(contest,'clue:contest exists');
-assert.deepEqual([0,1,2,3,4,5,6].map(i=>contest.values[i]),
- [true,true,true,false,false,null,null],
- 'prize/participation-only/other/no-clue are distinguished');
+assert.match(contest.text,/公募.*採用/,'プロセカNEXT (公募採用) is included in the wording');
+assert.deepEqual([0,1,2,3,4,5,6,13,14].map(i=>contest.values[i]),
+ [true,true,true,null,null,null,null,false,false],
+ 'prize/participation-only/other/no-clue/explicit-no are distinguished');
 const yesRank=rank(clueSongs,[{q:contest,answer:'yes'}]);
 assert(['入賞曲A','入賞曲B','入賞曲C'].includes(yesRank[0].song.title),'YES lifts confirmed');
 const pOf=(r,t)=>r.find(x=>x.song.title===t).p;
-assert(pOf(yesRank,'記載なし曲')>pOf(yesRank,'足んないわ'),'unknown is not treated as NO on YES');
+assert(pOf(yesRank,'記載なし曲')>pOf(yesRank,'入賞なし曲'),'unknown is not treated as NO on YES');
+assert(pOf(yesRank,'足んないわ')===pOf(yesRank,'記載なし曲'),'participation-only is unknown, same as no clue');
 assert(pOf(yesRank,'記載なし曲')>0.01,'unknown keeps plausible mass on YES');
 const noRank=rank(clueSongs,[{q:contest,answer:'no'}]);
 assert(pOf(noRank,'記載なし曲')>pOf(noRank,'入賞曲A'),'NO only penalizes confirmed');
+const theme=cq('clue:theme');
+assert(theme,'clue:theme exists');
+assert.deepEqual([15,16,17,18,19,20].map(i=>theme.values[i]),
+ [true,true,true,false,null,null],
+ 'theme tag/explicit phrase, negated, ミクエキスポ related, candidate are distinguished');
 assert.equal(cq('clue:collab').values[10],null,'コラボ企画 is not 合作');
 assert(!cq('clue:anniv')||cq('clue:anniv').values[11]===null,'周年イベントで披露 is not 周年記念曲');
 assert(!cq('clue:diva')||cq('clue:diva').values[12]===null,'DIVAへの言及 is not DIVA収録');

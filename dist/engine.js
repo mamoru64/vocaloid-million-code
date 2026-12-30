@@ -158,35 +158,44 @@ function makeQuestions(songs) {
    record('fact:'+clues.get(s.clue),'ディープな手がかり',s.prompt||'「'+s.clue.replaceAll(s.title,'この曲')+'」って聞いて、あの曲だ！ ってなる？',i,1.4);
   }
  });
- // Clue-derived questions are positive-only (sparse): a song is true only
- // when an existing confirmed tag or an explicit clue phrase establishes
- // it, false only on an explicit non-match (e.g. contest participation
- // with no prize), and null (unknown) otherwise. A bare keyword mention
- // (ボカコレ参加, コラボ企画, 周年イベントで披露, DIVAへの言及) never
- // confirms the asked property. rank()/nextQuestion() treat null as
- // neutral, unlike fact: questions whose non-listed songs are false.
+ // Clue-derived questions are positive-only (sparse): true only when an
+ // existing confirmed tag or an explicit clue phrase establishes it,
+ // false only on an explicitly negated clue (入賞なし/入賞できなかった/
+ // テーマ曲には選ばれなかった etc.), and null (unknown) otherwise.
+ // Participation-only mentions (ボカコレ2024冬ルーキー曲) say nothing
+ // about prizes, so they stay null, never false. Bare keyword mentions
+ // (コラボ企画, 周年イベントで披露, DIVAへの言及) and broad tags that
+ // also cover related songs (ミクエキスポ = テーマソングや関連曲) never
+ // confirm the asked property. Negated phrases must not match trueRe.
+ // rank()/nextQuestion() treat null as neutral, unlike fact: questions.
  const CLUE_Q=[
+  // [id, kind, text, confirmedTags, trueRe, explicitNoRe, blockRe]
   ['theme','公演・文化','何かの作品やイベントのテーマ曲・主題歌として作られた曲？',
-   ['マジミラテーマ','マジミラ書下ろし','雪ミク','ミクエキスポ'],
-   /(テーマ曲|テーマソング|主題歌)/,/候補|応募/],
-  ['contest','公演・文化','コンテストや投稿祭で入賞・上位に入った曲？',
+   ['マジミラテーマ','マジミラ書下ろし','雪ミク'],
+   /(テーマ曲|テーマソング|主題歌)/,
+   /(テーマ曲|テーマソング|主題歌)[^。]{0,12}(ではない|じゃな|選ばれなかった|採用されなかった|にならなかった)/,
+   /(テーマ曲|テーマソング|主題歌)(候補|に応募)/],
+  ['contest','公演・文化','コンテストや投稿祭、公募で入賞・上位・採用された曲？',
    ['ボカコレ1位','ボカコレ上位','マジミラグランプリ','プロセカNEXT'],
    /(入賞|優勝|グランプリ|受賞|上位入賞|TOP100で[123]位)/,
-   /(ボカコレ|投稿祭|コンテスト)[^。]*(参加|ルーキー曲|応募)/],
+   /(入賞|優勝|受賞|上位)[^。]{0,12}(なし|できなかった|しなかった|には至らなかった|を逃した)/,null],
   ['collab','楽曲の特徴','別のクリエイターとの合作曲？',
-   ['合作'],/(合作|共同制作)/,null],
+   ['合作'],/(合作|共同制作)/,/(合作|共同制作)[^。]{0,8}(ではない|じゃな)/,null],
   ['motif','楽曲の特徴','童話や神話、文学作品がモチーフになっている曲？',
-   [],/(童話|昔話|神話|文学作品|小説)[^。]{0,24}モチーフ|モチーフ[^。]{0,24}(童話|昔話|神話|文学|小説)/,null],
+   [],/(童話|昔話|神話|文学作品|小説)[^。]{0,24}モチーフ|モチーフ[^。]{0,24}(童話|昔話|神話|文学|小説)/,
+   /モチーフ[^。]{0,12}(ではない|じゃな|にしていない)/,null],
   ['anniv','公演・文化','周年や記念のために作られた曲？',
-   ['プロセカ記念楽曲'],/(記念楽曲|記念曲|周年のために(書き下ろ|制作|作ら))/,null],
+   ['プロセカ記念楽曲'],/(記念楽曲|記念曲|周年のために(書き下ろ|制作|作ら))/,
+   /(記念楽曲|記念曲)[^。]{0,12}(ではない|じゃな)/,null],
   ['diva','公演・文化','Project DIVAシリーズに収録された曲？',
-   [],/DIVA[^。]{0,20}収録|収録[^。]{0,20}DIVA/i,null],
+   [],/DIVA[^。]{0,20}収録|収録[^。]{0,20}DIVA/i,
+   /DIVA[^。]{0,20}(未収録|収録されていない|収録されなかった)/i,null],
  ];
  const sparsePostings=new Map();
  songs.forEach((s,i)=>{
-  for(const [id,kind,text,tags,trueRe,nonRe] of CLUE_Q){
-   const confirmed=tags.some(t=>s.tags.includes(t))||(s.clue&&trueRe.test(s.clue)&&!(id==='theme'&&nonRe.test(s.clue)));
-   const explicitNo=!confirmed&&id==='contest'&&s.clue&&nonRe.test(s.clue);
+  for(const [id,kind,text,tags,trueRe,noRe,blockRe] of CLUE_Q){
+   const explicitNo=!!(s.clue&&noRe.test(s.clue));
+   const confirmed=tags.some(t=>s.tags.includes(t))||(!explicitNo&&s.clue&&trueRe.test(s.clue)&&!(blockRe&&blockRe.test(s.clue)));
    if(!confirmed&&!explicitNo)continue;
    if(!sparsePostings.has(id))sparsePostings.set(id,{id:'clue:'+id,kind,text:casual(text),weight:0.85,sparse:true,indices:new Set(),falseIndices:new Set()});
    sparsePostings.get(id)[confirmed?'indices':'falseIndices'].add(i);

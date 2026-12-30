@@ -42,28 +42,15 @@ assert.equal(rank(few,[{q:clue,answer:'yes'}])[0].song.title,'青空');
 assert.equal(rank(few,[{q:clue,answer:'no'}]).at(-1).song.title,'青空');
 assert.equal(rank(few,[{q:clue,answer:'yes'}],['1']).at(-1).p,0);
 console.log('Passed: script types and year bounds, sparse clues, missing labels and exclusions.');
-// Wording describes the existing attribute without changing its positive set.
-const wording={
- 'tag:大サビ':'最後のサビで一段ギアが上がる盛り上がりがある？',
- 'tag:拳':'サビや盛り上がる場面で、拳を突き上げたくなる曲？',
- 'tag:合唱':'ライブで観客も一緒にメロディを歌いたくなるパートがある？',
- 'tag:コール':'曲に合わせてみんなで入れる、決まった掛け声がある？',
- 'tag:跳ね':'リズムが跳ねていて、思わず身体でリズムを取りたくなる曲？',
- 'tag:低音':'ベースやキックの低音が前面に出ている曲？',
- 'tag:静寂':'静かな入りや、音がすっと引く間が印象的な曲？',
- 'tag:弾幕':'ニコ動で特定の場面にコメントが一斉に流れ、画面を埋める曲？'
-};
+// 光景想像型の言い換え（2026-12-30）: 判定属性を直接聞く文言であること
+const wording={'tag:大サビ':'最後のサビで一段ギアが上がる盛り上がりがある？','tag:合唱':'みんなで一緒にメロディを歌う、合唱のような場面が似合う曲？','tag:コール':'みんなで叫ぶ、決まった掛け声がある？','tag:低音':'ベースやキックの低音が前面に出ている曲？'};
 for(const [id,text] of Object.entries(wording))assert.equal(q(id).text,text,id);
-few[0].weights={'feel:ライブ熱':1};few[1].weights={'feel:ライブ熱':-1};
-assert.equal(makeQuestions(few).find(x=>x.id==='feel:ライブ熱').text,'ライブでみんなが盛り上がれる、熱量の高い曲？');
-for(const [id,titles] of Object.entries({
- 'tag:合唱':['Tell Your World','メルト'],
- 'tag:拳':['千本桜','アルカリレットウセイ'],
- 'tag:弾幕':['初音ミクの消失'],
- 'tag:コール':['太陽系デスコ']
-}))for(const title of titles){
- const idx=songs.findIndex(s=>s.title===title);
- assert(idx>=0&&q(id).values[idx]===true,id+' example '+title);
-}
+for(const id of ['tag:拳','tag:跳ね','tag:静寂','tag:弾幕'])assert(!/想像できる|客席|スピーカーで|ペンライトを振るより/.test(q(id).text),id+' must not ask to imagine a live scene');
 assert.notEqual(q('tag:合唱').text,q('tag:コール').text,'合唱とコールは区別できる文言');
-console.log('Passed: concise wording and existing real-song positive examples.');
+console.log('Passed: scene-imagination wording rewritten to judged properties.');
+// 正解集合を狭めないこと（2026-12-30再レビュー）: Tell Your World/メルト（合唱）、千本桜/アルカリレットウセイ（拳）、初音ミクの消失（弾幕）、太陽系デスコ（コール）が該当する文言
+assert(!/合唱パート/.test(q('tag:合唱').text),'合唱は原曲の歌唱編成に限定しない');
+assert(!/重いビート|叫ぶようなサビ/.test(q('tag:拳').text),'拳は重いビートと叫ぶサビを両方要求しない');
+assert(!/同じ言葉の繰り返し/.test(q('tag:弾幕').text),'弾幕は歌詞の繰り返しを必須にしない');
+assert(!/曲の合間/.test(q('tag:コール').text),'コールはサビ中の掛け声も含む');
+console.log('Passed: wording does not narrow the judged tag sets.');

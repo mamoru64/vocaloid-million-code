@@ -67,3 +67,75 @@ for(const [id,titles] of Object.entries({
 }
 assert.notEqual(q('tag:合唱').text,q('tag:コール').text,'合唱とコールは区別できる文言');
 console.log('Passed: concise wording and existing real-song positive examples.');
+// Clue-derived questions are positive-only: confirmed tag/explicit phrase
+// = true, explicitly negated clue = false, participation-only/other/no
+// clue = null (unknown, never NO).
+const clueSongs=parseSongs([
+ 'P|入賞曲A|2024|ミク|||ボカコレ1位|',
+ 'P|入賞曲B|2024|ミク||||ボカコレ2024冬で入賞した曲',
+ 'P|入賞曲C|2024|ミク|||プロセカNEXT|',
+ 'P|足んないわ|2024|ミク||||ボカコレ2024冬ルーキー曲',
+ 'P|トロンプルイユ|2024|ミク||||ボカコレ2024冬ルーキー曲',
+ 'P|別の記載曲|2024|ミク||||冬の曲',
+ 'P|記載なし曲|2024|ミク||||',
+ 'P|合作曲A|2024|ミク|||合作|',
+ 'P|合作曲B|2024|ミク||||別のPとの合作曲',
+ 'P|合作曲C|2024|ミク|||合作|',
+ 'P|企画曲|2024|ミク||||企業とのコラボ企画曲',
+ 'P|披露曲|2024|ミク||||周年イベントで披露された曲',
+ 'P|言及曲|2024|ミク||||Project DIVAの話題で言及された曲',
+ 'P|入賞なし曲|2024|ミク||||コンテストに応募したが入賞できなかった',
+ 'P|明示なし曲|2024|ミク||||投稿祭は入賞なし',
+ 'P|テーマ曲A|2024|ミク|||マジミラテーマ|',
+ 'P|テーマ曲B|2024|ミク||||作品の主題歌として作られた曲',
+ 'P|テーマ曲C|2024|ミク|||雪ミク|',
+ 'P|落選曲|2024|ミク||||イベントのテーマ曲には選ばれなかった曲',
+ 'P|関連曲|2024|ミク|||ミクエキスポ|',
+ 'P|候補曲|2024|ミク||||テーマ曲候補だった曲',
+ '柊マグネタイト|テトリス|2024|テト||||テトリスのテーマ曲として知られる民謡の旋律を用いる',
+ 'P|合作否定曲|2024|ミク||||合作ではなく一人で作った曲',
+ 'P|グランプリ未達曲|2024|ミク||||投稿祭に応募したがグランプリには届かなかった',
+ 'P|モチーフ否定曲|2024|ミク||||神話はモチーフではなく、実体験を基にした',
+ 'P|周年否定曲|2024|ミク||||周年のために作られたわけではない',
+ 'P|DIVA見送り曲|2024|ミク||||Project DIVAへの収録は見送られた',
+ 'P|DIVA未収録曲|2024|ミク||||未収録のままProject DIVAが終了した',
+].join('\n'));
+const cqs=makeQuestions(clueSongs),cq=id=>cqs.find(x=>x.id===id);
+const contest=cq('clue:contest');
+assert(contest,'clue:contest exists');
+assert.match(contest.text,/公募.*採用/,'プロセカNEXT (公募採用) is included in the wording');
+assert.deepEqual([0,1,2,3,4,5,6,13,14].map(i=>contest.values[i]),
+ [true,true,true,null,null,null,null,false,false],
+ 'prize/participation-only/other/no-clue/explicit-no are distinguished');
+const yesRank=rank(clueSongs,[{q:contest,answer:'yes'}]);
+assert(['入賞曲A','入賞曲B','入賞曲C'].includes(yesRank[0].song.title),'YES lifts confirmed');
+const pOf=(r,t)=>r.find(x=>x.song.title===t).p;
+assert(pOf(yesRank,'記載なし曲')>pOf(yesRank,'入賞なし曲'),'unknown is not treated as NO on YES');
+assert(pOf(yesRank,'足んないわ')===pOf(yesRank,'記載なし曲'),'participation-only is unknown, same as no clue');
+assert(pOf(yesRank,'記載なし曲')>0.01,'unknown keeps plausible mass on YES');
+const noRank=rank(clueSongs,[{q:contest,answer:'no'}]);
+assert(pOf(noRank,'記載なし曲')>pOf(noRank,'入賞曲A'),'NO only penalizes confirmed');
+const theme=cq('clue:theme');
+assert(theme,'clue:theme exists');
+assert.deepEqual([15,16,17,18,19,20].map(i=>theme.values[i]),
+ [true,true,true,false,null,null],
+ 'theme tag/explicit phrase, negated, ミクエキスポ related, candidate are distinguished');
+assert.equal(cq('clue:collab').values[10],null,'コラボ企画 is not 合作');
+// Pseudo-affirmative negations must never become YES on any enabled axis,
+// and a quoted theme melody is not this song being a theme song.
+assert.equal(theme.values[21],null,'テトリス: quoting the Tetris theme melody is not being a theme song');
+assert.notEqual(cq('clue:collab').values[22],true,'合作ではなく一人で作った曲 is not 合作');
+assert.notEqual(contest.values[23],true,'グランプリには届かなかった is not a prize');
+// Axes without confirmed tags / 3+ confirmed songs stay disabled instead
+// of guessing from free text, whatever the clue says.
+for(const id of ['clue:motif','clue:anniv','clue:diva'])
+ assert.equal(cq(id),undefined,id+' is not enabled from ambiguous free text');
+// Real fixture: テトリス must not be clue:theme, and every enabled
+// sparse axis has at least 3 confirmed songs.
+const tetris=songs.findIndex(x=>x.title==='テトリス');
+assert(tetris>=0&&q('clue:theme').values[tetris]===null,'fixture テトリス is clue:theme null');
+for(const sq of qs.filter(x=>x.sparse))
+ assert(sq.indices.size>=3,sq.id+' has 3+ confirmed songs in fixture');
+const uniform=clueSongs.map((song,index)=>({song,index,p:1/clueSongs.length}));
+assert.equal(nextQuestion([contest],uniform,[])?.id,'clue:contest','sparse question is selectable by positive gain');
+console.log('Passed: clue questions are positive-only (true/false/null) with neutral unknowns.');

@@ -92,6 +92,13 @@ const clueSongs=parseSongs([
  'P|落選曲|2024|ミク||||イベントのテーマ曲には選ばれなかった曲',
  'P|関連曲|2024|ミク|||ミクエキスポ|',
  'P|候補曲|2024|ミク||||テーマ曲候補だった曲',
+ '柊マグネタイト|テトリス|2024|テト||||テトリスのテーマ曲として知られる民謡の旋律を用いる',
+ 'P|合作否定曲|2024|ミク||||合作ではなく一人で作った曲',
+ 'P|グランプリ未達曲|2024|ミク||||投稿祭に応募したがグランプリには届かなかった',
+ 'P|モチーフ否定曲|2024|ミク||||神話はモチーフではなく、実体験を基にした',
+ 'P|周年否定曲|2024|ミク||||周年のために作られたわけではない',
+ 'P|DIVA見送り曲|2024|ミク||||Project DIVAへの収録は見送られた',
+ 'P|DIVA未収録曲|2024|ミク||||未収録のままProject DIVAが終了した',
 ].join('\n'));
 const cqs=makeQuestions(clueSongs),cq=id=>cqs.find(x=>x.id===id);
 const contest=cq('clue:contest');
@@ -114,8 +121,21 @@ assert.deepEqual([15,16,17,18,19,20].map(i=>theme.values[i]),
  [true,true,true,false,null,null],
  'theme tag/explicit phrase, negated, ミクエキスポ related, candidate are distinguished');
 assert.equal(cq('clue:collab').values[10],null,'コラボ企画 is not 合作');
-assert(!cq('clue:anniv')||cq('clue:anniv').values[11]===null,'周年イベントで披露 is not 周年記念曲');
-assert(!cq('clue:diva')||cq('clue:diva').values[12]===null,'DIVAへの言及 is not DIVA収録');
+// Pseudo-affirmative negations must never become YES on any enabled axis,
+// and a quoted theme melody is not this song being a theme song.
+assert.equal(theme.values[21],null,'テトリス: quoting the Tetris theme melody is not being a theme song');
+assert.notEqual(cq('clue:collab').values[22],true,'合作ではなく一人で作った曲 is not 合作');
+assert.notEqual(contest.values[23],true,'グランプリには届かなかった is not a prize');
+// Axes without confirmed tags / 3+ confirmed songs stay disabled instead
+// of guessing from free text, whatever the clue says.
+for(const id of ['clue:motif','clue:anniv','clue:diva'])
+ assert.equal(cq(id),undefined,id+' is not enabled from ambiguous free text');
+// Real fixture: テトリス must not be clue:theme, and every enabled
+// sparse axis has at least 3 confirmed songs.
+const tetris=songs.findIndex(x=>x.title==='テトリス');
+assert(tetris>=0&&q('clue:theme').values[tetris]===null,'fixture テトリス is clue:theme null');
+for(const sq of qs.filter(x=>x.sparse))
+ assert(sq.indices.size>=3,sq.id+' has 3+ confirmed songs in fixture');
 const uniform=clueSongs.map((song,index)=>({song,index,p:1/clueSongs.length}));
 assert.equal(nextQuestion([contest],uniform,[])?.id,'clue:contest','sparse question is selectable by positive gain');
 console.log('Passed: clue questions are positive-only (true/false/null) with neutral unknowns.');

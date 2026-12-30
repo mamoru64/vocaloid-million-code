@@ -159,37 +159,36 @@ function makeQuestions(songs) {
   }
  });
  // Clue-derived questions are positive-only (sparse): true only when an
- // existing confirmed tag or an explicit clue phrase establishes it,
- // false only on an explicitly negated clue (入賞なし/入賞できなかった/
- // テーマ曲には選ばれなかった etc.), and null (unknown) otherwise.
- // Participation-only mentions (ボカコレ2024冬ルーキー曲) say nothing
- // about prizes, so they stay null, never false. Bare keyword mentions
- // (コラボ企画, 周年イベントで披露, DIVAへの言及) and broad tags that
- // also cover related songs (ミクエキスポ = テーマソングや関連曲) never
- // confirm the asked property. Negated phrases must not match trueRe.
- // rank()/nextQuestion() treat null as neutral, unlike fact: questions.
+ // existing confirmed tag or a high-confidence affirmative clue phrase
+ // about this song itself establishes it, false only on an explicitly
+ // negated clue, and null (unknown) otherwise. Ambiguous free text falls
+ // to null rather than accumulating negation patterns: a quoted theme
+ // melody (テトリスのテーマ曲として知られる民謡の旋律を用いる), a
+ // participation-only mention (ボカコレ2024冬ルーキー曲), bare keyword
+ // mentions (コラボ企画, 周年イベントで披露, DIVAへの言及) and broad tags
+ // that also cover related songs (ミクエキスポ = テーマソングや関連曲)
+ // never confirm the asked property. Axes without a confirmed tag and
+ // at least 3 confirmed songs (motif/anniv/diva) are not enabled at all
+ // until dedicated confirmed attributes exist. rank()/nextQuestion()
+ // treat null as neutral, unlike fact: questions.
  const CLUE_Q=[
   // [id, kind, text, confirmedTags, trueRe, explicitNoRe, blockRe]
+  // trueRe requires the theme word to predicate this song (〜のテーマ曲
+  // at a clause end, or テーマ曲として作られた/に選ばれた), so quoting
+  // another work's theme melody does not match.
   ['theme','公演・文化','何かの作品やイベントのテーマ曲・主題歌として作られた曲？',
    ['マジミラテーマ','マジミラ書下ろし','雪ミク'],
-   /(テーマ曲|テーマソング|主題歌)/,
-   /(テーマ曲|テーマソング|主題歌)[^。]{0,12}(ではない|じゃな|選ばれなかった|採用されなかった|にならなかった)/,
-   /(テーマ曲|テーマソング|主題歌)(候補|に応募)/],
+   /(テーマ曲|テーマソング|主題歌)(として(作られた|書き下ろされた|制作された|生まれた)(曲|作品)?|に(選ばれた|採用された)|です|である)?([。、で]|$)/,
+   /(テーマ曲|テーマソング|主題歌)[^。]{0,12}(ではない|ではなく|じゃな|選ばれなかった|採用されなかった|にならなかった)/,
+   /(テーマ曲|テーマソング|主題歌)(候補|に応募)|版が[^。]{0,12}(テーマ曲|テーマソング|主題歌)/],
   ['contest','公演・文化','コンテストや投稿祭、公募で入賞・上位・採用された曲？',
    ['ボカコレ1位','ボカコレ上位','マジミラグランプリ','プロセカNEXT'],
-   /(入賞|優勝|グランプリ|受賞|上位入賞|TOP100で[123]位)/,
-   /(入賞|優勝|受賞|上位)[^。]{0,12}(なし|できなかった|しなかった|には至らなかった|を逃した)/,null],
+   /(入賞(した|を果たした)|優勝(した|曲)?([。、]|$)|グランプリ(受賞|獲得|に輝いた)|受賞(した|曲)|上位入賞|TOP100で[123]位|(コンテスト|公募)(で)?採用(された)?)/,
+   /(入賞|優勝|受賞|グランプリ|上位)[^。]{0,12}(なし|できなかった|しなかった|には届かなかった|には至らなかった|を逃した)/,null],
   ['collab','楽曲の特徴','別のクリエイターとの合作曲？',
-   ['合作'],/(合作|共同制作)/,/(合作|共同制作)[^。]{0,8}(ではない|じゃな)/,null],
-  ['motif','楽曲の特徴','童話や神話、文学作品がモチーフになっている曲？',
-   [],/(童話|昔話|神話|文学作品|小説)[^。]{0,24}モチーフ|モチーフ[^。]{0,24}(童話|昔話|神話|文学|小説)/,
-   /モチーフ[^。]{0,12}(ではない|じゃな|にしていない)/,null],
-  ['anniv','公演・文化','周年や記念のために作られた曲？',
-   ['プロセカ記念楽曲'],/(記念楽曲|記念曲|周年のために(書き下ろ|制作|作ら))/,
-   /(記念楽曲|記念曲)[^。]{0,12}(ではない|じゃな)/,null],
-  ['diva','公演・文化','Project DIVAシリーズに収録された曲？',
-   [],/DIVA[^。]{0,20}収録|収録[^。]{0,20}DIVA/i,
-   /DIVA[^。]{0,20}(未収録|収録されていない|収録されなかった)/i,null],
+   ['合作'],
+   /(との(合作|共同制作)|合作(曲|作品)|共同制作(した|された|曲)|海外合作)/,
+   /(合作|共同制作)[^。]{0,8}(ではない|ではなく|じゃな)/,null],
  ];
  const sparsePostings=new Map();
  songs.forEach((s,i)=>{

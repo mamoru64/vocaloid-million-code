@@ -158,6 +158,17 @@ function makeQuestions(songs) {
    record('fact:'+clues.get(s.clue),'ディープな手がかり',s.prompt||'「'+s.clue.replaceAll(s.title,'この曲')+'」って聞いて、あの曲だ！ ってなる？',i,1.4);
   }
  });
+ const CLUE_Q=[
+  ['theme','公演・文化','何かの作品やイベントのテーマ曲・主題歌として作られた曲？',/テーマ曲|テーマソング|主題歌|オープニングテーマ|エンディングテーマ/],
+  ['contest','公演・文化','コンテストや投稿祭で入賞・上位に入った曲？',/コンテスト|グランプリ|投稿祭|ボカコレ|入賞|優勝/],
+  ['collab','楽曲の特徴','別のクリエイターとの合作・コラボ曲？',/合作|コラボ|共同制作/],
+  ['motif','楽曲の特徴','童話や神話、文学作品がモチーフになっている曲？',/童話|昔話|神話|古典|文学|小説/],
+  ['anniv','公演・文化','周年や記念のために作られた曲？',/周年|記念楽曲|記念曲/],
+  ['diva','公演・文化','Project DIVAシリーズに収録された曲？',/Project DIVA|DIVA/],
+ ];
+ songs.forEach((s,i)=>{ if(!s.clue)return;
+  for(const [id,kind,text,re] of CLUE_Q) if(re.test(s.clue))record('clue:'+id,kind,text,i,0.85);
+ });
  for(const q of postings.values()){
   if(q.indices.size===songs.length)continue;
   q.values=new Proxy({}, {get:(_,i)=>typeof i==='string'&&/^\d+$/.test(i)?q.indices.has(Number(i)):undefined});

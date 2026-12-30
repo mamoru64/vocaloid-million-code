@@ -67,3 +67,39 @@ for(const [id,titles] of Object.entries({
 }
 assert.notEqual(q('tag:合唱').text,q('tag:コール').text,'合唱とコールは区別できる文言');
 console.log('Passed: concise wording and existing real-song positive examples.');
+// Clue-derived questions are positive-only: confirmed tag/explicit phrase
+// = true, explicit participation-only = false, other/no clue = null.
+const clueSongs=parseSongs([
+ 'P|入賞曲A|2024|ミク|||ボカコレ1位|',
+ 'P|入賞曲B|2024|ミク||||ボカコレ2024冬で入賞した曲',
+ 'P|入賞曲C|2024|ミク|||プロセカNEXT|',
+ 'P|足んないわ|2024|ミク||||ボカコレ2024冬ルーキー曲',
+ 'P|トロンプルイユ|2024|ミク||||ボカコレ2024冬ルーキー曲',
+ 'P|別の記載曲|2024|ミク||||冬の曲',
+ 'P|記載なし曲|2024|ミク||||',
+ 'P|合作曲A|2024|ミク|||合作|',
+ 'P|合作曲B|2024|ミク||||別のPとの合作曲',
+ 'P|合作曲C|2024|ミク|||合作|',
+ 'P|企画曲|2024|ミク||||企業とのコラボ企画曲',
+ 'P|披露曲|2024|ミク||||周年イベントで披露された曲',
+ 'P|言及曲|2024|ミク||||Project DIVAの話題で言及された曲',
+].join('\n'));
+const cqs=makeQuestions(clueSongs),cq=id=>cqs.find(x=>x.id===id);
+const contest=cq('clue:contest');
+assert(contest,'clue:contest exists');
+assert.deepEqual([0,1,2,3,4,5,6].map(i=>contest.values[i]),
+ [true,true,true,false,false,null,null],
+ 'prize/participation-only/other/no-clue are distinguished');
+const yesRank=rank(clueSongs,[{q:contest,answer:'yes'}]);
+assert(['入賞曲A','入賞曲B','入賞曲C'].includes(yesRank[0].song.title),'YES lifts confirmed');
+const pOf=(r,t)=>r.find(x=>x.song.title===t).p;
+assert(pOf(yesRank,'記載なし曲')>pOf(yesRank,'足んないわ'),'unknown is not treated as NO on YES');
+assert(pOf(yesRank,'記載なし曲')>0.01,'unknown keeps plausible mass on YES');
+const noRank=rank(clueSongs,[{q:contest,answer:'no'}]);
+assert(pOf(noRank,'記載なし曲')>pOf(noRank,'入賞曲A'),'NO only penalizes confirmed');
+assert.equal(cq('clue:collab').values[10],null,'コラボ企画 is not 合作');
+assert(!cq('clue:anniv')||cq('clue:anniv').values[11]===null,'周年イベントで披露 is not 周年記念曲');
+assert(!cq('clue:diva')||cq('clue:diva').values[12]===null,'DIVAへの言及 is not DIVA収録');
+const uniform=clueSongs.map((song,index)=>({song,index,p:1/clueSongs.length}));
+assert.equal(nextQuestion([contest],uniform,[])?.id,'clue:contest','sparse question is selectable by positive gain');
+console.log('Passed: clue questions are positive-only (true/false/null) with neutral unknowns.');

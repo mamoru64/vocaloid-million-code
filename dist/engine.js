@@ -158,17 +158,45 @@ function makeQuestions(songs) {
    record('fact:'+clues.get(s.clue),'ディープな手がかり',s.prompt||'「'+s.clue.replaceAll(s.title,'この曲')+'」って聞いて、あの曲だ！ ってなる？',i,1.4);
   }
  });
+ // Clue-derived questions are positive-only (sparse): a song is true only
+ // when an existing confirmed tag or an explicit clue phrase establishes
+ // it, false only on an explicit non-match (e.g. contest participation
+ // with no prize), and null (unknown) otherwise. A bare keyword mention
+ // (ボカコレ参加, コラボ企画, 周年イベントで披露, DIVAへの言及) never
+ // confirms the asked property. rank()/nextQuestion() treat null as
+ // neutral, unlike fact: questions whose non-listed songs are false.
  const CLUE_Q=[
-  ['theme','公演・文化','何かの作品やイベントのテーマ曲・主題歌として作られた曲？',/テーマ曲|テーマソング|主題歌|オープニングテーマ|エンディングテーマ/],
-  ['contest','公演・文化','コンテストや投稿祭で入賞・上位に入った曲？',/コンテスト|グランプリ|投稿祭|ボカコレ|入賞|優勝/],
-  ['collab','楽曲の特徴','別のクリエイターとの合作・コラボ曲？',/合作|コラボ|共同制作/],
-  ['motif','楽曲の特徴','童話や神話、文学作品がモチーフになっている曲？',/童話|昔話|神話|古典|文学|小説/],
-  ['anniv','公演・文化','周年や記念のために作られた曲？',/周年|記念楽曲|記念曲/],
-  ['diva','公演・文化','Project DIVAシリーズに収録された曲？',/Project DIVA|DIVA/],
+  ['theme','公演・文化','何かの作品やイベントのテーマ曲・主題歌として作られた曲？',
+   ['マジミラテーマ','マジミラ書下ろし','雪ミク','ミクエキスポ'],
+   /(テーマ曲|テーマソング|主題歌)/,/候補|応募/],
+  ['contest','公演・文化','コンテストや投稿祭で入賞・上位に入った曲？',
+   ['ボカコレ1位','ボカコレ上位','マジミラグランプリ','プロセカNEXT'],
+   /(入賞|優勝|グランプリ|受賞|上位入賞|TOP100で[123]位)/,
+   /(ボカコレ|投稿祭|コンテスト)[^。]*(参加|ルーキー曲|応募)/],
+  ['collab','楽曲の特徴','別のクリエイターとの合作曲？',
+   ['合作'],/(合作|共同制作)/,null],
+  ['motif','楽曲の特徴','童話や神話、文学作品がモチーフになっている曲？',
+   [],/(童話|昔話|神話|文学作品|小説)[^。]{0,24}モチーフ|モチーフ[^。]{0,24}(童話|昔話|神話|文学|小説)/,null],
+  ['anniv','公演・文化','周年や記念のために作られた曲？',
+   ['プロセカ記念楽曲'],/(記念楽曲|記念曲|周年のために(書き下ろ|制作|作ら))/,null],
+  ['diva','公演・文化','Project DIVAシリーズに収録された曲？',
+   [],/DIVA[^。]{0,20}収録|収録[^。]{0,20}DIVA/i,null],
  ];
- songs.forEach((s,i)=>{ if(!s.clue)return;
-  for(const [id,kind,text,re] of CLUE_Q) if(re.test(s.clue))record('clue:'+id,kind,text,i,0.85);
+ const sparsePostings=new Map();
+ songs.forEach((s,i)=>{
+  for(const [id,kind,text,tags,trueRe,nonRe] of CLUE_Q){
+   const confirmed=tags.some(t=>s.tags.includes(t))||(s.clue&&trueRe.test(s.clue)&&!(id==='theme'&&nonRe.test(s.clue)));
+   const explicitNo=!confirmed&&id==='contest'&&s.clue&&nonRe.test(s.clue);
+   if(!confirmed&&!explicitNo)continue;
+   if(!sparsePostings.has(id))sparsePostings.set(id,{id:'clue:'+id,kind,text:casual(text),weight:0.85,sparse:true,indices:new Set(),falseIndices:new Set()});
+   sparsePostings.get(id)[confirmed?'indices':'falseIndices'].add(i);
+  }
  });
+ for(const q of sparsePostings.values()){
+  if(q.indices.size<3||q.indices.size===songs.length)continue;
+  q.values=new Proxy({}, {get:(_,i)=>typeof i==='string'&&/^\d+$/.test(i)?(q.indices.has(Number(i))?true:q.falseIndices.has(Number(i))?false:null):undefined});
+  questions.push(q);
+ }
  for(const q of postings.values()){
   if(q.indices.size===songs.length)continue;
   q.values=new Proxy({}, {get:(_,i)=>typeof i==='string'&&/^\d+$/.test(i)?q.indices.has(Number(i)):undefined});
@@ -238,6 +266,11 @@ function rank(songs,history,excluded=[]) {
   const base=q.weight*Math.log(Math.max(.025,1-a.truth));
   const yes=q.weight*Math.log(Math.max(.025,a.truth))-base;
   const missing=q.weight*Math.log(.5)-base;
+  if(q.sparse){ // null is neutral: only confirmed/explicit rows move, relative to the missing baseline
+   for(const i of q.indices)scores[i]+=yes-missing;
+   for(const i of q.falseIndices)scores[i]+=-missing;
+   continue;
+  }
   if(q.indices){for(const i of q.indices)scores[i]+=yes;continue}
   for(let i=0;i<scores.length;i++)scores[i]+=q.values[i]===null?missing:q.values[i]?yes:0;
  }
@@ -380,7 +413,10 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
   if(q.id.startsWith('fact:')&&(facts>=2||prev===q.kind))continue;
   if(q.id.startsWith('alias:')&&step<3)continue;
   let yes=0,no=0;
-  if(q.indices){
+  if(q.sparse){
+   for(const index of q.indices)yes+=mass[index];
+   for(const index of q.falseIndices)no+=mass[index];
+  }else if(q.indices){
    for(const index of q.indices)yes+=mass[index];
    no=1-yes;
   }else{
@@ -389,9 +425,24 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
     else if(q.values[i]===false)no+=mass[i];
    }
   }
-  const known=yes+no;if(known<.05||yes<.001||no<.001)continue;
-  const p=yes/known;
-  const entropy=-p*Math.log2(p)-(1-p)*Math.log2(1-p);
+  let known=yes+no;
+  if(q.sparse){
+   // Positive-only gain: unknown rows are neither YES nor NO evidence.
+   // Assume unknowns carry the confirmed prevalence, so a YES answer
+   // still concentrates mass on confirmed songs; discount by how much
+   // of the ranking is actually confirmed/explicit.
+   const prevalence=q.indices.size/Math.max(1,ranking.length);
+   const unknown=Math.max(0,1-known);
+   const pEff=yes+prevalence*unknown;
+   if(yes<.001||pEff>=.999)continue;
+   known=yes+no+unknown*prevalence;
+   if(known<.01)continue;
+   var entropy=(-pEff*Math.log2(pEff)-(1-pEff)*Math.log2(1-pEff))*(yes+no+unknown*.25);
+  }else{
+   if(known<.05||yes<.001||no<.001)continue;
+   const p=yes/known;
+   var entropy=-p*Math.log2(p)-(1-p)*Math.log2(1-p);
+  }
   const fan=/^(nico:|fan:|motif:|cast:|upload:|live:|tag:)/.test(q.id);
   const priority=fan?1.52:q.kind==='クリエイター'?.84:q.kind==='タイトル'?.63:q.kind==='ディープな手がかり'?2:1;
   const variety=prev===q.kind?.56:1;

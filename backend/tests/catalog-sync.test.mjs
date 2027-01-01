@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { batches, corrections, validate, validateCorrection, plan, planCorrections,
-  sql, correctionSql, verify, verifyCorrections } from '../scripts/catalog-sync.mjs';
+  sql, correctionSql, verify, verifyCorrections, resolveBatches, checkSupersededLedger, assertPreviewNoConflicts } from '../scripts/catalog-sync.mjs';
 
 const b=batches().find(x=>x.b.id==='2026-12-26-pr-17').b;
 const missing={producer:'山本',title:'デロスサントス',year:null,clue:'',video_provider:null,video_id:null,source:null};
@@ -129,4 +129,38 @@ test('correction apply renames, removes only named attributes, and is repeatable
   run();
   assert.deepEqual(rows(),first);
   db.close();
+});
+
+test('unapplied rejected batch is superseded only by a strict identical subset',()=>{
+  const original={b:structuredClone(b),digest:'a'.repeat(64)};
+  const replacement={b:{version:2,id:'2027-01-02-test-replacement',
+    supersedes:{id:original.b.id,digest:original.digest},songs:original.b.songs.slice(1)},digest:'b'.repeat(64)};
+  const entries=resolveBatches([original,replacement]);
+  assert.deepEqual(entries,[replacement]);
+  checkSupersededLedger(entries,new Map());
+  checkSupersededLedger(entries,new Map([[replacement.b.id,replacement.digest]]));
+  assert.throws(()=>checkSupersededLedger(entries,new Map([[original.b.id,original.digest]])),/Cannot supersede an applied/);
+  for(const change of [
+    x=>x.b.supersedes.digest='c'.repeat(64),
+    x=>x.b.supersedes.id='2027-01-02-missing',
+    x=>x.b.songs=original.b.songs,
+    x=>{x.b.songs=structuredClone(x.b.songs);x.b.songs[0].attributes[0].weight=0.5;},
+  ]) {const invalid=structuredClone(replacement);change(invalid);
+    assert.throws(()=>resolveBatches([original,invalid]));}
+  const duplicate=structuredClone(replacement);duplicate.b.id='2027-01-02-duplicate';
+  assert.throws(()=>resolveBatches([original,replacement,duplicate]),/Multiple replacements/);
+});
+
+test('actual #79 replacement retains 62 rows and leaves corrected songs untouched',()=>{
+  const replacement=batches().find(x=>x.b.id==='2027-01-02-fix-negi-feel-conflicts').b;
+  assert.equal(replacement.songs.length,62);
+  assert.equal(replacement.songs.flatMap(s=>s.attributes).filter(a=>a.kind==='feel').length,266);
+  assert(!batches().some(x=>x.b.id===replacement.supersedes.id));
+  const original=JSON.parse(readFileSync(new URL('../../catalog/changes/'+replacement.supersedes.id+'.json',import.meta.url),'utf8'));
+  const corrected=fix.corrections.map(c=>({...c.target,...c.set,year:c.expect.year,video_provider:c.expect.video.provider,video_id:c.expect.video.id,source:c.expect.video.source,attributes:[]}));
+  const denied=plan(original,corrected).filter(x=>x.operation==='conflict');
+  assert.equal(denied.length,3);
+  assert(!plan(replacement,corrected).some(x=>x.operation==='conflict'));
+  assert.throws(()=>assertPreviewNoConflicts(denied,'target'),/Catalog preview conflict/);
+  assert.doesNotThrow(()=>assertPreviewNoConflicts(plan(replacement,corrected),'target'));
 });

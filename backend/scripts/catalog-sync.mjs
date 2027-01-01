@@ -296,8 +296,50 @@ function loadManifests(dir,validateFn) {
   });
 }
 
+// A rejected, unapplied batch can be superseded by an append-only subset.
+// Match the original file digest and records exactly; no silent rewrite or
+// deletion of applied data is permitted.
+export function validateReplacement(b) {
+  check(exact(b,['version','id','supersedes','songs']) && b.version===2 &&
+    exact(b.supersedes,['id','digest']) && validId(b.supersedes.id) &&
+    b.supersedes.id!==b.id && typeof b.supersedes.digest==='string' && /^[0-9a-f]{64}$/.test(b.supersedes.digest),
+    'Invalid replacement manifest');
+  validate({version:1,id:b.id,songs:b.songs});
+  return b;
+}
+
+export function resolveBatches(entries) {
+  const byId=new Map(entries.map(e=>[e.b.id,e]));
+  check(byId.size===entries.length,'Duplicate batch ID');
+  const superseded=new Set();
+  for(const {b} of entries) if(b.version===2) {
+    validateReplacement(b);
+    const {id,digest}=b.supersedes, original=byId.get(id);
+    check(original && original.b.version===1 && original.digest===digest,
+      'Replacement original missing or digest mismatch: '+id);
+    check(!superseded.has(id),'Multiple replacements for '+id);
+    check(b.songs.length<original.b.songs.length &&
+      b.songs.every(s=>original.b.songs.some(o=>JSON.stringify(o)===JSON.stringify(s))),
+      'Replacement must be a strict, unchanged subset: '+id);
+    superseded.add(id);
+  }
+  return entries.filter(e=>!superseded.has(e.b.id));
+}
+
+export function assertPreviewNoConflicts(ops,id) {
+  if(id) {
+    const conflicts=ops.filter(x=>x.operation==='conflict');
+    check(!conflicts.length,'Catalog preview conflict: '+JSON.stringify(conflicts));
+  }
+}
+
+export function checkSupersededLedger(entries,ledger) {
+  for(const {b} of entries) if(b.version===2)
+    check(!ledger.has(b.supersedes.id),'Cannot supersede an applied manifest: '+b.supersedes.id);
+}
+
 export function batches() {
-  return loadManifests(catalog,validate);
+  return resolveBatches(loadManifests(catalog,b=>b.version===2?validateReplacement(b):validate(b)));
 }
 
 export function corrections() {
@@ -345,10 +387,12 @@ async function main() {
     const rows=await publicRows();
     let found=false;
     for(const {b} of entries) if(!id || b.id===id) {
-      found=true; console.log(b.id,JSON.stringify(plan(b,rows)));
+      found=true; const ops=plan(b,rows); console.log(b.id,JSON.stringify(ops));
+      assertPreviewNoConflicts(ops,id);
     }
     for(const {b} of fixes) if(!id || b.id===id) {
-      found=true; console.log(b.id,JSON.stringify(planCorrections(b,rows)));
+      found=true; const ops=planCorrections(b,rows); console.log(b.id,JSON.stringify(ops));
+      assertPreviewNoConflicts(ops,id);
     }
     check(found,'Unknown manifest');
     return;
@@ -365,6 +409,10 @@ async function main() {
   await query('CREATE TABLE IF NOT EXISTS catalog_corrections (id TEXT PRIMARY KEY, digest TEXT NOT NULL, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)');
   const ledger=new Map((await query('SELECT id,digest FROM catalog_imports')).map(r=>[r.id,r.digest]));
   const fixLedger=new Map((await query('SELECT id,digest FROM catalog_corrections')).map(r=>[r.id,r.digest]));
+  // Reject a replacement of an already-applied batch before any data writes.
+  checkSupersededLedger(entries,ledger);
+  for(const {b} of entries) if(b.version===2 && !ledger.has(b.id))
+    console.log(b.supersedes.id+': unapplied batch superseded by '+b.id);
 
   // Corrections run before additions so that later additions can reference the
   // corrected key. A correction target must already exist in production;

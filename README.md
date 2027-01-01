@@ -72,6 +72,7 @@ node --check dist/app.js
 
 ## 出典（VocaDB由来のfeel初期値）
 
-- feel属性が未評価だった65曲・285件（`catalog/changes/2027-01-01-negi-feel-init-vocadb.json`、confidence=0.35固定）は、[VocaDB](https://vocadb.net/) のタグ・ジャンル情報をfeel 8軸へ変換した推定初期値です。VocaDBのデータベース内容は Creative Commons Attribution（CC BY）で提供されており、出典としてここにリンクを明記します（利用条件: https://wiki.vocadb.net/docs/license ）。
+- feel属性が未評価だった62曲・266件（`catalog/changes/2027-01-02-fix-negi-feel-conflicts.json`、confidence=0.35固定）は、[VocaDB](https://vocadb.net/) のタグ・ジャンル情報をfeel 8軸へ変換した推定初期値です。VocaDBのデータベース内容は Creative Commons Attribution（CC BY）で提供されており、出典としてここにリンクを明記します（利用条件: https://wiki.vocadb.net/docs/license ）。
+- 元の65曲バッチは #79 の本番同期で書込み前に停止しました。3曲は #20 で既に訂正・評価済みのため除外し、元ファイルを保持したまま未適用バッチの置換差分を追加しました。
 - 同定は動画ID（ニコニコsm ID／YouTube ID）の完全一致のみで、タグ名そのものは転載せず変換結果の重みのみを登録しています。変換は、雰囲気・ジャンル・楽器・テーマに意味が取れるタグだけを軸ごとの正負スコアに対応付け、重み = tanh(スコア合計/3.5) を ±0.6 で頭打ちし、|重み| >= 0.28 の軸だけを登録する形です。根拠が無い軸は省略し、0で埋めていません。
 - 推定値は実評価と区別し、推理では弱い証拠として扱います。confidence < 0.5 のfeelは尤度を (confidence/0.5)^2（0.35 → 0.49）で中立側へ寄せ、confidence >= 0.5 の実評価は従来どおりの強さです。曲当てモードでも推定値は確定ヒントの候補から除外します。実プレイで回答と食い違う曲は、confidence=0.35 を目印に訂正対象として拾えます。

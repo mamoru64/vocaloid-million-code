@@ -116,7 +116,11 @@ function revHints(song){
  // inclusive hints (penlight colour, several voices) come first and only
  // one individual voice is shown. Solo songs keep the individual voice.
  const vocalRank=q=>!multiVoice?0:q.id.startsWith('cast:')?0:(q.id==='multi'||q.id==='tag:複数歌唱'||q.id==='tag:デュエット')?1:q.id.startsWith('voices:')?2:0;
- const cand=questions.filter(q=>q.values[idx]===true&&!/^(fact:|title:|char:|length:|alias:|since:)/.test(q.id))
+ // Low-confidence estimates (strength < 1, e.g. VocaDB-derived feel
+ // initial values) are weak evidence in normal mode, so they must not
+ // appear as certain hints here either; confirmed attributes and
+ // questions without strengths stay eligible.
+ const cand=questions.filter(q=>q.values[idx]===true&&(q.strengths?.[idx]??1)===1&&!/^(fact:|title:|char:|length:|alias:|since:)/.test(q.id))
   .map(q=>({q,trueCount:q.indices?q.indices.size:Array.from(q.values).filter(v=>v===true).length}))
   .filter(x=>x.trueCount>1&&x.trueCount<=songs.length*0.5)
   .sort((a,b)=>stage(a.q)-stage(b.q)||vocalRank(a.q)-vocalRank(b.q)||a.trueCount-b.trueCount);

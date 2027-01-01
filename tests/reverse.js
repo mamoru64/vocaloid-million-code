@@ -126,6 +126,19 @@ console.log('Passed: reverse mode hints, round preservation, title normalization
  assert(rareTexts.includes('ミク')&&rareTexts.includes('2種類以上'),'one shown voice coexists with multi');
  assert(rareTexts.includes('リンかレン')&&!rareTexts.includes('リン'),'cast:yellow kept for unshown Rin');
  console.log('Passed: rare second voice keeps multi/cast hints.');
+ // Low-confidence estimates (strength < 1) are not certain hints:
+ // the estimated feel hint is dropped, while a confirmed feel hint,
+ // a same-concept mood hint and other hints remain.
+ const lowConfTexts=vm.runInContext(`(()=>{
+  const mk=(id,kind,text,tc,st)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc),...(st?{strengths:Array.from({length:10},()=>st)}:{})});
+  songs=Array.from({length:10},(_,i)=>({title:'曲'+i,producer:'P',clue:'手がかり',tags:[],voices:['ミク']}));
+  questions=[mk('feel:速さ感','曲の雰囲気','推定の速さ',2,0.49),mk('feel:明るさ','曲の雰囲気','確定の明るさ',3,1),mk('moods:疾走','音楽性','疾走',4),mk('voices:ミク','歌唱音源','ミク',5)];
+  return revHints(songs[0]).map(h=>h.text);
+ })()`,ctx);
+ assert(!lowConfTexts.includes('推定の速さ'),'low-confidence feel excluded from hints');
+ assert(lowConfTexts.includes('確定の明るさ')&&lowConfTexts.includes('疾走'),'confirmed feel and same-concept mood kept');
+ assert(lowConfTexts.includes('ミク')&&lowConfTexts.includes('手がかり'),'voice and clue hints kept');
+ console.log('Passed: low-confidence estimates excluded from reverse hints.');
  // Solo songs: individual voice first, inclusive hints excluded.
  const soloTexts=vm.runInContext(`(()=>{
   const mk=(id,kind,text,tc)=>({id,kind,text,values:Array.from({length:10},(_,i)=>i<tc)});

@@ -83,7 +83,7 @@ function makeQuestions(songs) {
   .replace(/みますか？/g,'む？').replace(/せますか？/g,'せる？').replace(/てますか？/g,'てる？')
   .replace(/ですか？/g,'かな？').replace(/ますか？/g,'る？')
   .replace(/ているかな？/g,'てる？').replace(/してるかな？/g,'してる？').replace(/知られてるかな？/g,'知られてる？').replace(/っている？/g,'ってる？');
- const add=(id,kind,text,fn,weight=1)=>{const values=songs.map(fn);if(values.some(x=>x===true)&&values.some(x=>x===false))questions.push({id,kind,text:casual(text),values,weight});};
+ const add=(id,kind,text,fn,weight=1,extra=null)=>{const values=songs.map(fn);if(values.some(x=>x===true)&&values.some(x=>x===false))questions.push({id,kind,text:casual(text),values,weight,...extra});};
  const stats=songs.map(s=>nicoStats[s.producer+'|'+s.title]);
  const culture=(id,text,fn)=>add('nico:'+id,'ニコニコ文化',text,(_,i)=>stats[i]?fn(...stats[i]):null,.75);
  culture('hall','ニコ動で「殿堂入り」のタグが付く10万再生を超えた曲？',v=>v>=100000);
@@ -112,10 +112,23 @@ function makeQuestions(songs) {
  // Qualitative feel axes: internal weights are numeric (-1..1),
  // questions ask in human, qualitative terms.
  const FEEL_Q={'明るさ':'聴くと元気が出る、明るい曲？','重さ':'音が重くて、ずっしり響く曲？','速さ感':'テンポの速さや疾走感を強く感じる曲？','物語性':'歌詞や世界観に、物語の広がりを感じる曲？','ライブ熱':'ライブでみんなが盛り上がれる、熱量の高い曲？','電子感':'シンセや電子音が前面に出ている曲？','泣き':'聴いていると、泣きそうになる曲？','不思議さ':'どこか不思議で、独特の世界観がある曲？'};
- Object.entries(FEEL_Q).forEach(([axis,text])=>add('feel:'+axis,'曲の雰囲気',text,s=>{
-  const w=s.weights?.['feel:'+axis];
-  return typeof w==='number'?(w>0.25?true:w<-0.25?false:null):null;
- },0.8));
+ // Low-confidence estimates (confidence < 0.5, e.g. the VocaDB-derived
+ // feel initial values at 0.35) are weak evidence, not evaluated facts:
+ // rank() shrinks their log-likelihood toward neutral by
+ // (confidence/0.5)^2 (0.35 -> 0.49), so an answer that disagrees with
+ // an estimate cannot bury the song the way a confirmed attribute
+ // would. Evaluated attributes (confidence >= 0.5, or unspecified as in
+ // the test fixtures) keep full strength, exactly as before.
+ Object.entries(FEEL_Q).forEach(([axis,text])=>{
+  const strengths=songs.map(s=>{
+   const c=s.confidences?.['feel:'+axis];
+   return typeof c==='number'&&c<0.5?Math.max(0,c/0.5)**2:1;
+  });
+  add('feel:'+axis,'曲の雰囲気',text,s=>{
+   const w=s.weights?.['feel:'+axis];
+   return typeof w==='number'?(w>0.25?true:w<-0.25?false:null):null;
+  },0.8,{strengths});
+ });
  cats('voices','歌唱音源',v=> '歌唱に'+({ミク:'初音ミク',リン:'鏡音リン',レン:'鏡音レン',ルカ:'巡音ルカ',テト:'重音テト',flower:'v flower',人間:'人間の声',複数:'複数の音源'}[v]||v)+'が使われていますか？',1.15);
  cats('genres','音楽性',g=>(g==='電子'?'電子音楽':g)+'の要素を強く感じる曲ですか？',0.72);
  cats('moods','音楽性',m=>({恋愛:'恋愛がテーマの曲ですか？',疾走:'テンポが速く、疾走感が強い曲ですか？',切ない:'聴くとどこか切なさや物悲しさを感じる曲ですか？',不穏:'不穏でダークな雰囲気が強いですか？',かわいい:'かわいらしい印象の曲ですか？',風刺:'皮肉や社会風刺が感じられますか？',爽快:'清々しさや爽快感のある曲ですか？',切実:'心の痛みや切実さが伝わる曲ですか？',奇妙:'奇妙さや中毒性が強い曲ですか？',感動:'胸が熱くなる感動的な曲ですか？',壮大:'スケールの大きな壮大さを感じる曲ですか？'}[m]||m+'な雰囲気ですか？'),0.7);
@@ -280,7 +293,13 @@ function rank(songs,history,excluded=[]) {
    continue;
   }
   if(q.indices){for(const i of q.indices)scores[i]+=yes;continue}
-  for(let i=0;i<scores.length;i++)scores[i]+=q.values[i]===null?missing:q.values[i]?yes:0;
+  for(let i=0;i<scores.length;i++){
+   const full=q.values[i]===null?missing:q.values[i]?yes:0;
+   const st=q.strengths?.[i];
+   // Weak evidence (low-confidence estimates) interpolates toward the
+   // neutral unknown score instead of counting as a confirmed yes/no.
+   scores[i]+=typeof st==='number'&&st<1?missing+st*(full-missing):full;
+  }
  }
  let max=-Infinity,sum=0;
  for(let i=0;i<scores.length;i++){
@@ -429,8 +448,10 @@ function nextQuestion(questions,ranking,history,opening=null,style='kaito') {
    no=1-yes;
   }else{
    for(let i=0;i<mass.length;i++){
-    if(q.values[i]===true)yes+=mass[i];
-    else if(q.values[i]===false)no+=mass[i];
+    // Weak-evidence rows count only partially as known yes/no mass.
+    const st=q.strengths?.[i]??1;
+    if(q.values[i]===true)yes+=mass[i]*st;
+    else if(q.values[i]===false)no+=mass[i]*st;
    }
   }
   let known=yes+no;

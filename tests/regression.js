@@ -139,3 +139,45 @@ for(const sq of qs.filter(x=>x.sparse))
 const uniform=clueSongs.map((song,index)=>({song,index,p:1/clueSongs.length}));
 assert.equal(nextQuestion([contest],uniform,[])?.id,'clue:contest','sparse question is selectable by positive gain');
 console.log('Passed: clue questions are positive-only (true/false/null) with neutral unknowns.');
+
+// Low-confidence feel estimates (confidence 0.35, e.g. VocaDB-derived
+// initial values) are weak evidence: an answer that disagrees with an
+// estimate must not bury the song like a confirmed attribute, while
+// evaluated feel (confidence >= 0.5) keeps full strength.
+const feelSongs=parseSongs([
+ 'P|実評価はい曲|2024|ミク||||',
+ 'P|推定はい曲|2024|ミク||||',
+ 'P|未評価曲|2024|ミク||||',
+ 'P|推定いいえ曲|2024|ミク||||',
+ 'P|実評価いいえ曲|2024|ミク||||',
+].join('\n'));
+feelSongs[0].weights={'feel:電子感':0.6};feelSongs[0].confidences={'feel:電子感':0.9};
+feelSongs[1].weights={'feel:電子感':0.6};feelSongs[1].confidences={'feel:電子感':0.35};
+feelSongs[3].weights={'feel:電子感':-0.52};feelSongs[3].confidences={'feel:電子感':0.35};
+feelSongs[4].weights={'feel:電子感':-0.6};feelSongs[4].confidences={'feel:電子感':0.9};
+const feelQ=makeQuestions(feelSongs).find(x=>x.id==='feel:電子感');
+assert(feelQ,'feel:電子感 exists');
+assert.deepEqual(feelQ.values,[true,true,null,false,false]);
+assert.equal(feelQ.strengths[0],1,'evaluated feel keeps full strength');
+assert(Math.abs(feelQ.strengths[1]-0.49)<1e-9,'estimate strength is (0.35/0.5)^2');
+assert.equal(feelQ.strengths[4],1,'evaluated feel keeps full strength');
+const fp=(r,t)=>r.find(x=>x.song.title===t).p;
+const feelYes=rank(feelSongs,[{q:feelQ,answer:'yes'}]);
+assert(fp(feelYes,'実評価はい曲')>fp(feelYes,'推定はい曲'),'confirmed yes outranks estimated yes');
+assert(fp(feelYes,'推定はい曲')>fp(feelYes,'未評価曲'),'estimated yes still lifts above unknown');
+assert(fp(feelYes,'未評価曲')>fp(feelYes,'推定いいえ曲'),'unknown outranks estimated no');
+assert(fp(feelYes,'推定いいえ曲')>fp(feelYes,'実評価いいえ曲'),'estimated no is penalized less than confirmed no');
+// The yes/no likelihood ratio for an estimate is shrunk toward neutral
+// (about 4x here), far below the confirmed ratio (about 19x).
+const estRatio=fp(feelYes,'推定はい曲')/fp(feelYes,'推定いいえ曲');
+const confRatio=fp(feelYes,'実評価はい曲')/fp(feelYes,'実評価いいえ曲');
+assert(estRatio>2&&estRatio<6,'estimate ratio shrunk toward neutral: '+estRatio);
+assert(confRatio>15,'confirmed ratio unchanged: '+confRatio);
+// Disagreement cases: the player answers against the estimate in either
+// direction -- the song keeps plausible mass instead of being buried as
+// a confirmed contradiction.
+assert(fp(feelYes,'推定いいえ曲')>0.05,'disagreeing estimate keeps plausible mass on yes');
+const feelNo=rank(feelSongs,[{q:feelQ,answer:'no'}]);
+assert(fp(feelNo,'推定はい曲')>fp(feelNo,'実評価はい曲'),'disagreeing estimate penalized less on no');
+assert(fp(feelNo,'推定はい曲')>0.05,'disagreeing estimate keeps plausible mass on no');
+console.log('Passed: low-confidence feel estimates are weak evidence, evaluated feel unchanged.');

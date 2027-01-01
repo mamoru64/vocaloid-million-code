@@ -1,0 +1,3190 @@
+{
+  "version": 2,
+  "id": "2027-01-02-fix-negi-feel-conflicts",
+  "supersedes": {
+    "id": "2027-01-01-negi-feel-init-vocadb",
+    "digest": "0e0417e50f6c40c3895dab64349cc828bf615fdfe123fe8db20b0f5d52c42c0b"
+  },
+  "songs": [
+    {
+      "producer": "MARETU",
+      "title": "ビノミ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43563374",
+        "source": "https://www.nicovideo.jp/watch/sm43563374"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "MIMI",
+      "title": "サイエンス",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44409858",
+        "source": "https://www.nicovideo.jp/watch/sm44409858"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "Journey",
+      "year": 2022,
+      "video": {
+        "provider": "nico",
+        "id": "sm41109077",
+        "source": "https://www.nicovideo.jp/watch/sm41109077"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "MIMI",
+      "title": "アンコールダンス",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm44755576",
+        "source": "https://www.nicovideo.jp/watch/sm44755576"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "大漠波新",
+      "title": "V.S",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm44902292",
+        "source": "https://www.nicovideo.jp/watch/sm44902292"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "カイコ",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm45571103",
+        "source": "https://www.nicovideo.jp/watch/sm45571103"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "悪ノP(mothy)",
+      "title": "赤い靴のパレード",
+      "year": 2010,
+      "video": {
+        "provider": "nico",
+        "id": "sm13141152",
+        "source": "https://www.nicovideo.jp/watch/sm13141152"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Chinozo",
+      "title": "アンチユー",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm44664829",
+        "source": "https://www.nicovideo.jp/watch/sm44664829"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "れるりり",
+      "title": "青春症候群",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm33220899",
+        "source": "https://www.nicovideo.jp/watch/sm33220899"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "halyosy",
+      "title": "ペインイレイサー",
+      "year": 2018,
+      "video": {
+        "provider": "nico",
+        "id": "sm32778528",
+        "source": "https://www.nicovideo.jp/watch/sm32778528"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "emon(Tes.)",
+      "title": "静電気。",
+      "year": 2011,
+      "video": {
+        "provider": "nico",
+        "id": "sm14584980",
+        "source": "https://www.nicovideo.jp/watch/sm14584980"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "かいりきベア",
+      "title": "ネクラチューンサーカス",
+      "year": 2026,
+      "video": {
+        "provider": "nico",
+        "id": "sm45818718",
+        "source": "https://www.nicovideo.jp/watch/sm45818718"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "ラブパラ",
+      "year": 2026,
+      "video": {
+        "provider": "nico",
+        "id": "sm46224745",
+        "source": "https://www.nicovideo.jp/watch/sm46224745"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "大漠波新",
+      "title": "ほんとうのきもち",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43889727",
+        "source": "https://www.nicovideo.jp/watch/sm43889727"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "GUMI",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "サツキ",
+      "title": "極彩色",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm43116725",
+        "source": "https://www.nicovideo.jp/watch/sm43116725"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "心華",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "歌愛ユキ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "知声",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "小春六花",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "夏色花梨",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "花隈千冬",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "れるりり",
+      "title": "美少女嫌疑",
+      "year": 2015,
+      "video": {
+        "provider": "nico",
+        "id": "sm27776780",
+        "source": "https://www.nicovideo.jp/watch/sm27776780"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "DECO*27",
+      "title": "ジェスチャ",
+      "year": 2026,
+      "video": {
+        "provider": "nico",
+        "id": "sm47087027",
+        "source": "https://www.nicovideo.jp/watch/sm47087027"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "カンザキイオリ",
+      "title": "番外",
+      "year": 2017,
+      "video": {
+        "provider": "nico",
+        "id": "sm32172328",
+        "source": "https://www.nicovideo.jp/watch/sm32172328"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "カンザキイオリ",
+      "title": "願い歌",
+      "year": 2020,
+      "video": {
+        "provider": "nico",
+        "id": "sm36742565",
+        "source": "https://www.nicovideo.jp/watch/sm36742565"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": -0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "てにをは",
+      "title": "物怪紐解草子",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm22886001",
+        "source": "https://www.nicovideo.jp/watch/sm22886001"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "れるりり",
+      "title": "レイジネスマン",
+      "year": 2021,
+      "video": {
+        "provider": "nico",
+        "id": "sm38584143",
+        "source": "https://www.nicovideo.jp/watch/sm38584143"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Noz.",
+      "title": "スノウネオン",
+      "year": 2022,
+      "video": {
+        "provider": "nico",
+        "id": "sm41566033",
+        "source": "https://www.nicovideo.jp/watch/sm41566033"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ika",
+      "title": "狛犬の双音",
+      "year": 2014,
+      "video": {
+        "provider": "nico",
+        "id": "sm24305191",
+        "source": "https://www.nicovideo.jp/watch/sm24305191"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "サツキ",
+      "title": "ヘテロディスコ",
+      "year": 2023,
+      "video": {
+        "provider": "nico",
+        "id": "sm42286008",
+        "source": "https://www.nicovideo.jp/watch/sm42286008"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ひとしずく×やま△",
+      "title": "かがみよ",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm45327179",
+        "source": "https://www.nicovideo.jp/watch/sm45327179"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "梨本うい",
+      "title": "てれびぞんび",
+      "year": 2012,
+      "video": {
+        "provider": "nico",
+        "id": "sm18153702",
+        "source": "https://www.nicovideo.jp/watch/sm18153702"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "山本",
+      "title": "デロスサントス",
+      "year": 2026,
+      "video": {
+        "provider": "nico",
+        "id": "sm45973015",
+        "source": "https://www.nicovideo.jp/watch/sm45973015"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Azari",
+      "title": "D/N/A",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm44817818",
+        "source": "https://www.nicovideo.jp/watch/sm44817818"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ",
+      "title": "みむかわナイストライ",
+      "year": 2024,
+      "video": {
+        "provider": "youtube",
+        "id": "Ljr2wMSBHqU",
+        "source": "https://www.youtube.com/watch?v=Ljr2wMSBHqU"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ずんだもん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "四国めたん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "cosMo＠暴走P",
+      "title": "コぇちっちゃ＜てゴ×ンネ",
+      "year": 2024,
+      "video": {
+        "provider": "youtube",
+        "id": "6wUqdA4SuBk",
+        "source": "https://www.youtube.com/watch?v=6wUqdA4SuBk"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "星界",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "裏命",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "狐子",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "羽累",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Giga",
+      "title": "ULTRA C",
+      "year": 2024,
+      "video": {
+        "provider": "youtube",
+        "id": "KF9Mu2gXNdI",
+        "source": "https://www.youtube.com/watch?v=KF9Mu2gXNdI"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "栗山夕璃",
+      "title": "ひゅ〜どろどろ",
+      "year": 2024,
+      "video": {
+        "provider": "youtube",
+        "id": "8D_7-jNaErg",
+        "source": "https://www.youtube.com/watch?v=8D_7-jNaErg"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "KIRA",
+      "title": "FAKE HEART",
+      "year": 2024,
+      "video": {
+        "provider": "youtube",
+        "id": "q2RQyrp6j_A",
+        "source": "https://www.youtube.com/watch?v=q2RQyrp6j_A"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "宮守文学",
+      "title": "パリィ",
+      "year": 2024,
+      "video": {
+        "provider": "youtube",
+        "id": "p9F__9fciRo",
+        "source": "https://www.youtube.com/watch?v=p9F__9fciRo"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ",
+      "title": "VOCAEND",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm45317637",
+        "source": "https://www.nicovideo.jp/watch/sm45317637"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "宮守文学",
+      "title": "main dishが足りてない",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43979857",
+        "source": "https://www.nicovideo.jp/watch/sm43979857"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "レン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ちから",
+      "title": "アカペラでやれ！！",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm44683566",
+        "source": "https://www.nicovideo.jp/watch/sm44683566"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "宮舞モカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "四国めたん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "東北きりたん",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "フリモメン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "青山龍星",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "椎乃味醂×たなか",
+      "title": "ピリオド",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43436216",
+        "source": "https://www.nicovideo.jp/watch/sm43436216"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "彼方",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "人間",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "黒うさぎ",
+      "title": "GOAT!",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm45223513",
+        "source": "https://www.nicovideo.jp/watch/sm45223513"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "人間",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "Ci flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ワヲン",
+      "title": "リプレイ",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm45951532",
+        "source": "https://www.nicovideo.jp/watch/sm45951532"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "唄音ウタ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Ruliea",
+      "title": "足んないわ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43318481",
+        "source": "https://www.nicovideo.jp/watch/sm43318481"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ゲキヤク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "阿修",
+      "title": "乖離するゲンザイ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43606350",
+        "source": "https://www.nicovideo.jp/watch/sm43606350"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "こめだわら×R Sound Design",
+      "title": "blender",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43584294",
+        "source": "https://www.nicovideo.jp/watch/sm43584294"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "MEIKO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "So's",
+      "title": "フリージア",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43751677",
+        "source": "https://www.nicovideo.jp/watch/sm43751677"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ぴーなた",
+      "title": "テトロドトキシン",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43907516",
+        "source": "https://www.nicovideo.jp/watch/sm43907516"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "テト",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "霧エクラ",
+      "title": "ウォーク・オブ・ドリーム",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43296212",
+        "source": "https://www.nicovideo.jp/watch/sm43296212"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "キュー",
+      "title": "酔いが醒めるまで",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44031738",
+        "source": "https://www.nicovideo.jp/watch/sm44031738"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Shu",
+      "title": "ステヰ_ゴヲルド",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44488093",
+        "source": "https://www.nicovideo.jp/watch/sm44488093"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "shikisai",
+      "title": "贅沢と君とカプチーノ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44231784",
+        "source": "https://www.nicovideo.jp/watch/sm44231784"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "リン",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "謎J",
+      "title": "怪盗ハッチさん",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44189070",
+        "source": "https://www.nicovideo.jp/watch/sm44189070"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ルカ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "凍傷のエト",
+      "title": "きっとこれは悪い夢",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44129113",
+        "source": "https://www.nicovideo.jp/watch/sm44129113"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ナースロボ＿タイプＴ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": -0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "アオワイファイ",
+      "title": "フラワーベッド・フェノメノン",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43835805",
+        "source": "https://www.nicovideo.jp/watch/sm43835805"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "すこやか大聖堂",
+      "title": "メドゥサ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44051357",
+        "source": "https://www.nicovideo.jp/watch/sm44051357"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "KAITO",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.52,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "■37",
+      "title": "AND RED END",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43747524",
+        "source": "https://www.nicovideo.jp/watch/sm43747524"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "内緒のピアス",
+      "title": "ファーストバイト",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44444542",
+        "source": "https://www.nicovideo.jp/watch/sm44444542"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": -0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "ヨハク",
+      "title": "トロンプルイユ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43305825",
+        "source": "https://www.nicovideo.jp/watch/sm43305825"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "足立レイ",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "MidLuster",
+      "title": "才能の殺し方",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44229830",
+        "source": "https://www.nicovideo.jp/watch/sm44229830"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": -0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "泣き",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "瀬名航",
+      "title": "初の音",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44294781",
+        "source": "https://www.nicovideo.jp/watch/sm44294781"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "豆カカオ",
+      "title": "みゅーじっく♡えんじぇぅ",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43913093",
+        "source": "https://www.nicovideo.jp/watch/sm43913093"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.52,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.6,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "Muufe",
+      "title": "アテナの化身",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm43610720",
+        "source": "https://www.nicovideo.jp/watch/sm43610720"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "IA",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "電子感",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "A4。",
+      "title": "普通.gif",
+      "year": 2025,
+      "video": {
+        "provider": "nico",
+        "id": "sm44676407",
+        "source": "https://www.nicovideo.jp/watch/sm44676407"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "可不",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "flower",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "voice",
+          "name": "人間",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "重さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "producer": "しゃいと",
+      "title": "スパイシーウィッチクラフト",
+      "year": 2024,
+      "video": {
+        "provider": "nico",
+        "id": "sm44036760",
+        "source": "https://www.nicovideo.jp/watch/sm44036760"
+      },
+      "attributes": [
+        {
+          "kind": "voice",
+          "name": "ミク",
+          "weight": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "feel",
+          "name": "明るさ",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "速さ感",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "物語性",
+          "weight": 0.28,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "ライブ熱",
+          "weight": 0.6,
+          "confidence": 0.35
+        },
+        {
+          "kind": "feel",
+          "name": "不思議さ",
+          "weight": 0.28,
+          "confidence": 0.35
+        }
+      ]
+    }
+  ]
+}

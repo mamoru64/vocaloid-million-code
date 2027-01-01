@@ -69,3 +69,9 @@ node --check dist/app.js
 ## 評価指標
 
 - 正答まで20問以内を指標とする（探偵ごとの質問傾向を変えても、この範囲に収める）。
+
+## 出典（VocaDB由来のfeel初期値）
+
+- feel属性が未評価だった65曲・285件（`catalog/changes/2027-01-01-negi-feel-init-vocadb.json`、confidence=0.35固定）は、[VocaDB](https://vocadb.net/) のタグ・ジャンル情報をfeel 8軸へ変換した推定初期値です。VocaDBのデータベース内容は Creative Commons Attribution（CC BY）で提供されており、出典としてここにリンクを明記します（利用条件: https://wiki.vocadb.net/docs/license ）。
+- 同定は動画ID（ニコニコsm ID／YouTube ID）の完全一致のみで、タグ名そのものは転載せず変換結果の重みのみを登録しています。変換は、雰囲気・ジャンル・楽器・テーマに意味が取れるタグだけを軸ごとの正負スコアに対応付け、重み = tanh(スコア合計/3.5) を ±0.6 で頭打ちし、|重み| >= 0.28 の軸だけを登録する形です。根拠が無い軸は省略し、0で埋めていません。
+- 推定値は実評価と区別し、推理では弱い証拠として扱います。confidence < 0.5 のfeelは尤度を (confidence/0.5)^2（0.35 → 0.49）で中立側へ寄せ、confidence >= 0.5 の実評価は従来どおりの強さです。実プレイで回答と食い違う曲は、confidence=0.35 を目印に訂正対象として拾えます。

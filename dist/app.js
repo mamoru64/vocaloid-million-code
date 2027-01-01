@@ -295,9 +295,10 @@ const API=(typeof window!=='undefined'&&window.MILLION_CODE_API)||'';
 function apiSongs(data){
  const kinds={voice:'voices',genre:'genres',mood:'moods',tag:'tags'};
  return data.songs.map((s,i)=>{
-  const song={id:String(i+1),dbId:s.id,producer:s.producer,title:s.title,year:s.year,voices:[],genres:[],moods:[],tags:[],clue:s.clue||'',publishedAt:s.published_at||null,viewCount:s.view_count||null,weights:{}};
+  const song={id:String(i+1),dbId:s.id,producer:s.producer,title:s.title,year:s.year,voices:[],genres:[],moods:[],tags:[],clue:s.clue||'',publishedAt:s.published_at||null,viewCount:s.view_count||null,weights:{},confidences:{}};
   for(const a of s.attributes||[]){
    song.weights[a.kind+':'+a.name]=a.weight;
+   if(typeof a.confidence==='number')song.confidences[a.kind+':'+a.name]=a.confidence;
    if(kinds[a.kind]&&a.weight>0)song[kinds[a.kind]].push(a.name);
   }
   if(s.video_id&&!videos[s.producer+'|'+s.title])videos[s.producer+'|'+s.title]={provider:s.video_provider,id:s.video_id,source:s.source};
